@@ -400,6 +400,137 @@ GUS = [
         aliases={},
         zoneSource="서울시 서울플랜+ 도시계획사업 공간정보(OA-22712, 2026.09 배포 SHP) · 공개 경계 없는 최근 선정 구역 7곳(모아타운 5·도심공공주택복합 2)은 서울시 선정 공고·정비사업 정보몽땅·국토교통부 공고 기반 참고 원",
     ),
+    dict(
+        key="dongdaemun", name="동대문구", short="동대문", file="dongdaemun.json",
+        sido="서울특별시", sd="11", sggs=["230"], court="서울북부지방법원", courtCode="B000213",
+        title="동대문구 정비구역 · 경매물건 지도 (전체 · 10개 법정동)",
+        manifest_title="동대문구 정비구역 · 경매물건 지도",
+        judge="seoul_new",
+        dongs=[
+               ("sinseol", "신설동", "신설"), ("yongdu", "용두동", "용두"), ("jegi", "제기동", "제기"),
+               ("jeonnong", "전농동", "전농"), ("dapsimni", "답십리동", "답십리"), ("jangan", "장안동", "장안"),
+               ("cheongnyangni", "청량리동", "청량리"), ("hoegi", "회기동", "회기"), ("hwigyeong", "휘경동", "휘경"),
+               ("imun", "이문동", "이문")
+        ],
+        aliases={},
+        zoneSource="서울시 서울플랜+ 도시계획사업 공간정보(OA-22712, 2026.09 배포 SHP) · 공개 경계 없는 최근 선정 구역 2곳(신통기획 재개발 1·신통기획 재건축 1)은 서울시 선정 공고·정비사업 정보몽땅 기반 참고 원",
+    ),
+    dict(
+        key="seongdong", name="성동구", short="성동", file="seongdong.json",
+        sido="서울특별시", sd="11", sggs=["200"], court="서울동부지방법원", courtCode="B000211",
+        title="성동구 정비구역 · 경매물건 지도 (전체 · 17개 법정동)",
+        manifest_title="성동구 정비구역 · 경매물건 지도",
+        judge="seoul_new",
+        dongs=[
+               ("sangwangsimni", "상왕십리동", "상왕십리"), ("hawangsimni", "하왕십리동", "하왕십리"), ("hongik", "홍익동", "홍익"),
+               ("doseon", "도선동", "도선"), ("majang", "마장동", "마장"), ("sageun", "사근동", "사근"),
+               ("haengdang", "행당동", "행당"), ("eungbong", "응봉동", "응봉"), ("geumho1", "금호동1가", "금호1"),
+               ("geumho2", "금호동2가", "금호2"), ("geumho3", "금호동3가", "금호3"), ("geumho4", "금호동4가", "금호4"),
+               ("oksu", "옥수동", "옥수"), ("seongsu1", "성수동1가", "성수1"), ("seongsu2", "성수동2가", "성수2"),
+               ("songjeong", "송정동", "송정"), ("yongdap", "용답동", "용답")
+        ],
+        aliases={},
+        zoneSource="서울시 서울플랜+ 도시계획사업 공간정보(OA-22712, 2026.09 배포 SHP) · 공개 경계 없는 최근 선정 구역 3곳(신통기획 재개발 2·신통기획 재건축 1)은 서울시 선정 공고·정비사업 정보몽땅 기반 참고 원",
+    ),
+    dict(
+        key="yongsan", name="용산구", short="용산", file="yongsan.json",
+        sido="서울특별시", sd="11", sggs=["170"], court="서울서부지방법원", courtCode="B000215",
+        title="용산구 정비구역 · 경매물건 지도 (전체 · 36개 법정동)",
+        manifest_title="용산구 정비구역 · 경매물건 지도",
+        judge="seoul_new",
+        dongs=[
+               ("huam", "후암동", "후암"), ("yongsan2", "용산동2가", "용산2"), ("yongsan4", "용산동4가", "용산4"),
+               ("galwol", "갈월동", "갈월"), ("namyeong", "남영동", "남영"), ("yongsan1", "용산동1가", "용산1"),
+               ("dongja", "동자동", "동자"), ("seogye", "서계동", "서계"), ("cheongpa1", "청파동1가", "청파1"),
+               ("cheongpa2", "청파동2가", "청파2"), ("cheongpa3", "청파동3가", "청파3"), ("wonhyo1", "원효로1가", "원효1"),
+               ("wonhyo2", "원효로2가", "원효2"), ("sinchang", "신창동", "신창"), ("sancheon", "산천동", "산천"),
+               ("cheongam", "청암동", "청암"), ("wonhyo3", "원효로3가", "원효3"), ("wonhyo4", "원효로4가", "원효4"),
+               ("hyochang", "효창동", "효창"), ("dowon", "도원동", "도원"), ("yongmun", "용문동", "용문"),
+               ("munbae", "문배동", "문배"), ("singye", "신계동", "신계"), ("hangangno1", "한강로1가", "한강로1"),
+               ("hangangno2", "한강로2가", "한강로2"), ("yongsan3", "용산동3가", "용산3"), ("yongsan5", "용산동5가", "용산5"),
+               ("hangangno3", "한강로3가", "한강로3"), ("ichon", "이촌동", "이촌"), ("itaewon", "이태원동", "이태원"),
+               ("hannam", "한남동", "한남"), ("dongbinggo", "동빙고동", "동빙고"), ("seobinggo", "서빙고동", "서빙고"),
+               ("juseong", "주성동", "주성"), ("yongsan6", "용산동6가", "용산6"), ("bogwang", "보광동", "보광")
+        ],
+        aliases={},
+        zoneSource="서울시 서울플랜+ 도시계획사업 공간정보(OA-22712, 2026.09 배포 SHP) · 공개 경계 없는 최근 선정 구역 10곳(신통기획 재개발 4·도심공공주택복합 1·역세권 장기전세주택 3·신통기획 재건축 2)은 서울시 선정 공고·정비사업 정보몽땅·국토교통부 공고 기반 참고 원",
+    ),
+    dict(
+        key="jongno", name="종로구", short="종로", file="jongno.json",
+        sido="서울특별시", sd="11", sggs=["110"], court="서울중앙지방법원", courtCode="B000210",
+        title="종로구 정비구역 · 경매물건 지도 (전체 · 87개 법정동)",
+        manifest_title="종로구 정비구역 · 경매물건 지도",
+        judge="seoul_new",
+        dongs=[
+               ("cheongun", "청운동", "청운"), ("singyo", "신교동", "신교"), ("gungjeong", "궁정동", "궁정"),
+               ("hyoja", "효자동", "효자"), ("changseong", "창성동", "창성"), ("tongui", "통의동", "통의"),
+               ("jeokseon", "적선동", "적선"), ("tongin", "통인동", "통인"), ("nusang", "누상동", "누상"),
+               ("nuha", "누하동", "누하"), ("ogin", "옥인동", "옥인"), ("chebu", "체부동", "체부"),
+               ("pirun", "필운동", "필운"), ("naeja", "내자동", "내자"), ("sajik", "사직동", "사직"),
+               ("doryeom", "도렴동", "도렴"), ("dangju", "당주동", "당주"), ("naesu", "내수동", "내수"),
+               ("sejongno", "세종로", "세종로"), ("sinmunno1", "신문로1가", "신문로1"), ("sinmunno2", "신문로2가", "신문로2"),
+               ("cheongjin", "청진동", "청진"), ("seorin", "서린동", "서린"), ("susong", "수송동", "수송"),
+               ("junghak", "중학동", "중학"), ("jongno1", "종로1가", "종로1"), ("gongpyeong", "공평동", "공평"),
+               ("gwanhun", "관훈동", "관훈"), ("gyeonji", "견지동", "견지"), ("waryong", "와룡동", "와룡"),
+               ("gwonnong", "권농동", "권농"), ("unni", "운니동", "운니"), ("ikseon", "익선동", "익선"),
+               ("gyeongun", "경운동", "경운"), ("gwancheol", "관철동", "관철"), ("insa", "인사동", "인사"),
+               ("nagwon", "낙원동", "낙원"), ("jongno2", "종로2가", "종로2"), ("palpan", "팔판동", "팔판"),
+               ("samcheong", "삼청동", "삼청"), ("anguk", "안국동", "안국"), ("sogyeok", "소격동", "소격"),
+               ("hwa", "화동", "화"), ("sagan", "사간동", "사간"), ("songhyeon", "송현동", "송현"),
+               ("gahoe", "가회동", "가회"), ("jae", "재동", "재"), ("gye", "계동", "계"),
+               ("wonseo", "원서동", "원서"), ("hunjeong", "훈정동", "훈정"), ("myo", "묘동", "묘"),
+               ("bongik", "봉익동", "봉익"), ("donui", "돈의동", "돈의"), ("jangsa", "장사동", "장사"),
+               ("gwansu", "관수동", "관수"), ("jongno3", "종로3가", "종로3"), ("inui", "인의동", "인의"),
+               ("yeji", "예지동", "예지"), ("wonnam", "원남동", "원남"), ("yeonji", "연지동", "연지"),
+               ("jongno4", "종로4가", "종로4"), ("hyoje", "효제동", "효제"), ("jongno5", "종로5가", "종로5"),
+               ("jongno6", "종로6가", "종로6"), ("ihwa", "이화동", "이화"), ("yeongeon", "연건동", "연건"),
+               ("chungsin", "충신동", "충신"), ("dongsung", "동숭동", "동숭"), ("hyehwa", "혜화동", "혜화"),
+               ("myeongnyun1", "명륜1가", "명륜1"), ("myeongnyun2", "명륜2가", "명륜2"), ("myeongnyun4", "명륜4가", "명륜4"),
+               ("myeongnyun3", "명륜3가", "명륜3"), ("changsin", "창신동", "창신"), ("sungin", "숭인동", "숭인"),
+               ("gyonam", "교남동", "교남"), ("pyeong", "평동", "평"), ("songwol", "송월동", "송월"),
+               ("hongpa", "홍파동", "홍파"), ("gyobuk", "교북동", "교북"), ("haengchon", "행촌동", "행촌"),
+               ("gugi", "구기동", "구기"), ("pyeongchang", "평창동", "평창"), ("buam", "부암동", "부암"),
+               ("hongji", "홍지동", "홍지"), ("sinyeong", "신영동", "신영"), ("muak", "무악동", "무악")
+        ],
+        aliases={},
+        zoneSource="서울시 서울플랜+ 도시계획사업 공간정보(OA-22712, 2026.09 배포 SHP) · 공개 경계 없는 최근 선정 구역 1곳(신통기획 재개발 1)은 서울시 선정 공고·정비사업 정보몽땅 기반 참고 원",
+    ),
+    dict(
+        key="junggu", name="중구", short="중구", file="junggu.json",
+        sido="서울특별시", sd="11", sggs=["140"], court="서울중앙지방법원", courtCode="B000210",
+        title="중구 정비구역 · 경매물건 지도 (전체 · 74개 법정동)",
+        manifest_title="중구 정비구역 · 경매물건 지도",
+        judge="seoul_new",
+        dongs=[
+               ("mugyo", "무교동", "무교"), ("da", "다동", "다"), ("taepyeongno1", "태평로1가", "태평1"),
+               ("euljiro1", "을지로1가", "을지로1"), ("euljiro2", "을지로2가", "을지로2"), ("namdaemunno1", "남대문로1가", "남대문1"),
+               ("samgak", "삼각동", "삼각"), ("suha", "수하동", "수하"), ("janggyo", "장교동", "장교"),
+               ("supyo", "수표동", "수표"), ("sogong", "소공동", "소공"), ("namchang", "남창동", "남창"),
+               ("bukchang", "북창동", "북창"), ("taepyeongno2", "태평로2가", "태평2"), ("namdaemunno2", "남대문로2가", "남대문2"),
+               ("namdaemunno3", "남대문로3가", "남대문3"), ("namdaemunno4", "남대문로4가", "남대문4"), ("namdaemunno5", "남대문로5가", "남대문5"),
+               ("bongnae1", "봉래동1가", "봉래1"), ("bongnae2", "봉래동2가", "봉래2"), ("hoehyeon1", "회현동1가", "회현1"),
+               ("hoehyeon2", "회현동2가", "회현2"), ("hoehyeon3", "회현동3가", "회현3"), ("chungmuro1", "충무로1가", "충무로1"),
+               ("chungmuro2", "충무로2가", "충무로2"), ("myeongdong1", "명동1가", "명동1"), ("myeongdong2", "명동2가", "명동2"),
+               ("namsan1", "남산동1가", "남산1"), ("namsan2", "남산동2가", "남산2"), ("namsan3", "남산동3가", "남산3"),
+               ("jeo1", "저동1가", "저동1"), ("chungmuro4", "충무로4가", "충무로4"), ("chungmuro5", "충무로5가", "충무로5"),
+               ("inhyeon2", "인현동2가", "인현2"), ("yegwan", "예관동", "예관"), ("mukjeong", "묵정동", "묵정"),
+               ("pil1", "필동1가", "필1"), ("pil2", "필동2가", "필2"), ("pil3", "필동3가", "필3"),
+               ("namhak", "남학동", "남학"), ("juja", "주자동", "주자"), ("yejang", "예장동", "예장"),
+               ("jangchung1", "장충동1가", "장충1"), ("jangchung2", "장충동2가", "장충2"), ("gwanghui1", "광희동1가", "광희1"),
+               ("gwanghui2", "광희동2가", "광희2"), ("ssangnim", "쌍림동", "쌍림"), ("euljiro6", "을지로6가", "을지로6"),
+               ("euljiro7", "을지로7가", "을지로7"), ("euljiro4", "을지로4가", "을지로4"), ("euljiro5", "을지로5가", "을지로5"),
+               ("jugyo", "주교동", "주교"), ("bangsan", "방산동", "방산"), ("ojang", "오장동", "오장"),
+               ("euljiro3", "을지로3가", "을지로3"), ("ipjeong", "입정동", "입정"), ("sanrim", "산림동", "산림"),
+               ("chungmuro3", "충무로3가", "충무로3"), ("cho", "초동", "초"), ("inhyeon1", "인현동1가", "인현1"),
+               ("jeo2", "저동2가", "저동2"), ("sindang", "신당동", "신당"), ("heungin", "흥인동", "흥인"),
+               ("muhak", "무학동", "무학"), ("hwanghak", "황학동", "황학"), ("seosomun", "서소문동", "서소문"),
+               ("jeong", "정동", "정"), ("sunhwa", "순화동", "순화"), ("uiju1", "의주로1가", "의주1"),
+               ("chungjeong1", "충정로1가", "충정1"), ("jungnim", "중림동", "중림"), ("uiju2", "의주로2가", "의주2"),
+               ("manri1", "만리동1가", "만리1"), ("manri2", "만리동2가", "만리2")
+        ],
+        aliases={},
+        zoneSource="서울시 서울플랜+ 도시계획사업 공간정보(OA-22712, 2026.09 배포 SHP) · 공개 경계 없는 최근 선정 구역 1곳(역세권 장기전세주택 1)은 서울시 중구 고시·정비사업 정보몽땅 기반 참고 원",
+    ),
 ]
 
 # ------------------------------------------------------------------ 기하 유틸 (build_*.py 와 동일)
@@ -1001,7 +1132,7 @@ def judge_bucheon(items, pub, bc_ref):
 
 
 def judge_seoul_new(items, gu_key, pub, ref_zones):
-    """은평·서대문·마포·영등포·구로·금천·동작·관악·서초: 서울 11개 구(양천·강서·은평·서대문·마포·영등포·구로·금천·동작·관악·서초) 공개 경계 전체로 판정(타 구 구역은 교차 표시), 참고 원은 자기 구 것만."""
+    """은평·서대문·…·광진·동대문·성동·용산·종로·중구: 서울 25개 구 공개 경계 전체로 판정(타 구 구역은 교차 표시), 참고 원은 자기 구 것만."""
     for it in items:
         lon, lat = it["lon"], it["lat"]
         it.pop("zoneCross", None)
@@ -1081,7 +1212,7 @@ def view_of(dk, dname, items, zones, fallback, gu_key):
     if gu_key == "yangcheon":
         # build_data.py: 양천은 물건 좌표만으로(0.03 여유)
         margin = 0.03
-    elif gu_key in ("gangseo", "eunpyeong", "seodaemun", "mapo", "yeongdeungpo", "guro", "geumcheon", "dongjak", "gwanak", "seocho", "gangnam", "songpa", "gangdong", "dobong", "gangbuk", "seongbuk", "nowon", "jungnang", "gwangjin"):
+    elif gu_key in ("gangseo", "eunpyeong", "seodaemun", "mapo", "yeongdeungpo", "guro", "geumcheon", "dongjak", "gwanak", "seocho", "gangnam", "songpa", "gangdong", "dobong", "gangbuk", "seongbuk", "nowon", "jungnang", "gwangjin", "dongdaemun", "seongdong", "yongsan", "jongno", "junggu"):
         # build_gangseo_full13.py: dongKeys 에 속한 구역(참고 원·폴리곤)까지(0.04 여유)
         margin = 0.04
         for z in zones:
@@ -1154,7 +1285,7 @@ def build_gu_data(gu, old_data, zones_by_gu, man_gu, today, raw_sched, raw_detai
         judge_gangseo(items, with_gu(gs_pub, "gangseo"), with_gu(yc_pub, "yangcheon"), gs_ref)
     elif gu["judge"] == "seoul_new":
         pub_all = []
-        for gk2 in ("yangcheon", "gangseo", "eunpyeong", "seodaemun", "mapo", "yeongdeungpo", "guro", "geumcheon", "dongjak", "gwanak", "seocho", "gangnam", "songpa", "gangdong", "dobong", "gangbuk", "seongbuk", "nowon", "jungnang", "gwangjin"):
+        for gk2 in ("yangcheon", "gangseo", "eunpyeong", "seodaemun", "mapo", "yeongdeungpo", "guro", "geumcheon", "dongjak", "gwanak", "seocho", "gangnam", "songpa", "gangdong", "dobong", "gangbuk", "seongbuk", "nowon", "jungnang", "gwangjin", "dongdaemun", "seongdong", "yongsan", "jongno", "junggu"):
             if gk2 in zones_by_gu:
                 pub_all += with_gu(pub(zones_by_gu[gk2]), gk2)
         own_ref = [z for z in zones_by_gu[gu_key] if z.get("ref")]
@@ -1176,7 +1307,7 @@ def build_gu_data(gu, old_data, zones_by_gu, man_gu, today, raw_sched, raw_detai
     w_to = d_to.strftime("%Y-%m-%d")
     w_today = today.strftime("%Y-%m-%d")
     w14 = d_to14.strftime("%Y-%m-%d")
-    if gu_key in ("bucheon", "eunpyeong", "seodaemun", "mapo", "yeongdeungpo", "guro", "geumcheon", "dongjak", "gwanak", "seocho", "gangnam", "songpa", "gangdong", "dobong", "gangbuk", "seongbuk", "nowon", "jungnang", "gwangjin"):
+    if gu_key in ("bucheon", "eunpyeong", "seodaemun", "mapo", "yeongdeungpo", "guro", "geumcheon", "dongjak", "gwanak", "seocho", "gangnam", "songpa", "gangdong", "dobong", "gangbuk", "seongbuk", "nowon", "jungnang", "gwangjin", "dongdaemun", "seongdong", "yongsan", "jongno", "junggu"):
         sched_dates = sorted(it["maeGiil"] for it in items if not it.get("src14") and len(it.get("maeGiil") or "") == 8)
         rng = ""
         if sched_dates:
@@ -1229,14 +1360,14 @@ def build_gu_data(gu, old_data, zones_by_gu, man_gu, today, raw_sched, raw_detai
             "나머지 %d곳은 공개 경계 미확보로 부천시 정비사업 통합 홈페이지 표로보기·고시 기반 위치 참고 원(공식 경계 아님, 판정 제외)"
             % (len(zones), zones_public, zones_ref)
         )
-    elif gu_key in ("eunpyeong", "seodaemun", "mapo", "yeongdeungpo", "guro", "geumcheon", "dongjak", "gwanak", "seocho", "gangnam", "songpa", "gangdong", "dobong", "gangbuk", "seongbuk", "nowon", "jungnang", "gwangjin"):
+    elif gu_key in ("eunpyeong", "seodaemun", "mapo", "yeongdeungpo", "guro", "geumcheon", "dongjak", "gwanak", "seocho", "gangnam", "songpa", "gangdong", "dobong", "gangbuk", "seongbuk", "nowon", "jungnang", "gwangjin", "dongdaemun", "seongdong", "yongsan", "jongno", "junggu"):
         meta["crossIn"] = sum(1 for x in items if x["status"] == "inside" and x.get("zoneCross"))
         meta["crossNear"] = sum(1 for x in items if x["status"] == "near" and x.get("nearCross"))
         meta["dongsCount"] = len(gu["dongs"])
         meta["zoneSource"] = gu.get("zoneSource", "")
         meta["boundaryNote"] = (
             "서울시 서울플랜+ 도시계획사업 공간정보(OA-22712, 2026.09 배포 SHP)에서 추출한 실제 정비구역 경계 %d곳(polys, isPublicBoundary=true)을 표시하고 "
-            "경매물건 구역 안/경계 60m 인접 판정에 반영(서울 20개 구 공개 경계 전체 교차 판정) · "
+            "경매물건 구역 안/경계 60m 인접 판정에 반영(서울 25개 구 공개 경계 전체 교차 판정) · "
             "공개 경계가 없는 최근 선정 구역(신통기획 후보지·모아타운·재건축·도심복합 등) %d곳은 서울시 선정 공고·정보몽땅·국토부 공고 기반 위치 참고 원(공식 경계 아님, 판정 제외)"
             % (zones_public, zones_ref)
         )
@@ -1364,9 +1495,9 @@ def self_check(zones_by_gu):
         elif gk == "gangseo":
             judge_gangseo(items, pub(zones_by["gangseo"]), pub(zones_by["yangcheon"]),
                           [z for z in zones_by["gangseo"] if z.get("ref")])
-        elif gk in ("eunpyeong", "seodaemun", "mapo", "yeongdeungpo", "guro", "geumcheon", "dongjak", "gwanak", "seocho", "gangnam", "songpa", "gangdong", "dobong", "gangbuk", "seongbuk", "nowon", "jungnang", "gwangjin"):
+        elif gk in ("eunpyeong", "seodaemun", "mapo", "yeongdeungpo", "guro", "geumcheon", "dongjak", "gwanak", "seocho", "gangnam", "songpa", "gangdong", "dobong", "gangbuk", "seongbuk", "nowon", "jungnang", "gwangjin", "dongdaemun", "seongdong", "yongsan", "jongno", "junggu"):
             pub_all = []
-            for gk2 in ("yangcheon", "gangseo", "eunpyeong", "seodaemun", "mapo", "yeongdeungpo", "guro", "geumcheon", "dongjak", "gwanak", "seocho", "gangnam", "songpa", "gangdong", "dobong", "gangbuk", "seongbuk", "nowon", "jungnang", "gwangjin"):
+            for gk2 in ("yangcheon", "gangseo", "eunpyeong", "seodaemun", "mapo", "yeongdeungpo", "guro", "geumcheon", "dongjak", "gwanak", "seocho", "gangnam", "songpa", "gangdong", "dobong", "gangbuk", "seongbuk", "nowon", "jungnang", "gwangjin", "dongdaemun", "seongdong", "yongsan", "jongno", "junggu"):
                 for z in zones_by.get(gk2, []):
                     if z.get("isPublicBoundary") and z.get("polys"):
                         zz = dict(z)
