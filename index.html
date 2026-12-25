@@ -1378,7 +1378,7 @@ main{flex:1; display:grid; grid-template-columns:minmax(0,1fr) 400px; min-height
     box.style.maxWidth = ((opts && opts.maxWidth) ? opts.maxWidth : Math.min(340, Math.max(280, window.innerWidth - 40))) + 'px';
     // 팝업 높이: 화면(62vh·460px)과 지도 영역 안쪽으로 제한 — 카드가 지도 밖(헤더 뒤·하단)으로 뚫리지 않게
     var mapH = mapEl.clientHeight || 0;
-    if(mapH > 0) box.style.maxHeight = 'min(62vh, 460px, ' + Math.max(200, mapH - 28) + 'px)';
+    if(mapH > 0) box.style.maxHeight = 'min(62vh, 460px, ' + Math.max(200, mapH - 40) + 'px)';
     var head = document.createElement('div');
     head.className = 'kmap-pop-head';
     var title = document.createElement('div');
@@ -1427,10 +1427,10 @@ main{flex:1; display:grid; grid-template-columns:minmax(0,1fr) 400px; min-height
     var attempts = 0;
     function fit(){
       attempts++;
-      if(!popState || popState.el !== shell || !map) return;
+      if(!popState || popState.el !== shell || !map || !shell.isConnected) return;
       var mr = mapEl.getBoundingClientRect();
-      var bx = shell.querySelector('.kmap-pop') || shell;
-      var pr = bx.getBoundingClientRect();
+      // 꾬리(18px 포함)까지 포함해 측정 — 마커 앵커가 지도 가장자리 밖으로 나가지 않게
+      var pr = shell.getBoundingClientRect();
       var pad = 10, dx = 0, dy = 0;
       if(pr.left < mr.left + pad) dx = pr.left - (mr.left + pad);
       else if(pr.right > mr.right - pad) dx = pr.right - (mr.right - pad);
