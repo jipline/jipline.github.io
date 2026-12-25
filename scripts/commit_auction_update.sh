@@ -2,7 +2,7 @@
 set -e
 git config user.name "github-actions[bot]"
 git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-git add data/yangcheon.json data/gangseo.json data/bucheon.json data/eunpyeong.json data/seodaemun.json data/mapo.json data/yeongdeungpo.json data/guro.json data/geumcheon.json data/dongjak.json data/gwanak.json data/seocho.json data/gangnam.json data/songpa.json data/gangdong.json data/dobong.json data/gangbuk.json data/seongbuk.json data/nowon.json data/jungnang.json data/gwangjin.json data/dongdaemun.json data/seongdong.json data/yongsan.json data/jongno.json data/junggu.json data/manifest.json
+git add data/yangcheon.json data/gangseo.json data/bucheon.json data/gwangmyeong.json data/eunpyeong.json data/seodaemun.json data/mapo.json data/yeongdeungpo.json data/guro.json data/geumcheon.json data/dongjak.json data/gwanak.json data/seocho.json data/gangnam.json data/songpa.json data/gangdong.json data/dobong.json data/gangbuk.json data/seongbuk.json data/nowon.json data/jungnang.json data/gwangjin.json data/dongdaemun.json data/seongdong.json data/yongsan.json data/jongno.json data/junggu.json data/manifest.json
 if git diff --cached --quiet; then
   echo "no changes"
   exit 0

@@ -7,18 +7,22 @@
 <link rel="preconnect" href="https://t1.kakaocdn.net" crossorigin>
 <link rel="preload" as="script" href="https://dapi.kakao.com/v2/maps/sdk.js?appkey=b9210bce6b7b32ab78da4b98c5f49624&autoload=false">
 <title>집라인 (JIPLINE) — 정비구역 · 경매지도</title>
-<meta name="description" content="집라인 — 서울 25개 구 · 경기 1개 시의 정비구역(재개발·재건축·모아타운) 경계와 법원경매 매각예정 물건을 한 화면에서 보는 정비구역 · 경매지도">
+<meta name="description" content="집라인 — 서울 25개 구 · 경기 2개 시의 정비구역(재개발·재건축·모아타운) 경계와 법원경매 매각예정 물건을 한 화면에서 보는 정비구역 · 경매지도">
 <meta name="theme-color" content="#0f172a">
 <link rel="icon" href="assets/favicon.ico" sizes="any">
 <link rel="icon" type="image/png" sizes="32x32" href="assets/favicon-32.png">
 <link rel="icon" type="image/png" sizes="16x16" href="assets/favicon-16.png">
 <link rel="apple-touch-icon" sizes="180x180" href="assets/apple-touch-icon.png">
 <link rel="manifest" href="manifest.webmanifest">
+<link rel="preconnect" href="https://fonts.googleapis.com" crossorigin>
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@700&display=swap">
+<style>@font-face{font-family:'Paperlogy'; src:url('https://fastly.jsdelivr.net/gh/projectnoonnu/2408-3@1.0/Paperlogy-7Bold.woff2') format('woff2'); font-weight:700; font-style:normal; font-display:swap;}</style>
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="집라인 (JIPLINE)">
 <meta property="og:locale" content="ko_KR">
 <meta property="og:title" content="집라인 (JIPLINE) — 정비구역 · 경매지도">
-<meta property="og:description" content="서울 25개 구 · 경기 1개 시의 정비구역 경계와 법원경매 매각예정 물건을 한 화면에서. 구역 안·밖 판정과 HUG·대항력포기 특별매각조건 필터까지.">
+<meta property="og:description" content="서울 25개 구 · 경기 2개 시의 정비구역 경계와 법원경매 매각예정 물건을 한 화면에서. 구역 안·밖 판정과 HUG·대항력포기 특별매각조건 필터까지.">
 <meta property="og:image" content="https://jipline.kr/assets/og-jipline.png">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
@@ -26,7 +30,7 @@
 <meta property="og:url" content="https://jipline.kr/">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="집라인 (JIPLINE) — 정비구역 · 경매지도">
-<meta name="twitter:description" content="서울 25개 구 · 경기 1개 시의 정비구역 경계와 법원경매 매각예정 물건을 한 화면에서.">
+<meta name="twitter:description" content="서울 25개 구 · 경기 2개 시의 정비구역 경계와 법원경매 매각예정 물건을 한 화면에서.">
 <meta name="twitter:image" content="https://jipline.kr/assets/og-jipline.png">
 <style>
 :root{
@@ -48,10 +52,12 @@ header#top{
 .topbar{display:flex; align-items:center; gap:6px 12px; min-width:0; flex:1 1 100%;}
 .brand{display:flex; align-items:center; gap:9px; min-width:0; flex:none;}
 .brand-logo{width:32px; height:32px; display:block; flex:none; filter:drop-shadow(0 1px 3px rgba(0,0,0,.35));}
-.brand-txt{display:flex; align-items:baseline; gap:7px; min-width:0;}
-.t1{font-size:20px; font-weight:800; letter-spacing:-.4px; white-space:nowrap; line-height:1.15;}
-.t1-en{font-size:10.5px; font-weight:800; letter-spacing:1.3px; color:#D9B95C; white-space:nowrap;}
-.brand-sub{font-size:12.5px; font-weight:700; color:#9FB1C9; letter-spacing:-.1px; white-space:nowrap;}
+.brand-txt{display:flex; align-items:center; gap:7px; min-width:0;}
+.brand-stack{display:flex; flex-direction:column; align-items:stretch; flex:none;}
+.t1{font-family:'Paperlogy',-apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo",sans-serif; font-size:20px; font-weight:700; letter-spacing:0.4px; color:#F7F5F0; white-space:nowrap; line-height:1.05;}
+.t1-en{display:flex; justify-content:space-between; width:100%; font-family:'Inter',sans-serif; font-size:8.5px; font-weight:700; color:#E2C578; margin-top:2px; line-height:1;}
+.brand-div{width:1px; height:24px; background:rgba(217,185,92,.32); margin:0 1px; flex:none;}
+.brand-sub{font-size:11.5px; font-weight:600; color:#AAB9CE; white-space:nowrap;}
 .t2{font-size:12px; color:#B9C7DC; white-space:nowrap; overflow:hidden; text-overflow:ellipsis; min-width:0; flex:1 1 auto; padding-left:12px; border-left:1px solid rgba(185,199,220,.22);}
 .t2:empty{padding-left:0; border-left:none;}
 .pwa-install{display:none; flex:none; margin-left:auto; align-items:center; gap:4px; cursor:pointer; font-family:inherit; font-weight:800; font-size:12px; line-height:1.2; color:#F3E3B4; background:rgba(217,185,92,.14); border:1.5px solid rgba(217,185,92,.75); border-radius:999px; padding:4px 11px; white-space:nowrap;}
@@ -383,8 +389,9 @@ main{flex:1; display:grid; grid-template-columns:minmax(0,1fr) 400px; min-height
   .brand-logo{width:26px; height:26px;}
   .brand-txt{gap:5px;}
   .t1{font-size:16px;}
-  .t1-en{display:none;}
-  .brand-sub{font-size:10.5px; letter-spacing:-.3px;}
+  .t1-en{font-size:7.5px; margin-top:1.5px;}
+  .brand-div{height:20px;}
+  .brand-sub{font-size:10px;}
   .t2{display:none;}
   .pwa-install{font-size:10.5px; padding:3px 8px; gap:3px;}
   .filters{flex:none; width:100%; display:flex; flex-direction:column; align-items:stretch; gap:3px; flex-wrap:nowrap; overflow:visible;}
@@ -448,7 +455,12 @@ main{flex:1; display:grid; grid-template-columns:minmax(0,1fr) 400px; min-height
     <div class="brand">
       <img class="brand-logo" src="assets/logo-header.png" alt="집라인 로고" width="32" height="32">
       <div class="brand-txt">
-        <span class="t1" id="hTitle">집라인</span><span class="t1-en" aria-hidden="true">JIPLINE</span><span class="brand-sub">정비구역 · 경매지도</span>
+        <div class="brand-stack">
+          <span class="t1" id="hTitle">집라인</span>
+          <span class="t1-en" aria-hidden="true"><span>J</span><span>I</span><span>P</span><span>L</span><span>I</span><span>N</span><span>E</span></span>
+        </div>
+        <span class="brand-div" aria-hidden="true"></span>
+        <span class="brand-sub">정비구역 · 경매지도</span>
       </div>
     </div>
     <div class="t2" id="subtitle"></div>
@@ -719,6 +731,9 @@ main{flex:1; display:grid; grid-template-columns:minmax(0,1fr) 400px; min-height
     var hasBc = MAN.gus.some(function(g){ return g.key === 'bucheon'; });
     var bcG = MAN.gus.filter(function(g){ return g.key === 'bucheon'; })[0];
     var totBcPub = bcG ? ((bcG.stats || {}).zonesPublic || 0) : 0, totBcRef = bcG ? ((bcG.stats || {}).zonesRef || 0) : 0;
+    var gmG = MAN.gus.filter(function(g){ return g.key === 'gwangmyeong'; })[0];
+    var hasGm = !!gmG;
+    var totGmPub = gmG ? ((gmG.stats || {}).zonesPublic || 0) : 0, totGmRef = gmG ? ((gmG.stats || {}).zonesRef || 0) : 0;
     // 구별 기준일(asOf)은 중복을 제거해 표시 — 모든 구가 같은 날짜면 '(구별 …)' 생략, 날짜가 다를 때만 정렬해 나열
     var asOfDates = [];
     MAN.gus.forEach(function(g){ if(g.asOf && asOfDates.indexOf(g.asOf) < 0) asOfDates.push(g.asOf); });
@@ -732,6 +747,7 @@ main{flex:1; display:grid; grid-template-columns:minmax(0,1fr) 400px; min-height
     document.getElementById('srcFullText').textContent = '출처: 대법원 법원경매정보(courtauction.go.kr) 매각예정물건 ' + asOfOne + asOfTxt
       + ' · 구역 경계: 서울시 서울플랜+ 도시계획사업 공간정보 OA-22712(2026.09)(' + seoulShorts + ')'
       + (hasBc ? ' · 부천시 정비구역 경계: 국토교통부 브이월드 연속주제 정비구역(2026.12 기준) ' + totBcPub + '곳(실제 구역 경계, CC BY-NC-ND) · 나머지 ' + totBcRef + '곳은 부천시 정비사업 통합 홈페이지 표로보기·고시 기반 위치 참고 원(판정 제외)' : '')
+      + (hasGm ? ' · 광명시 정비구역 경계: 국토교통부 브이월드 연속주제 정비구역(2026.12 기준) ' + totGmPub + '곳(실제 구역 경계, CC BY-NC-ND) · 나머지 ' + totGmRef + '곳은 광명시 정비사업 추진현황(2026.4.29)·경기도 정비사업/가로주택 현황·고시공고 기반 위치 참고 원(판정 제외)' : '')
       + ' · 배경지도 © Kakao (카카오맵)'
       + ' · 경계 미공개 ' + comma(totRef) + '곳은 위치 참고 원(판정 제외)'
       + ' · 서비스 지역: ' + svcNames
@@ -1009,6 +1025,7 @@ main{flex:1; display:grid; grid-template-columns:minmax(0,1fr) 400px; min-height
     if(need.keep) h += legendRow('keep', '존치관리구역 (점선)');
     if(need.ref) h += legendRow('ref', '점선 원 = 공식 경계 미공개 (위치 참고 · 구역 안/인접 판정 제외)');
     if(MAN.gus.some(function(g){ var s = g.stats || {}; return g.key === 'bucheon' && (s.zonesRef || 0) > 0; })) { var bcR = ((MAN.gus.filter(function(g){ return g.key === 'bucheon'; })[0] || {}).stats || {}).zonesRef || 0; h += '<div class="lgrow"><span>ℹ️</span><span>부천시 정비구역 중 공개 경계가 확인되지 않은 ' + bcR + '곳(점선 원)은 위치 참고 원(면적 비례) — 행의 "참고 원 안"은 참고 표시(공식 판정 아님)</span></div>'; }
+    if(MAN.gus.some(function(g){ var s = g.stats || {}; return g.key === 'gwangmyeong' && (s.zonesRef || 0) > 0; })) { var gmR = ((MAN.gus.filter(function(g){ return g.key === 'gwangmyeong'; })[0] || {}).stats || {}).zonesRef || 0; h += '<div class="lgrow"><span>ℹ️</span><span>광명시 정비구역 중 공개 경계가 확인되지 않은 ' + gmR + '곳(점선 원)은 위치 참고 원(면적 비례) — 행의 "참고 원 안"은 참고 표시(공식 판정 아님)</span></div>'; }
     h += '<div class="lgrow"><span>⭐</span><span>금색 배지 = 특별매각조건 태그 물건 (HUG · 대항력포기 · 대위변제 · SGI · HF · LH) — 상단 ⭐ HUG·대항력포기 / 유찰 필터로 모아보기</span></div>';
     h += '<hr>';
     h += '<div class="lgrow"><span class="dot in"></span><span>🔴 구역 안 경매물건</span></div>';
@@ -1136,7 +1153,7 @@ main{flex:1; display:grid; grid-template-columns:minmax(0,1fr) 400px; min-height
       + (z.latest ? '<tr><th>최근 동향</th><td>' + esc(z.latest) + '</td></tr>' : '')
       + '<tr><th>토허 여부</th><td>' + esc(z.toheo) + '</td></tr>'
       + '<tr><th>규모</th><td>' + esc(z.detail) + '</td></tr>'
-      + (z.ref ? '<tr><th>경계</th><td class="red">⚠ 공식 경계 미공개 — 대표 지점 기준 면적 비례 원(위치 참고) · 구역 안/인접 판정 제외</td></tr>' : (z.guKey === 'bucheon' ? '<tr><th>경계</th><td>국토교통부 브이월드 연속주제 정비구역(2026.12 기준 · 실제 구역 경계)</td></tr>' : ''))
+      + (z.ref ? '<tr><th>경계</th><td class="red">⚠ 공식 경계 미공개 — 대표 지점 기준 면적 비례 원(위치 참고) · 구역 안/인접 판정 제외</td></tr>' : ((z.guKey === 'bucheon' || z.guKey === 'gwangmyeong') ? '<tr><th>경계</th><td>국토교통부 브이월드 연속주제 정비구역(2026.12 기준 · 실제 구역 경계)</td></tr>' : ''))
       + (active.length ? '<tr><th>경매물건</th><td class="red">🔴 구역 안 ' + active.length + '건</td></tr>' : '')
       + (near.length ? '<tr><th>경계 인접</th><td>⚪ 구역 밖 ' + near.length + '건 (약 ' + Math.round(nearMin) + 'm)</td></tr>' : '')
       + (z.ref ? (function(){
@@ -1146,7 +1163,7 @@ main{flex:1; display:grid; grid-template-columns:minmax(0,1fr) 400px; min-height
             + (rnr.length ? '<tr><th>참고 인접</th><td>⚪ ' + rnr.length + '건 (경계 미공개 · 참고)</td></tr>' : '');
         })() : '')
       + '</table>'
-      + '<div class="pclose">' + (z.guKey === 'bucheon' ? ((z.isPublicBoundary ? '경계: 국토교통부 브이월드 연속주제 정비구역(2026.12 기준)' : '경계: 부천시 정비사업 고시·공개자료 기반 위치 참고 원(공식 경계 미공개)') + ' · 구역 정보: 부천시 정비사업 통합 홈페이지(2026.12.25 조회)·정비사업 추진현황(2026.6.30) · 참고용') : '경계: 서울시 서울플랜+ OA-22712 (2026.09) · 참고용') + '</div>'
+      + '<div class="pclose">' + (z.guKey === 'bucheon' ? ((z.isPublicBoundary ? '경계: 국토교통부 브이월드 연속주제 정비구역(2026.12 기준)' : '경계: 부천시 정비사업 고시·공개자료 기반 위치 참고 원(공식 경계 미공개)') + ' · 구역 정보: 부천시 정비사업 통합 홈페이지(2026.12.25 조회)·정비사업 추진현황(2026.6.30) · 참고용') : (z.guKey === 'gwangmyeong' ? ((z.isPublicBoundary ? '경계: 국토교통부 브이월드 연속주제 정비구역(2026.12 기준)' : '경계: 광명시 정비사업 고시·공개자료 기반 위치 참고 원(공식 경계 미공개)') + ' · 구역 정보: 광명시 정비사업 추진현황(2026.4.29)·경기도 정비사업 추진현황(2026 2Q)·광명시 고시공고 · 참고용') : '경계: 서울시 서울플랜+ OA-22712 (2026.09) · 참고용')) + '</div>'
       + '</div>';
     return h;
   }
@@ -1866,21 +1883,21 @@ main{flex:1; display:grid; grid-template-columns:minmax(0,1fr) 400px; min-height
       return;
     }
     if(DONG[activeChip]){
-      var c = dongCenter(DONG[activeChip]);
-      var pos = ll(c[0], c[1]);
-      programmaticMove(function(){
-        map.setLevel(DEFAULT_LEVEL);
-        map.setCenter(pos);
-      });
-    } else if(activeChip.indexOf('md:') === 0){
-      var bm = viewBoundsFor(activeChip);
-      if(bm){
-        var cm = [(bm.sw[0] + bm.ne[0]) / 2, (bm.sw[1] + bm.ne[1]) / 2];
+      var dsel = DONG[activeChip];
+      if(dsel.view && dsel.view.sw && dsel.view.ne){
+        var dvb = {sw:[dsel.view.sw[0], dsel.view.sw[1]], ne:[dsel.view.ne[0], dsel.view.ne[1]]};
+        programmaticMove(function(){ fitBounds(dvb); });
+      } else {
+        var c = dongCenter(dsel);
+        var pos = ll(c[0], c[1]);
         programmaticMove(function(){
           map.setLevel(DEFAULT_LEVEL);
-          map.setCenter(ll(cm[0], cm[1]));
+          map.setCenter(pos);
         });
       }
+    } else if(activeChip.indexOf('md:') === 0){
+      var bm = viewBoundsFor(activeChip);
+      if(bm) programmaticMove(function(){ fitBounds(bm); });
     } else {
       var b = viewBoundsFor(activeChip);
       if(b) programmaticMove(function(){ fitBounds(b); });

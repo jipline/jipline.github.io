@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 # -*- coding: utf-8 -*-
-"""양천·강서·은평·서대문·마포·영등포·구로·금천·관악·동작·서초·강남·송파·강동·도봉·강북·성북·노원·중랑·광진·부천 통합 경매지도 — 법원경매정보(courtauction.go.kr) 매일 자동 갱신.
+"""양천·강서·은평·서대문·마포·영등포·구로·금천·관악·동작·서초·강남·송파·강동·도봉·강북·성북·노원·중랑·광진·동대문·성동·용산·종로·중구·부천·광명 통합 경매지도 — 법원경매정보(courtauction.go.kr) 매일 자동 갱신.
 
 순수 Python 표준 라이브러리만 사용 (pip/Playwright 의존성 0, API 키 평문 없음).
 
@@ -139,6 +139,20 @@ GUS = [
                ("samjeong", "삼정동", "삼정", "오정구"), ("naedong", "내동", "내동", "오정구")],
         aliases={},
         zoneSource="부천시 정비사업 통합 홈페이지 표로보기(2026-12-25 조회, 197건) · 부천시 정비사업 추진현황(2026.6.30) · 2035 부천 노후계획도시 정비기본계획",
+    ),
+    dict(
+        key="gwangmyeong", name="광명시", short="광명", region="경기도", file="gwangmyeong.json",
+        sido="경기도", sd="41", sggs=["210"],   # 광명시 시군구코드 41210 (2026-12-26 응답 검증: 관할 수원지방법원 안산지원 B250826)
+        court="수원지방법원 안산지원", courtCode="B250826",
+        title="광명시 정비구역 · 경매물건 지도 (전체 · 8개 법정동)",
+        manifest_title="광명시 정비구역 · 경매물건 지도",
+        judge="gwangmyeong",
+        dongs=[("gm_gwangmyeong", "광명동", "광명"), ("gm_cheolsan", "철산동", "철산"),
+               ("gm_haan", "하안동", "하안"), ("gm_soha", "소하동", "소하"),
+               ("gm_noonsa", "노온사동", "노온사"), ("gm_iljik", "일직동", "일직"),
+               ("gm_gahak", "가학동", "가학"), ("gm_okgil", "옥길동", "옥길")],
+        aliases={},
+        zoneSource="국토교통부 브이월드 연속주제 정비구역(LSMD_CONT_UD602_경기, 2026.12 기준, 광명시 41210 28개 폴리곤) · 광명시 정비사업 추진현황(2026.4.29) · 경기도 도시정비사업 추진현황(2026 2Q) · 경기도 가로주택정비사업 추진현황 · 광명시 고시공고·언론 보도",
     ),
     dict(
         key="eunpyeong", name="은평구", short="은평", file="eunpyeong.json",
@@ -1132,15 +1146,34 @@ def judge_bucheon(items, pub, bc_ref):
 
 
 def judge_seoul_new(items, gu_key, pub, ref_zones):
-    """은평·서대문·…·광진·동대문·성동·용산·종로·중구: 서울 25개 구 공개 경계 전체로 판정(타 구 구역은 교차 표시), 참고 원은 자기 구 것만."""
+    """은평·서대문·…·광진·동대문·성동·용산·종로·중구·광명: 서울 25개 구(+부천·광명) 공개 경계 전체로 판정(타 구역은 교차 표시), 참고 원은 자기 구 것만."""
+    # 성능: 구역별 bbox 로 하한 거리를 먼저 계산해 현재 최근접보다 먼 구역은 상세 계산을 생략한다(결과 동일).
+    pre = []
+    for z in pub:
+        xs = []
+        ys = []
+        for p in z.get("polys") or []:
+            for q in p:
+                xs.append(q[0]); ys.append(q[1])
+        if xs:
+            pre.append((z, min(xs), max(xs), min(ys), max(ys)))
     for it in items:
         lon, lat = it["lon"], it["lat"]
         it.pop("zoneCross", None)
         it.pop("nearCross", None)
-        ev = _zone_hits(lon, lat, pub)
-        hits = [(z, d) for z, (ins, d) in zip(pub, ev) if ins]
+        hits = []
         nearest_z, nearest_d = None, None
-        for z, (ins, d) in zip(pub, ev):
+        ky = math.cos(math.radians(lat)) * 111320.0
+        for z, minx, maxx, miny, maxy in pre:
+            if nearest_d is not None:
+                dx = (minx - lon) if lon < minx else ((lon - maxx) if lon > maxx else 0.0)
+                dy = (miny - lat) if lat < miny else ((lat - maxy) if lat > maxy else 0.0)
+                if dx or dy:
+                    if math.hypot(dx * ky, dy * 111320.0) >= nearest_d:
+                        continue
+            ins, d = _zone_hits(lon, lat, [z])[0]
+            if ins:
+                hits.append((z, d))
             if nearest_d is None or d < nearest_d:
                 nearest_z, nearest_d = z, d
         if hits:
@@ -1212,7 +1245,7 @@ def view_of(dk, dname, items, zones, fallback, gu_key):
     if gu_key == "yangcheon":
         # build_data.py: 양천은 물건 좌표만으로(0.03 여유)
         margin = 0.03
-    elif gu_key in ("gangseo", "eunpyeong", "seodaemun", "mapo", "yeongdeungpo", "guro", "geumcheon", "dongjak", "gwanak", "seocho", "gangnam", "songpa", "gangdong", "dobong", "gangbuk", "seongbuk", "nowon", "jungnang", "gwangjin", "dongdaemun", "seongdong", "yongsan", "jongno", "junggu"):
+    elif gu_key in ("gangseo", "gwangmyeong", "eunpyeong", "seodaemun", "mapo", "yeongdeungpo", "guro", "geumcheon", "dongjak", "gwanak", "seocho", "gangnam", "songpa", "gangdong", "dobong", "gangbuk", "seongbuk", "nowon", "jungnang", "gwangjin", "dongdaemun", "seongdong", "yongsan", "jongno", "junggu"):
         # build_gangseo_full13.py: dongKeys 에 속한 구역(참고 원·폴리곤)까지(0.04 여유)
         margin = 0.04
         for z in zones:
@@ -1242,6 +1275,11 @@ def view_of(dk, dname, items, zones, fallback, gu_key):
         return fallback
     w, e = min(lons), max(lons)
     s, n = min(lats), max(lats)
+    MIN_SPAN = 0.012      # 물건 1건뿐인 동도 최소 범위 보장(광명 가학동 등)
+    if e - w < MIN_SPAN:
+        c = (e + w) / 2.0; w, e = c - MIN_SPAN / 2.0, c + MIN_SPAN / 2.0
+    if n - s < MIN_SPAN:
+        c = (n + s) / 2.0; s, n = c - MIN_SPAN / 2.0, c + MIN_SPAN / 2.0
     dx = (e - w) * margin
     dy = (n - s) * margin
     return dict(sw=[round(s - dy, 6), round(w - dx, 6)], ne=[round(n + dy, 6), round(e + dx, 6)])
@@ -1259,6 +1297,7 @@ def build_gu_data(gu, old_data, zones_by_gu, man_gu, today, raw_sched, raw_detai
     yc_pub = [z for z in pub(zones_by_gu["yangcheon"]) if True]
     gs_pub = pub(zones_by_gu["gangseo"])
     bc_pub = pub(zones_by_gu["bucheon"])
+    gm_pub = pub(zones_by_gu.get("gwangmyeong", []))
 
     # pub 항목에 guKey 를 보장(부천 판정의 교차 표시에 필요)
     def with_gu(zs, gk):
@@ -1283,15 +1322,15 @@ def build_gu_data(gu, old_data, zones_by_gu, man_gu, today, raw_sched, raw_detai
     elif gu["judge"] == "gangseo":
         gs_ref = [z for z in zones_by_gu["gangseo"] if z.get("ref")]
         judge_gangseo(items, with_gu(gs_pub, "gangseo"), with_gu(yc_pub, "yangcheon"), gs_ref)
-    elif gu["judge"] == "seoul_new":
+    elif gu["judge"] in ("seoul_new", "gwangmyeong"):
         pub_all = []
-        for gk2 in ("yangcheon", "gangseo", "eunpyeong", "seodaemun", "mapo", "yeongdeungpo", "guro", "geumcheon", "dongjak", "gwanak", "seocho", "gangnam", "songpa", "gangdong", "dobong", "gangbuk", "seongbuk", "nowon", "jungnang", "gwangjin", "dongdaemun", "seongdong", "yongsan", "jongno", "junggu"):
+        for gk2 in ("yangcheon", "gangseo", "eunpyeong", "seodaemun", "mapo", "yeongdeungpo", "guro", "geumcheon", "dongjak", "gwanak", "seocho", "gangnam", "songpa", "gangdong", "dobong", "gangbuk", "seongbuk", "nowon", "jungnang", "gwangjin", "dongdaemun", "seongdong", "yongsan", "jongno", "junggu", "bucheon", "gwangmyeong"):
             if gk2 in zones_by_gu:
                 pub_all += with_gu(pub(zones_by_gu[gk2]), gk2)
         own_ref = [z for z in zones_by_gu[gu_key] if z.get("ref")]
         judge_seoul_new(items, gu_key, pub_all, own_ref)
     else:  # bucheon
-        pub_all = with_gu(gs_pub, "gangseo") + with_gu(yc_pub, "yangcheon") + with_gu(bc_pub, "bucheon")
+        pub_all = with_gu(gs_pub, "gangseo") + with_gu(yc_pub, "yangcheon") + with_gu(bc_pub, "bucheon") + with_gu(gm_pub, "gwangmyeong")
         bc_ref = [z for z in zones_by_gu["bucheon"] if z.get("ref")]
         judge_bucheon(items, pub_all, bc_ref)
 
@@ -1307,7 +1346,7 @@ def build_gu_data(gu, old_data, zones_by_gu, man_gu, today, raw_sched, raw_detai
     w_to = d_to.strftime("%Y-%m-%d")
     w_today = today.strftime("%Y-%m-%d")
     w14 = d_to14.strftime("%Y-%m-%d")
-    if gu_key in ("bucheon", "eunpyeong", "seodaemun", "mapo", "yeongdeungpo", "guro", "geumcheon", "dongjak", "gwanak", "seocho", "gangnam", "songpa", "gangdong", "dobong", "gangbuk", "seongbuk", "nowon", "jungnang", "gwangjin", "dongdaemun", "seongdong", "yongsan", "jongno", "junggu"):
+    if gu_key in ("bucheon", "gwangmyeong", "eunpyeong", "seodaemun", "mapo", "yeongdeungpo", "guro", "geumcheon", "dongjak", "gwanak", "seocho", "gangnam", "songpa", "gangdong", "dobong", "gangbuk", "seongbuk", "nowon", "jungnang", "gwangjin", "dongdaemun", "seongdong", "yongsan", "jongno", "junggu"):
         sched_dates = sorted(it["maeGiil"] for it in items if not it.get("src14") and len(it.get("maeGiil") or "") == 8)
         rng = ""
         if sched_dates:
@@ -1360,6 +1399,17 @@ def build_gu_data(gu, old_data, zones_by_gu, man_gu, today, raw_sched, raw_detai
             "나머지 %d곳은 공개 경계 미확보로 부천시 정비사업 통합 홈페이지 표로보기·고시 기반 위치 참고 원(공식 경계 아님, 판정 제외)"
             % (len(zones), zones_public, zones_ref)
         )
+    elif gu_key == "gwangmyeong":
+        meta["crossIn"] = sum(1 for x in items if x["status"] == "inside" and x.get("zoneCross"))
+        meta["crossNear"] = sum(1 for x in items if x["status"] == "near" and x.get("nearCross"))
+        meta["dongsCount"] = len(gu["dongs"])
+        meta["zoneSource"] = gu.get("zoneSource", "")
+        meta["boundaryNote"] = (
+            "광명시 정비구역 %d곳 중 공개 경계가 확인된 %d곳은 국토교통부 브이월드 연속주제 정비구역(LSMD_CONT_UD602, 2026.12 기준 · 라이선스 CC BY-NC-ND) "
+            "실제 구역 경계(polys, isPublicBoundary=true)로 표시하고 경매물건 구역 안/경계 60m 인접 판정에 반영(서울 25개 구·부천시·광명시 공개 경계 전체 교차 판정) · "
+            "나머지 %d곳은 공개 경계 미확보로 광명시 정비사업 추진현황(2026.4.29)·경기도 도시정비사업 추진현황(2026 2Q)·경기도 가로주택정비사업 추진현황·광명시 고시공고·보도 기반 위치 참고 원(공식 경계 아님, 판정 제외)"
+            % (len(zones), zones_public, zones_ref)
+        )
     elif gu_key in ("eunpyeong", "seodaemun", "mapo", "yeongdeungpo", "guro", "geumcheon", "dongjak", "gwanak", "seocho", "gangnam", "songpa", "gangdong", "dobong", "gangbuk", "seongbuk", "nowon", "jungnang", "gwangjin", "dongdaemun", "seongdong", "yongsan", "jongno", "junggu"):
         meta["crossIn"] = sum(1 for x in items if x["status"] == "inside" and x.get("zoneCross"))
         meta["crossNear"] = sum(1 for x in items if x["status"] == "near" and x.get("nearCross"))
@@ -1392,7 +1442,7 @@ def build_gu_data(gu, old_data, zones_by_gu, man_gu, today, raw_sched, raw_detai
         ))
         if gu_key in ("gangseo", "bucheon"):
             st["zonesCross"] = len([z for z in zones if dk in (z.get("dongKeys") or []) and z["dong"] != dname])
-        if gu_key == "bucheon":
+        if gu_key in ("bucheon", "gwangmyeong"):
             st["refIn"] = sum(1 for x in lst if x["refIn"])
             st["refNear"] = sum(1 for x in lst if x["refNear"])
         meta["dongs"][dk] = st
@@ -1427,6 +1477,9 @@ def build_gu_data(gu, old_data, zones_by_gu, man_gu, today, raw_sched, raw_detai
         elif gu_key == "bucheon":
             by_dong[dk] = {k: st[k] for k in ("dong", "short", "bcGu", "total", "inside", "near", "outside", "cases",
                                                "zones", "zonesPublic", "zonesRef", "zonesCross")}
+        elif gu_key == "gwangmyeong":
+            by_dong[dk] = {k: st[k] for k in ("dong", "short", "total", "inside", "near", "outside", "cases",
+                                               "zones", "zonesPublic", "zonesRef", "refIn", "refNear")}
         else:
             by_dong[dk] = {k: st[k] for k in ("dong", "short", "total", "inside", "near", "outside", "cases",
                                                "zones", "zonesPublic", "zonesRef")}
@@ -1495,9 +1548,9 @@ def self_check(zones_by_gu):
         elif gk == "gangseo":
             judge_gangseo(items, pub(zones_by["gangseo"]), pub(zones_by["yangcheon"]),
                           [z for z in zones_by["gangseo"] if z.get("ref")])
-        elif gk in ("eunpyeong", "seodaemun", "mapo", "yeongdeungpo", "guro", "geumcheon", "dongjak", "gwanak", "seocho", "gangnam", "songpa", "gangdong", "dobong", "gangbuk", "seongbuk", "nowon", "jungnang", "gwangjin", "dongdaemun", "seongdong", "yongsan", "jongno", "junggu"):
+        elif gk in ("eunpyeong", "seodaemun", "mapo", "yeongdeungpo", "guro", "geumcheon", "dongjak", "gwanak", "seocho", "gangnam", "songpa", "gangdong", "dobong", "gangbuk", "seongbuk", "nowon", "jungnang", "gwangjin", "dongdaemun", "seongdong", "yongsan", "jongno", "junggu", "gwangmyeong"):
             pub_all = []
-            for gk2 in ("yangcheon", "gangseo", "eunpyeong", "seodaemun", "mapo", "yeongdeungpo", "guro", "geumcheon", "dongjak", "gwanak", "seocho", "gangnam", "songpa", "gangdong", "dobong", "gangbuk", "seongbuk", "nowon", "jungnang", "gwangjin", "dongdaemun", "seongdong", "yongsan", "jongno", "junggu"):
+            for gk2 in ("yangcheon", "gangseo", "eunpyeong", "seodaemun", "mapo", "yeongdeungpo", "guro", "geumcheon", "dongjak", "gwanak", "seocho", "gangnam", "songpa", "gangdong", "dobong", "gangbuk", "seongbuk", "nowon", "jungnang", "gwangjin", "dongdaemun", "seongdong", "yongsan", "jongno", "junggu", "bucheon", "gwangmyeong"):
                 for z in zones_by.get(gk2, []):
                     if z.get("isPublicBoundary") and z.get("polys"):
                         zz = dict(z)
@@ -1505,7 +1558,7 @@ def self_check(zones_by_gu):
                         pub_all.append(zz)
             judge_seoul_new(items, gk, pub_all, [z for z in zones_by[gk] if z.get("ref")])
         else:
-            judge_bucheon(items, pub(zones_by["gangseo"]) + pub(zones_by["yangcheon"]) + pub(zones_by["bucheon"]),
+            judge_bucheon(items, pub(zones_by["gangseo"]) + pub(zones_by["yangcheon"]) + pub(zones_by["bucheon"]) + pub(zones_by.get("gwangmyeong", [])),
                           [z for z in zones_by["bucheon"] if z.get("ref")])
 
         mism = 0

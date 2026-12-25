@@ -1,8 +1,8 @@
 {
   "schema": 1,
   "title": "🗺️ 정비구역 · 경매지도",
-  "updated": "2026-12-25",
-  "asOf": "2026-12-25",
+  "updated": "2026-12-26",
+  "asOf": "2026-12-26",
   "gus": [
     {
       "key": "yangcheon",
@@ -12902,6 +12902,247 @@
             "zonesPublic": 0,
             "zonesRef": 0,
             "zonesCross": 0
+          }
+        }
+      }
+    },
+    {
+      "key": "gwangmyeong",
+      "name": "광명시",
+      "short": "광명",
+      "region": "경기도",
+      "file": "data/gwangmyeong.json",
+      "title": "광명시 정비구역 · 경매물건 지도",
+      "asOf": "2026-12-26",
+      "source": "대법원 법원경매정보 courtauction.go.kr",
+      "window": "2026-12-26 ~ 2027-02-24 (매각예정물건 — 물건상세검색 오늘~+14일 29건 + 매각예정물건목록 오늘+15일~+60일 8건)",
+      "window2": "날짜 구간: 2026-12-26 ~ 2027-01-09 (물건상세검색, 오늘~+14일: 29건) · 2027-01-10 ~ 2027-02-24 (매각예정물건, 오늘+15일~+60일: 8건; 실제 매각기일 2027-01-19~01-26)",
+      "dongs": [
+        {
+          "key": "gm_gwangmyeong",
+          "name": "광명동",
+          "short": "광명",
+          "view": {
+            "sw": [
+              37.467929,
+              126.844555
+            ],
+            "ne": [
+              37.493092,
+              126.867858
+            ]
+          }
+        },
+        {
+          "key": "gm_cheolsan",
+          "name": "철산동",
+          "short": "철산",
+          "view": {
+            "sw": [
+              37.463866,
+              126.852194
+            ],
+            "ne": [
+              37.495729,
+              126.877516
+            ]
+          }
+        },
+        {
+          "key": "gm_haan",
+          "name": "하안동",
+          "short": "하안",
+          "view": {
+            "sw": [
+              37.455383,
+              126.862194
+            ],
+            "ne": [
+              37.475057,
+              126.8865
+            ]
+          }
+        },
+        {
+          "key": "gm_soha",
+          "name": "소하동",
+          "short": "소하",
+          "view": {
+            "sw": [
+              37.436394,
+              126.879154
+            ],
+            "ne": [
+              37.452359,
+              126.89675
+            ]
+          }
+        },
+        {
+          "key": "gm_noonsa",
+          "name": "노온사동",
+          "short": "노온사",
+          "view": null
+        },
+        {
+          "key": "gm_iljik",
+          "name": "일직동",
+          "short": "일직",
+          "view": {
+            "sw": [
+              37.413351,
+              126.868455
+            ],
+            "ne": [
+              37.426312,
+              126.887841
+            ]
+          }
+        },
+        {
+          "key": "gm_gahak",
+          "name": "가학동",
+          "short": "가학",
+          "view": {
+            "sw": [
+              37.415386,
+              126.842861
+            ],
+            "ne": [
+              37.428346,
+              126.855821
+            ]
+          }
+        },
+        {
+          "key": "gm_okgil",
+          "name": "옥길동",
+          "short": "옥길",
+          "view": null
+        }
+      ],
+      "stats": {
+        "items": 37,
+        "cases": 33,
+        "inside": 1,
+        "near": 8,
+        "outside": 28,
+        "insideCases": 1,
+        "zones": 47,
+        "zonesPublic": 27,
+        "zonesRef": 20,
+        "byDong": {
+          "gm_gwangmyeong": {
+            "dong": "광명동",
+            "short": "광명",
+            "total": 6,
+            "inside": 0,
+            "near": 1,
+            "outside": 5,
+            "cases": 6,
+            "zones": 20,
+            "zonesPublic": 12,
+            "zonesRef": 8,
+            "refIn": 0,
+            "refNear": 0
+          },
+          "gm_cheolsan": {
+            "dong": "철산동",
+            "short": "철산",
+            "total": 12,
+            "inside": 1,
+            "near": 7,
+            "outside": 4,
+            "cases": 8,
+            "zones": 13,
+            "zonesPublic": 9,
+            "zonesRef": 4,
+            "refIn": 0,
+            "refNear": 0
+          },
+          "gm_haan": {
+            "dong": "하안동",
+            "short": "하안",
+            "total": 6,
+            "inside": 0,
+            "near": 0,
+            "outside": 6,
+            "cases": 6,
+            "zones": 8,
+            "zonesPublic": 6,
+            "zonesRef": 2,
+            "refIn": 0,
+            "refNear": 0
+          },
+          "gm_soha": {
+            "dong": "소하동",
+            "short": "소하",
+            "total": 4,
+            "inside": 0,
+            "near": 0,
+            "outside": 4,
+            "cases": 4,
+            "zones": 6,
+            "zonesPublic": 0,
+            "zonesRef": 6,
+            "refIn": 0,
+            "refNear": 0
+          },
+          "gm_noonsa": {
+            "dong": "노온사동",
+            "short": "노온사",
+            "total": 0,
+            "inside": 0,
+            "near": 0,
+            "outside": 0,
+            "cases": 0,
+            "zones": 0,
+            "zonesPublic": 0,
+            "zonesRef": 0,
+            "refIn": 0,
+            "refNear": 0
+          },
+          "gm_iljik": {
+            "dong": "일직동",
+            "short": "일직",
+            "total": 8,
+            "inside": 0,
+            "near": 0,
+            "outside": 8,
+            "cases": 8,
+            "zones": 0,
+            "zonesPublic": 0,
+            "zonesRef": 0,
+            "refIn": 0,
+            "refNear": 0
+          },
+          "gm_gahak": {
+            "dong": "가학동",
+            "short": "가학",
+            "total": 1,
+            "inside": 0,
+            "near": 0,
+            "outside": 1,
+            "cases": 1,
+            "zones": 0,
+            "zonesPublic": 0,
+            "zonesRef": 0,
+            "refIn": 0,
+            "refNear": 0
+          },
+          "gm_okgil": {
+            "dong": "옥길동",
+            "short": "옥길",
+            "total": 0,
+            "inside": 0,
+            "near": 0,
+            "outside": 0,
+            "cases": 0,
+            "zones": 0,
+            "zonesPublic": 0,
+            "zonesRef": 0,
+            "refIn": 0,
+            "refNear": 0
           }
         }
       }
