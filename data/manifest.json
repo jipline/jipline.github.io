@@ -6465,9 +6465,9 @@
         "near": 2,
         "outside": 20,
         "insideCases": 3,
-        "zones": 52,
+        "zones": 53,
         "zonesPublic": 51,
-        "zonesRef": 1,
+        "zonesRef": 2,
         "byDong": {
           "wolgye": {
             "dong": "월계동",
@@ -6513,9 +6513,9 @@
             "near": 2,
             "outside": 4,
             "cases": 6,
-            "zones": 32,
+            "zones": 33,
             "zonesPublic": 32,
-            "zonesRef": 0
+            "zonesRef": 1
           },
           "junggye": {
             "dong": "중계동",
