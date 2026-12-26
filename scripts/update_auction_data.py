@@ -497,6 +497,17 @@ GUS = [
         zoneSource="국토교통부 브이월드 연속주제 정비구역(LSMD_CONT_UD602_경기, 2026.12 기준)에 광주시(41610) 공개 경계 0피처 · 경기도 도시정비사업 추진현황(2026 3분기, 2026-09-30 기준) 24개 시에 광주시 없음(0행) · 국토교통부 전국 도시정비사업 통합 데이터(2026-05-18) 경기도 광주시 0행 · 광주시 고시·공고·GH 확인상 2026-12-27 기준 지정 정비구역 없음 — 공공재개발 역동구역은 후보지·정비계획 입안제안 단계(지정 전, 2027 상반기 예정), 가로주택 경안동 38-20은 조합 미설립·사업취소·사업중단, 광주상설시장 정비사업은 전통시장법 사업으로 제외",
     ),
     dict(
+        key="yangju", name="양주시", short="양주", region="경기도", file="yangju.json",
+        sido="경기도", sd="41", sggs=["630"],   # 양주시 41630 (법원경매 검색 시군구 코드 630 — site 응답 검증 · 관할 의정부지방법원 B000214)
+        court="의정부지방법원", courtCode="B000214",
+        title="양주시 정비구역 · 경매물건 지도 (전체 · 22개 동·읍·면)",
+        manifest_title="양주시 정비구역 · 경매물건 지도",
+        judge="gy",
+        dongs=[("yj_yuyang", "유양동", "유양"), ("yj_eodun", "어둔동", "어둔"), ("yj_nambang", "남방동", "남방"), ("yj_majeon", "마전동", "마전"), ("yj_sanbuk", "산북동", "산북"), ("yj_gwangsa", "광사동", "광사"), ("yj_mansong", "만송동", "만송"), ("yj_samsung", "삼숭동", "삼숭"), ("yj_goeup", "고읍동", "고읍"), ("yj_deokjeong", "덕정동", "덕정"), ("yj_bongyang", "봉양동", "봉양"), ("yj_hoeam", "회암동", "회암"), ("yj_yuljeong", "율정동", "율정"), ("yj_okjeong", "옥정동", "옥정"), ("yj_goam", "고암동", "고암"), ("yj_deokgye", "덕계동", "덕계"), ("yj_hoeyeong", "회정동", "회정"), ("yj_baekseok", "백석읍", "백석"), ("yj_eunhyeon", "은현면", "은현"), ("yj_nam", "남면", "남"), ("yj_gwangjeok", "광적면", "광적"), ("yj_jangheung", "장흥면", "장흥")],
+        aliases={"방성리": "yj_baekseok", "오산리": "yj_baekseok", "복지리": "yj_baekseok", "가업리": "yj_baekseok", "홍죽리": "yj_baekseok", "연곡리": "yj_baekseok", "기산리": "yj_baekseok", "용암리": "yj_eunhyeon", "선암리": "yj_eunhyeon", "운암리": "yj_eunhyeon", "봉암리": "yj_eunhyeon", "하패리": "yj_eunhyeon", "도하리": "yj_eunhyeon", "신산리": "yj_nam", "신암리": "yj_nam", "구암리": "yj_nam", "경신리": "yj_nam", "입암리": "yj_nam", "황방리": "yj_nam", "한산리": "yj_nam", "상수리": "yj_nam", "두곡리": "yj_nam", "매곡리": "yj_nam", "가납리": "yj_gwangjeok", "광석리": "yj_gwangjeok", "우고리": "yj_gwangjeok", "비암리": "yj_gwangjeok", "효촌리": "yj_gwangjeok", "덕도리": "yj_gwangjeok", "석우리": "yj_gwangjeok", "교현리": "yj_jangheung", "울대리": "yj_jangheung", "부곡리": "yj_jangheung", "석현리": "yj_jangheung", "일영리": "yj_jangheung", "삼상리": "yj_jangheung", "삼하리": "yj_jangheung", "백석면": "yj_baekseok"},
+        zoneSource="국토교통부 브이월드 연속주제 정비구역(LSMD_CONT_UD602_경기, 2026.12 기준)에 양주시(41630) 공개 경계 0피처 · 경기도 도시정비사업 추진현황(2026 3분기, 2026-09-30 기준) 일반정비구역 576행에 양주시 0행 · 국토교통부 전국 도시정비사업 통합 데이터(2026-05-18) 경기도 양주시 0행 · 경기도 가로주택정비사업 추진현황(2026.8) 양주시 0행 · 양주시 고시·공고 확인상 2026-12-27 기준 지정 정비구역 없음 — 덕계5구역은 정비예정구역 단계(2026-06-08 공개 서비스 확인), 신산Ⅰ·Ⅱ·덕계Ⅰ·Ⅱ·Ⅳ는 2021-11-15 정비예정구역 해제, 회정·용암1지구·백석지구 등은 도시개발사업, 덕계공업지구 특별계획구역은 지구단위계획 특별계획구역으로 제외",
+    ),
+    dict(
         key="bupyeong", name="부평구", short="부평", region="인천광역시", file="bupyeong.json",
         sido="인천광역시", sd="28", sggs=["240"],   # 인천광역시 부평구 (법정동코드 28237 · 법원경매 시군구코드 240 — site pgjUtil.getAdongSggLst 확인 · 관할 인천지방법원 B000240)
         court="인천지방법원", courtCode="B000240",
@@ -1029,6 +1040,8 @@ UJB_GUS = ("uijeongbu",)
 GIMPO_GUS = ("gimpo",)
 # 경기도 광주시 — 2026-12-27 추가
 GWANGJU_GUS = ("gwangju",)
+# 경기도 양주시 — 2026-12-27 추가
+YANGJU_GUS = ("yangju",)
 # 인천광역시 1차 5개 구(부평·계양·남동·서해·검단) — 2026-12-26 추가
 IC_GUS = ("bupyeong", "gyeyang", "namdong", "seohae", "geomdan")
 # 인천광역시 2차 4개 구(미추홀·연수·제물포·영종) — 2026-12-26 추가
@@ -1883,7 +1896,7 @@ def run_judges(gu, items, zones_by_gu, prev_items):
         judge_gangseo(items, with_gu(gs_pub, "gangseo"), with_gu(yc_pub, "yangcheon"), gs_ref)
     elif gu["judge"] in ("seoul_new", "gwangmyeong", "sw5", "gg3", "gy"):
         pub_all = []
-        for gk2 in ("yangcheon", "gangseo", "eunpyeong", "seodaemun", "mapo", "yeongdeungpo", "guro", "geumcheon", "dongjak", "gwanak", "seocho", "gangnam", "songpa", "gangdong", "dobong", "gangbuk", "seongbuk", "nowon", "jungnang", "gwangjin", "dongdaemun", "seongdong", "yongsan", "jongno", "junggu", "bucheon", "gwangmyeong") + SW5_GUS + GG3_GUS + GY_GUS + PAJU_GUS + YONGIN_GUS + HNG_GUS + UJB_GUS + GIMPO_GUS + IC_GUS + IC2_GUS + IC3_GUS + GWANGJU_GUS:
+        for gk2 in ("yangcheon", "gangseo", "eunpyeong", "seodaemun", "mapo", "yeongdeungpo", "guro", "geumcheon", "dongjak", "gwanak", "seocho", "gangnam", "songpa", "gangdong", "dobong", "gangbuk", "seongbuk", "nowon", "jungnang", "gwangjin", "dongdaemun", "seongdong", "yongsan", "jongno", "junggu", "bucheon", "gwangmyeong") + SW5_GUS + GG3_GUS + GY_GUS + PAJU_GUS + YONGIN_GUS + HNG_GUS + UJB_GUS + GIMPO_GUS + IC_GUS + IC2_GUS + IC3_GUS + GWANGJU_GUS + YANGJU_GUS:
             if gk2 in zones_by_gu:
                 pub_all += with_gu(pub(zones_by_gu[gk2]), gk2)
         own_ref = [z for z in zones_by_gu[gu_key] if z.get("ref")]
@@ -1947,7 +1960,7 @@ def view_of(dk, dname, items, zones, fallback, gu_key):
     if gu_key == "yangcheon":
         # build_data.py: 양천은 물건 좌표만으로(0.03 여유)
         margin = 0.03
-    elif gu_key in ("gangseo", "gwangmyeong", "eunpyeong", "seodaemun", "mapo", "yeongdeungpo", "guro", "geumcheon", "dongjak", "gwanak", "seocho", "gangnam", "songpa", "gangdong", "dobong", "gangbuk", "seongbuk", "nowon", "jungnang", "gwangjin", "dongdaemun", "seongdong", "yongsan", "jongno", "junggu") + SW5_GUS + GG3_GUS + GY_GUS + PAJU_GUS + YONGIN_GUS + HNG_GUS + UJB_GUS + GIMPO_GUS + IC_GUS + IC2_GUS + IC3_GUS + GWANGJU_GUS:
+    elif gu_key in ("gangseo", "gwangmyeong", "eunpyeong", "seodaemun", "mapo", "yeongdeungpo", "guro", "geumcheon", "dongjak", "gwanak", "seocho", "gangnam", "songpa", "gangdong", "dobong", "gangbuk", "seongbuk", "nowon", "jungnang", "gwangjin", "dongdaemun", "seongdong", "yongsan", "jongno", "junggu") + SW5_GUS + GG3_GUS + GY_GUS + PAJU_GUS + YONGIN_GUS + HNG_GUS + UJB_GUS + GIMPO_GUS + IC_GUS + IC2_GUS + IC3_GUS + GWANGJU_GUS + YANGJU_GUS:
         # build_gangseo_full13.py: dongKeys 에 속한 구역(참고 원·폴리곤)까지(0.04 여유)
         margin = 0.04
         for z in zones:
@@ -2008,7 +2021,7 @@ def build_gu_data(gu, old_data, zones_by_gu, man_gu, today, raw_sched, raw_detai
     w_to = d_to.strftime("%Y-%m-%d")
     w_today = today.strftime("%Y-%m-%d")
     w14 = d_to14.strftime("%Y-%m-%d")
-    if gu_key in ("bucheon", "gwangmyeong", "eunpyeong", "seodaemun", "mapo", "yeongdeungpo", "guro", "geumcheon", "dongjak", "gwanak", "seocho", "gangnam", "songpa", "gangdong", "dobong", "gangbuk", "seongbuk", "nowon", "jungnang", "gwangjin", "dongdaemun", "seongdong", "yongsan", "jongno", "junggu") + SW5_GUS + GG3_GUS + GY_GUS + PAJU_GUS + YONGIN_GUS + HNG_GUS + UJB_GUS + GIMPO_GUS + IC_GUS + IC2_GUS + IC3_GUS + GWANGJU_GUS:
+    if gu_key in ("bucheon", "gwangmyeong", "eunpyeong", "seodaemun", "mapo", "yeongdeungpo", "guro", "geumcheon", "dongjak", "gwanak", "seocho", "gangnam", "songpa", "gangdong", "dobong", "gangbuk", "seongbuk", "nowon", "jungnang", "gwangjin", "dongdaemun", "seongdong", "yongsan", "jongno", "junggu") + SW5_GUS + GG3_GUS + GY_GUS + PAJU_GUS + YONGIN_GUS + HNG_GUS + UJB_GUS + GIMPO_GUS + IC_GUS + IC2_GUS + IC3_GUS + GWANGJU_GUS + YANGJU_GUS:
         sched_dates = sorted(it["maeGiil"] for it in items if not it.get("src14") and len(it.get("maeGiil") or "") == 8)
         rng = ""
         if sched_dates:
@@ -2063,7 +2076,7 @@ def build_gu_data(gu, old_data, zones_by_gu, man_gu, today, raw_sched, raw_detai
             "나머지 %d곳은 공개 경계 미확보로 부천시 정비사업 통합 홈페이지 표로보기·고시 기반 위치 참고 원(공식 경계 아님, 판정 제외)"
             % (len(zones), zones_public, zones_ref)
         )
-    elif gu_key == "gwangmyeong" or gu_key in SW5_GUS + GG3_GUS + GY_GUS + PAJU_GUS + YONGIN_GUS + HNG_GUS + UJB_GUS + GIMPO_GUS + IC_GUS + IC2_GUS + IC3_GUS + GWANGJU_GUS:
+    elif gu_key == "gwangmyeong" or gu_key in SW5_GUS + GG3_GUS + GY_GUS + PAJU_GUS + YONGIN_GUS + HNG_GUS + UJB_GUS + GIMPO_GUS + IC_GUS + IC2_GUS + IC3_GUS + GWANGJU_GUS + YANGJU_GUS:
         meta["crossIn"] = sum(1 for x in items if x["status"] == "inside" and x.get("zoneCross") and not x.get("check"))
         meta["crossNear"] = sum(1 for x in items if x["status"] == "near" and x.get("nearCross") and not x.get("check"))
         meta["dongsCount"] = len(gu["dongs"])
@@ -2138,6 +2151,17 @@ def build_gu_data(gu, old_data, zones_by_gu, man_gu, today, raw_sched, raw_detai
                 "광주시 고시·공고·GH 확인상 공공재개발 역동구역은 후보지 선정(2022.11)·정비계획 입안제안(2026.07) 단계로 정비구역 지정 전(2027 상반기 예정)이라 미포함, "
                 "경기도 가로주택정비사업 추진현황(2026.8) 경안동 38-20 (가칭)경안동 가로주택정비사업은 조합 미설립·사업취소·기타(사업중단)로 제외, "
                 "광주상설시장 정비사업은 「전통시장 및 상점가 육성을 위한 특별법」 사업으로 도시정비법 정비구역이 아니어서 제외 · "
+                "경매물건 구역 안/경계 60m 인접 판정은 공개 경계가 있는 다른 지역(서울 25개 구·경기·인천광역시 11개 구·군 공개 경계 전체) 구역과 교차 판정"
+            )
+        elif gu_key in YANGJU_GUS:   # 경기도 양주시 (2026-12-27 기준 지정 정비구역 0곳)
+            meta["boundaryNote"] = (
+                "양주시 정비구역 0곳(2026-12-27 기준) — 국토교통부 브이월드 연속주제 정비구역(LSMD_CONT_UD602_경기, 2026.12 기준)에 양주시 공개 경계 0피처 · "
+                "경기도 도시정비사업 추진현황(2026 3분기, 2026-09-30 기준) 일반정비구역 576행에 양주시 0행 · 국토교통부 전국 도시정비사업 통합 데이터(2026-05-18) 경기도 양주시 0행 · "
+                "경기도 가로주택정비사업 추진현황(2026.8) 양주시 0행 · 양주시 고시·공고(2025~2026) 확인상 지정 정비구역·소규모재건축·소규모재개발·자율주택정비 고시 없음 · "
+                "양주시 도시·주거환경정비기본계획(2011.05.20, 2035)은 정비예정구역 단계이며 신산Ⅰ·Ⅱ·덕계Ⅰ·Ⅱ·Ⅳ 5개소는 2021-11-15 해제 · "
+                "덕계동 덕계5구역은 정비예정구역 지정(2026-06-08 공개 서비스 확인) 단계로 정비구역 지정 전이라 미포함 · "
+                "회정지구·용암1지구·백석지구·양주역세권·양주샘내·가석지구는 도시개발사업, 덕계공업지구 특별계획구역(지웰 엘리움 양주 덕계역)은 지구단위계획 특별계획구역, "
+                "회천지구는 택지개발지구, 양주장흥은 공공주택지구(2026-07-31 국토부 고시), 삼숭지역주택조합은 지역주택조합, 덕정역 공간혁신구역은 공간재구조화사업으로 도시정비법 정비구역이 아니어서 제외 · "
                 "경매물건 구역 안/경계 60m 인접 판정은 공개 경계가 있는 다른 지역(서울 25개 구·경기·인천광역시 11개 구·군 공개 경계 전체) 구역과 교차 판정"
             )
         elif gu_key in IC3_GUS:   # 인천광역시 강화군·옹진군 (잔여 2개 군)
@@ -2223,7 +2247,7 @@ def build_gu_data(gu, old_data, zones_by_gu, man_gu, today, raw_sched, raw_detai
         ))
         if gu_key in ("gangseo", "bucheon"):
             st["zonesCross"] = len([z for z in zones if dk in (z.get("dongKeys") or []) and z["dong"] != dname])
-        if gu_key in ("bucheon", "gwangmyeong") or gu_key in SW5_GUS + GG3_GUS + GY_GUS + PAJU_GUS + YONGIN_GUS + HNG_GUS + UJB_GUS + GIMPO_GUS + IC_GUS + IC2_GUS + IC3_GUS + GWANGJU_GUS:
+        if gu_key in ("bucheon", "gwangmyeong") or gu_key in SW5_GUS + GG3_GUS + GY_GUS + PAJU_GUS + YONGIN_GUS + HNG_GUS + UJB_GUS + GIMPO_GUS + IC_GUS + IC2_GUS + IC3_GUS + GWANGJU_GUS + YANGJU_GUS:
             st["refIn"] = sum(1 for x in lst if x["refIn"])
             st["refNear"] = sum(1 for x in lst if x["refNear"])
         meta["dongs"][dk] = st
@@ -2258,7 +2282,7 @@ def build_gu_data(gu, old_data, zones_by_gu, man_gu, today, raw_sched, raw_detai
         elif gu_key == "bucheon":
             by_dong[dk] = {k: st[k] for k in ("dong", "short", "bcGu", "total", "inside", "near", "outside", "check", "checkCoord", "checkBoundary", "cases",
                                                "zones", "zonesPublic", "zonesRef", "zonesCross")}
-        elif gu_key == "gwangmyeong" or gu_key in SW5_GUS + GG3_GUS + GY_GUS + PAJU_GUS + YONGIN_GUS + HNG_GUS + UJB_GUS + GIMPO_GUS + IC_GUS + IC2_GUS + IC3_GUS + GWANGJU_GUS:
+        elif gu_key == "gwangmyeong" or gu_key in SW5_GUS + GG3_GUS + GY_GUS + PAJU_GUS + YONGIN_GUS + HNG_GUS + UJB_GUS + GIMPO_GUS + IC_GUS + IC2_GUS + IC3_GUS + GWANGJU_GUS + YANGJU_GUS:
             by_dong[dk] = {k: st[k] for k in ("dong", "short", "total", "inside", "near", "outside", "check", "checkCoord", "checkBoundary", "cases",
                                                "zones", "zonesPublic", "zonesRef", "refIn", "refNear")}
         else:
@@ -2403,7 +2427,7 @@ def rejudge_all(old, manifest, zones_by_gu, jibun_cache, cache_dirty, today, onl
                     cross_near += 1
             meta["crossIn"] = cross_in
             meta["crossNear"] = cross_near
-        elif gk in ("bucheon", "gwangmyeong", "eunpyeong", "seodaemun", "mapo", "yeongdeungpo", "guro", "geumcheon", "dongjak", "gwanak", "seocho", "gangnam", "songpa", "gangdong", "dobong", "gangbuk", "seongbuk", "nowon", "jungnang", "gwangjin", "dongdaemun", "seongdong", "yongsan", "jongno", "junggu") + SW5_GUS + GG3_GUS + GY_GUS + PAJU_GUS + YONGIN_GUS + HNG_GUS + UJB_GUS + GIMPO_GUS + IC_GUS + IC2_GUS + IC3_GUS + GWANGJU_GUS:
+        elif gk in ("bucheon", "gwangmyeong", "eunpyeong", "seodaemun", "mapo", "yeongdeungpo", "guro", "geumcheon", "dongjak", "gwanak", "seocho", "gangnam", "songpa", "gangdong", "dobong", "gangbuk", "seongbuk", "nowon", "jungnang", "gwangjin", "dongdaemun", "seongdong", "yongsan", "jongno", "junggu") + SW5_GUS + GG3_GUS + GY_GUS + PAJU_GUS + YONGIN_GUS + HNG_GUS + UJB_GUS + GIMPO_GUS + IC_GUS + IC2_GUS + IC3_GUS + GWANGJU_GUS + YANGJU_GUS:
             meta["crossIn"] = sum(1 for x in items if x["status"] == "inside" and x.get("zoneCross") and not x.get("check"))
             meta["crossNear"] = sum(1 for x in items if x["status"] == "near" and x.get("nearCross") and not x.get("check"))
         meta["date"] = today_s
