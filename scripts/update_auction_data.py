@@ -476,7 +476,7 @@ GUS = [
     ),
     dict(
         key="bupyeong", name="부평구", short="부평", region="인천광역시", file="bupyeong.json",
-        sido="인천광역시", sd="28", sggs=["237"],   # 인천광역시 부평구 (법정동코드 28237 · 관할 인천지방법원 B000240)
+        sido="인천광역시", sd="28", sggs=["240"],   # 인천광역시 부평구 (법정동코드 28237 · 법원경매 시군구코드 240 — site pgjUtil.getAdongSggLst 확인 · 관할 인천지방법원 B000240)
         court="인천지방법원", courtCode="B000240",
         title="부평구 정비구역 · 경매물건 지도 (전체 · 9개 법정동)",
         manifest_title="부평구 정비구역 · 경매물건 지도",
@@ -487,7 +487,7 @@ GUS = [
     ),
     dict(
         key="gyeyang", name="계양구", short="계양", region="인천광역시", file="gyeyang.json",
-        sido="인천광역시", sd="28", sggs=["245"],   # 인천광역시 계양구 (법정동코드 28245 · 관할 인천지방법원 B000240)
+        sido="인천광역시", sd="28", sggs=["250"],   # 인천광역시 계양구 (법정동코드 28245 · 법원경매 시군구코드 250 — site pgjUtil.getAdongSggLst 확인 · 관할 인천지방법원 B000240)
         court="인천지방법원", courtCode="B000240",
         title="계양구 정비구역 · 경매물건 지도 (전체 · 23개 법정동)",
         manifest_title="계양구 정비구역 · 경매물건 지도",
@@ -509,7 +509,7 @@ GUS = [
     ),
     dict(
         key="seohae", name="서해구", short="서해", region="인천광역시", file="seohae.json",
-        sido="인천광역시", sd="28", sggs=["275"],   # 인천광역시 서해구 (법정동코드 28275 · 관할 인천지방법원 B000240)
+        sido="인천광역시", sd="28", sggs=["275", "260"],   # 인천광역시 서해구 (법정동코드 28275 · 옛 서구 260 소속 물건도 260으로 검색되고 hjguDong(가좌·석남 등)으로 서해구 동 매칭 · 관할 인천지방법원 B000240)
         court="인천지방법원", courtCode="B000240",
         title="서해구 정비구역 · 경매물건 지도 (전체 · 11개 법정동)",
         manifest_title="서해구 정비구역 · 경매물건 지도",
@@ -520,7 +520,7 @@ GUS = [
     ),
     dict(
         key="geomdan", name="검단구", short="검단", region="인천광역시", file="geomdan.json",
-        sido="인천광역시", sd="28", sggs=["290"],   # 인천광역시 검단구 (법정동코드 28290 · 관할 인천지방법원 B000240)
+        sido="인천광역시", sd="28", sggs=["290", "260"],   # 인천광역시 검단구 (법정동코드 28290 · 옛 서구 260 소속 물건도 260으로 검색되고 hjguDong(마전·당하 등)으로 검단구 동 매칭 · 관할 인천지방법원 B000240)
         court="인천지방법원", courtCode="B000240",
         title="검단구 정비구역 · 경매물건 지도 (전체 · 10개 법정동)",
         manifest_title="검단구 정비구역 · 경매물건 지도",
