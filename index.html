@@ -406,6 +406,7 @@ main{flex:1; display:grid; grid-template-columns:minmax(0,1fr) 400px; min-height
 .inq-privacy .fine{color:#64748B; font-size:10.5px; margin-top:3px;}
 .inq-note{font-size:10.5px; color:#64748B; line-height:1.45; margin:9px 0 0;}
 .inq-formerr{margin-top:10px; padding:8px 10px; border-radius:8px; background:#FFF1F2; border:1px solid #FDA4AF; color:#9F1239; font-size:12px; font-weight:700; line-height:1.45;}
+.inq-formerr b{font-weight:800;}
 .inq-formerr[hidden]{display:none;}
 .inq-submit{display:block; width:100%; margin-top:12px; padding:12px 14px; border:none; border-radius:11px; background:#16243D; color:#fff; font-family:inherit; font-size:15px; font-weight:800; cursor:pointer; line-height:1.25;}
 .inq-submit:hover{background:#24385C;}
@@ -630,7 +631,8 @@ main{flex:1; display:grid; grid-template-columns:minmax(0,1fr) 400px; min-height
     </div>
     <div class="inq-body">
       <div class="inq-auto" id="inqAuto" aria-label="선택한 경매 물건 정보"></div>
-      <form id="inqForm" novalidate>
+      <form id="inqForm" novalidate action="https://formsubmit.co/cjam2@naver.com" method="POST" target="inqHiddenFrame" accept-charset="UTF-8">
+        <div id="inqHidden" hidden></div>
         <div class="inq-field" id="inqF-type" role="group" aria-labelledby="inqTypeLbl">
           <span class="inq-label" id="inqTypeLbl">문의 유형<span class="req">필수</span><span class="opt">복수 선택 가능</span></span>
           <div class="iqchips" id="inqTypes">
@@ -643,17 +645,17 @@ main{flex:1; display:grid; grid-template-columns:minmax(0,1fr) 400px; min-height
         </div>
         <div class="inq-field" id="inqF-name">
           <label for="inqName">이름<span class="req">필수</span></label>
-          <input class="inq-input" id="inqName" name="name" type="text" autocomplete="name" placeholder="예: 홍길동" maxlength="30">
+          <input class="inq-input" id="inqName" type="text" autocomplete="name" placeholder="예: 홍길동" maxlength="30">
           <p class="inq-err">이름을 입력해 주세요.</p>
         </div>
         <div class="inq-field" id="inqF-phone">
           <label for="inqPhone">연락처<span class="req">필수</span></label>
-          <input class="inq-input" id="inqPhone" name="phone" type="tel" inputmode="tel" autocomplete="tel" placeholder="예: 010-1234-5678" maxlength="20">
+          <input class="inq-input" id="inqPhone" type="tel" inputmode="tel" autocomplete="tel" placeholder="예: 010-1234-5678" maxlength="20">
           <p class="inq-err">연락처를 정확히 입력해 주세요. (예: 010-1234-5678)</p>
         </div>
         <div class="inq-field" id="inqF-memo">
           <label for="inqMemo">간단 메모<span class="opt">선택</span></label>
-          <textarea class="inq-textarea" id="inqMemo" name="memo" maxlength="500" placeholder="궁금하신 내용을 간단히 적어 주세요. (선택)"></textarea>
+          <textarea class="inq-textarea" id="inqMemo" maxlength="500" placeholder="궁금하신 내용을 간단히 적어 주세요. (선택)"></textarea>
         </div>
         <div class="inq-consent" id="inqF-consent">
           <label class="iqconsent" for="inqConsent">
@@ -675,12 +677,13 @@ main{flex:1; display:grid; grid-template-columns:minmax(0,1fr) 400px; min-height
       <div class="inq-success" id="inqSuccess" hidden>
         <div class="ico" aria-hidden="true">✓</div>
         <div class="t">상담 신청이 접수되었습니다</div>
-        <div class="m">남겨 주신 연락처로 확인 후 연락드립니다.<br>감사합니다.</div>
+        <div class="m">빠르게 연락드리겠습니다.<br>남겨 주신 연락처로 확인 후 연락드립니다.</div>
         <button type="button" class="inq-submit" id="inqDone">닫기</button>
       </div>
     </div>
   </div>
 </div>
+<iframe name="inqHiddenFrame" id="inqHiddenFrame" title="상담 신청 전송" aria-hidden="true" tabindex="-1" style="position:absolute; width:0; height:0; border:0;"></iframe>
 <div id="srcbar"><div class="srcline"><span id="srcShort">출처: 대법원 법원경매정보(2026-12-25) · 서울시 서울플랜+ · 국토교통부 브이월드(CC BY-NC-ND) · © Kakao · 참고용(법적 효력 없음)</span><button type="button" id="srcMoreBtn" aria-expanded="false" aria-controls="srcFull">출처 안내</button></div><div id="srcFull" hidden><div id="srcFullText">출처: 대법원 법원경매정보(courtauction.go.kr) 매각예정물건 2026-12-25 조회 · 구역 경계: 서울시 서울플랜+ 도시계획사업 공간정보 OA-22712(2026.09)(양천·강서·은평·서대문·마포·영등포·구로·금천·관악·동작·서초·강남·송파·강동·도봉·강북·성북) · 부천시 정비구역 경계: 국토교통부 브이월드 연속주제 정비구역(2026.12 기준) 16곳(실제 구역 경계, CC BY-NC-ND) · 나머지 181곳은 부천시 정비사업 통합 홈페이지 표로보기·고시 기반 위치 참고 원(판정 제외) · 배경지도 © Kakao (카카오맵) · 경계 미공개 263곳은 위치 참고 원(판정 제외) · 참고용(법적 효력 없음)</div><div id="installGuide" class="install-guide" hidden><div><b>📲 홈 화면에 추가</b> · iPhone·iPad Safari는 공유 → <b>홈 화면에 추가</b>, Android Chrome은 메뉴 ⋮ → <b>홈 화면에 추가</b></div><div><b>🔖 북마크(Ctrl+D)</b> · PC에서 <b>Ctrl+D</b>(Mac <b>⌘+D</b>)로 즐겨찾기에 저장</div><div><b>🏠 시작페이지 설정</b> · 브라우저 설정의 <b>시작페이지</b>에 이 주소를 지정하면 열 때마다 바로 열립니다</div></div></div></div>
 
 <script src="regions.js"></script>
@@ -879,11 +882,34 @@ main{flex:1; display:grid; grid-template-columns:minmax(0,1fr) 400px; min-height
   }
   function inqClearErrors(){
     ['inqF-type','inqF-name','inqF-phone','inqF-consent'].forEach(function(id){ var el = document.getElementById(id); if(el) el.classList.remove('err'); });
-    var e = inq$('inqFormErr'); if(e){ e.hidden = true; e.textContent = ''; }
+    var e = inq$('inqFormErr'); if(e){ e.hidden = true; e.textContent = ''; e.removeAttribute('data-kind'); }
+  }
+  function inqMissing(){
+    var miss = [];
+    var types = document.querySelectorAll('#inqTypes input[type="checkbox"]:checked').length;
+    if(!types) miss.push('문의 유형');
+    var nameEl = inq$('inqName'), phoneEl = inq$('inqPhone'), consentEl = inq$('inqConsent');
+    if(!nameEl.value.trim()) miss.push('이름');
+    var digits = phoneEl.value.replace(/[^0-9]/g, '');
+    if(digits.length < 9 || digits.length > 11) miss.push('연락처(9~11자리 숫자)');
+    if(!consentEl.checked) miss.push('개인정보 수집·이용 동의');
+    return miss;
+  }
+  function inqShowSummary(miss){
+    var e = inq$('inqFormErr'); if(!e) return;
+    if(!miss.length){ e.hidden = true; e.textContent = ''; e.removeAttribute('data-kind'); return; }
+    e.setAttribute('data-kind', 'missing');
+    e.innerHTML = '<b>필수 항목을 입력해 주세요:</b> ' + miss.map(function(s){ return esc(s); }).join(', ');
+    e.hidden = false;
+  }
+  function inqRefreshSummary(){
+    var e = inq$('inqFormErr'); if(!e || e.hidden || e.getAttribute('data-kind') !== 'missing') return;
+    inqShowSummary(inqMissing());
   }
   function inqReset(){
     var form = inq$('inqForm');
     if(form){ form.reset(); form.hidden = false; }
+    var hb = inq$('inqHidden'); if(hb) hb.innerHTML = '';
     var succ = inq$('inqSuccess'); if(succ) succ.hidden = true;
     inqClearErrors();
     inqBusy = false;
@@ -917,8 +943,18 @@ main{flex:1; display:grid; grid-template-columns:minmax(0,1fr) 400px; min-height
     var digits = phoneEl.value.replace(/[^0-9]/g, '');
     if(digits.length < 9 || digits.length > 11){ inqShowErr('inqF-phone'); if(!firstBad) firstBad = phoneEl; }
     if(!consentEl.checked){ inqShowErr('inqF-consent'); if(!firstBad) firstBad = consentEl; }
+    var missing = inqMissing();
+    if(missing.length){
+      inqShowSummary(missing);
+      var errBox = inq$('inqFormErr');
+      if(firstBad && firstBad.focus){ try { firstBad.focus({preventScroll:true}); } catch(e){} }
+      if(errBox && errBox.scrollIntoView){
+        try { errBox.scrollIntoView({behavior:'smooth', block:'center'}); } catch(e){ try { errBox.scrollIntoView(); } catch(e2){} }
+      }
+      return null;
+    }
     if(firstBad){
-      try { firstBad.focus(); } catch(e){}
+      try { firstBad.focus({preventScroll:true}); } catch(e){}
       return null;
     }
     return {types: types, name: nameEl.value.trim(), phone: phoneEl.value.trim(), memo: memoEl.value.trim()};
@@ -954,44 +990,33 @@ main{flex:1; display:grid; grid-template-columns:minmax(0,1fr) 400px; min-height
       '접수 경로': '집라인 물건 상세 팝업'
     };
   }
+  function inqFillHidden(payload){
+    var box = inq$('inqHidden'); if(!box) return;
+    box.innerHTML = '';
+    Object.keys(payload).forEach(function(k){
+      var inp = document.createElement('input');
+      inp.type = 'hidden';
+      inp.name = k;
+      inp.value = String(payload[k] == null ? '' : payload[k]);
+      box.appendChild(inp);
+    });
+  }
   function inqSubmitHandler(ev){
-    ev.preventDefault();
-    if(inqBusy || !inqItem) return;
+    if(inqBusy || !inqItem){ ev.preventDefault(); return; }
     var v = inqValidate();
-    if(!v) return;
+    if(!v){ ev.preventDefault(); return; }
     inqBusy = true;
+    var errBox = inq$('inqFormErr'); if(errBox){ errBox.hidden = true; errBox.textContent = ''; errBox.removeAttribute('data-kind'); }
+    // 표준 Form POST(https://formsubmit.co/cjam2@naver.com, target=inqHiddenFrame) — 숨김 iframe으로 전송
+    inqFillHidden(inqPayload(inqItem, v));
     var sb = inq$('inqSubmit');
-    sb.disabled = true; sb.textContent = '전송 중…';
-    var errBox = inq$('inqFormErr'); errBox.hidden = true;
-    var payload = inqPayload(inqItem, v);
-    var ctrl = (typeof AbortController !== 'undefined') ? new AbortController() : null;
-    var timer = ctrl ? setTimeout(function(){ try { ctrl.abort(); } catch(e){} }, 20000) : 0;
-    fetch('https://formsubmit.co/ajax/' + INQ_MAIL, {
-      method: 'POST',
-      headers: {'Content-Type': 'application/json', 'Accept': 'application/json'},
-      body: JSON.stringify(payload),
-      signal: ctrl ? ctrl.signal : undefined
-    }).then(function(res){
-      return res.json().catch(function(){ return null; }).then(function(data){
-        if(!res.ok) throw new Error('HTTP ' + res.status);
-        var ok = data && (data.success === true || data.success === 'true');
-        if(!ok) throw new Error((data && data.message) || '전송 실패');
-        return data;
-      });
-    }).then(function(){
-      clearTimeout(timer);
-      inqBusy = false;
-      sb.disabled = false; sb.textContent = '상담 신청 보내기';
+    if(sb){ sb.disabled = true; sb.textContent = '전송 중…'; }
+    setTimeout(function(){
       var form = inq$('inqForm'); if(form) form.hidden = true;
       var succ = inq$('inqSuccess'); if(succ) succ.hidden = false;
-    }).catch(function(err){
-      clearTimeout(timer);
       inqBusy = false;
-      var msg = (err && err.name === 'AbortError') ? '응답 시간이 초과되었습니다.' : '네트워크 또는 전송 오류가 발생했습니다.';
-      errBox.textContent = '상담 신청 전송에 실패했습니다. ' + msg + ' 잠시 후 버튼을 눌러 다시 시도해 주세요.';
-      errBox.hidden = false;
-      sb.disabled = false; sb.textContent = '다시 시도';
-    });
+      if(sb){ sb.disabled = false; sb.textContent = '상담 신청 보내기'; }
+    }, 500);
   }
   function bindInquiryUI(){
     var ov = inq$('inqOverlay'); if(!ov) return;
@@ -1000,10 +1025,10 @@ main{flex:1; display:grid; grid-template-columns:minmax(0,1fr) 400px; min-height
     ov.addEventListener('click', function(e){ if(e.target === ov) closeInquiry(); });
     document.addEventListener('keydown', function(e){ if((e.key === 'Escape' || e.keyCode === 27) && !ov.hidden){ e.stopPropagation(); closeInquiry(); } });
     var form = inq$('inqForm'); if(form) form.addEventListener('submit', inqSubmitHandler);
-    var typesEl = inq$('inqTypes'); if(typesEl) typesEl.addEventListener('change', function(){ var f = inq$('inqF-type'); if(f) f.classList.remove('err'); });
-    var n = inq$('inqName'); if(n) n.addEventListener('input', function(){ var f = inq$('inqF-name'); if(f) f.classList.remove('err'); });
-    var ph = inq$('inqPhone'); if(ph) ph.addEventListener('input', function(){ var f = inq$('inqF-phone'); if(f) f.classList.remove('err'); });
-    var cs = inq$('inqConsent'); if(cs) cs.addEventListener('change', function(){ var f = inq$('inqF-consent'); if(f) f.classList.remove('err'); });
+    var typesEl = inq$('inqTypes'); if(typesEl) typesEl.addEventListener('change', function(){ var f = inq$('inqF-type'); if(f) f.classList.remove('err'); inqRefreshSummary(); });
+    var n = inq$('inqName'); if(n) n.addEventListener('input', function(){ var f = inq$('inqF-name'); if(f) f.classList.remove('err'); inqRefreshSummary(); });
+    var ph = inq$('inqPhone'); if(ph) ph.addEventListener('input', function(){ var f = inq$('inqF-phone'); if(f) f.classList.remove('err'); inqRefreshSummary(); });
+    var cs = inq$('inqConsent'); if(cs) cs.addEventListener('change', function(){ var f = inq$('inqF-consent'); if(f) f.classList.remove('err'); inqRefreshSummary(); });
   }
   function fetchJson(url){
     return fetch(url, {cache:'no-cache'}).then(function(r){ if(!r.ok) throw new Error('HTTP ' + r.status + ' ' + url); return r.json(); });
