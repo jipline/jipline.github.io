@@ -8,6 +8,15 @@
   python3 scripts/update_auction_data.py --dry-run       # 조회·재판정·비교만 하고 저장소 파일은 쓰지 않음
   python3 scripts/update_auction_data.py --dry-run --only bucheon --out-dir /tmp/auction_out
   python3 scripts/update_auction_data.py --self-check    # 네트워크 없이 기존 데이터로 판정 로직만 검증
+  python3 scripts/update_auction_data.py --rejudge       # (네트워크 수집 없이) 지번 좌표 캐시 기준으로 기존 데이터 좌표·판정·집계 재계산
+
+좌표·판정 원칙 (2026-12-26 확정 — 신규 지역에도 예외 없이 적용)
+  * 좌표는 지번 주소 기반(카카오 지번 조회)을 무조건 1순위로 쓴다. 조회 결과는 scripts/geocode_cache.json 에 쌓고,
+    주소검색응답이 REGION_ADDR(지번) + 같은 동 + 본번·부번·산 일치일 때만 채택한다.
+  * 지번 좌표를 확정하지 못하면 법원 좌표를 임시 표시용으로만 쓰고 coordNeedsCheck=true 로 남긴다(확정 판정 금지).
+  * 지번 좌표가 공개 경계에서 5m 이내(안쪽 깊이 또는 인접 거리)면 checkKind='boundary' 로 '경계 확인 필요'.
+  * 확인 필요(check=true) 물건은 inside/near/outside 집계·필터에서 별도(check)로 세고 total = inside+near+outside+check.
+  * 매일 갱신 때 새 지번은 KAKAO_REST_API_KEY 가 있으면 카카오 주소검색으로 조회해 캐시에 추가한다.
 
 동작 요약
   1) 매각예정물건(PGJ157M01)   오늘+15일 ~ 오늘+60일  → 양천·강서·부천
@@ -44,6 +53,8 @@ HERE = os.path.dirname(os.path.abspath(__file__))
 REPO_ROOT = os.path.dirname(HERE)
 DATA_DIR = os.path.join(REPO_ROOT, "data")
 MANIFEST_PATH = os.path.join(DATA_DIR, "manifest.json")
+GEOCODE_CACHE_PATH = os.path.join(HERE, "geocode_cache.json")   # 지번주소 → 좌표 캐시(카카오 지번 조회 결과 · 저장소에 커밋)
+BOUNDARY_CHECK_M = 5.0   # 지번 좌표가 공개 경계(또는 인접 판정 거리)에서 이 거리(m) 이내면 '경계 확인 필요'로 표시(확정 판정 제외)
 
 KST = timezone(timedelta(hours=9))
 UA = ("Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 "
@@ -1260,17 +1271,153 @@ def kakao_geocode(addr, rest_key):
     return None
 
 
-def build_items(gu, raw_sched, raw_detail, old_items, rest_key=None):
-    """원시 응답 → items 스키마(기존 build_*.py 와 동일 필드) + 좌표 캐시 재사용."""
+# ------------------------------------------------------------------ 지번 주소 좌표 1순위 (카카오 지번 조회 캐시)
+_LOT_RX = re.compile(r"^\s*(산)?\s*(\d+)(?:\s*-\s*(\d+))?")
+
+
+def parse_lotno(lotno):
+    """'421-17' / '산37-5' / '24-18,24-572' → (산여부, 본번, 부번) 또는 None."""
+    m = _LOT_RX.match(str(lotno or "").strip())
+    if not m:
+        return None
+    return (m.group(1) == "산", m.group(2), m.group(3) or "")
+
+
+def jibun_cache_key(gu_key, dong_name, lotno):
+    return "%s|%s|%s" % (gu_key, dong_name, re.sub(r"\s+", " ", str(lotno or "").strip()))
+
+
+def load_jibun_cache():
+    try:
+        with open(GEOCODE_CACHE_PATH, encoding="utf-8") as f:
+            return json.load(f)
+    except Exception:  # noqa: BLE001
+        return {}
+
+
+def save_jibun_cache(cache):
+    dump_json(GEOCODE_CACHE_PATH, cache, pretty=False)
+
+
+def match_jibun_docs(docs, gu, dong_name, lotno):
+    """카카오 주소검색 결과 중 REGION_ADDR(지번) + 같은 동(별칭·읍면 리 포함) + 본번·부번·산 일치만 채택.
+    서로 다른 좌표 후보가 2건 이상이면 모호 → 미채택."""
+    nl = parse_lotno(lotno)
+    by_name = dong_lookup_maps(gu)
+    dk = by_name.get(dong_name)
+    names = {dong_name} | set(al for al, v in (gu.get("aliases") or {}).items() if v == dk)
+    toks = [t for t in re.split(r"\s+", gu["name"]) if t] + list(gu.get("sigu_aliases") or [])
+    em = str(dong_name).endswith(("읍", "면"))
+    good = {}
+    for d in docs or []:
+        if d.get("address_type") != "REGION_ADDR":
+            continue
+        a = d.get("address") or {}
+        r3 = a.get("region_3depth_name") or ""
+        if not (r3 in names or (em and (r3 == dong_name or r3.startswith(dong_name + " ")))):
+            continue
+        r2 = a.get("region_2depth_name") or ""
+        if not (r2 == gu["name"] or any(t in r2 for t in toks)):
+            continue
+        if nl and not ((a.get("mountain_yn") == "Y") == nl[0] and (a.get("main_address_no") or "") == nl[1]
+                       and (a.get("sub_address_no") or "") == nl[2]):
+            continue
+        lat, lon = round(float(d["y"]), 6), round(float(d["x"]), 6)
+        good[(lat, lon)] = dict(lat=lat, lon=lon, addr=a.get("address_name") or d.get("address_name") or "")
+    if len(good) == 1:
+        return list(good.values())[0]
+    return None
+
+
+def kakao_jibun_search(gu, dong_name, lotno, rest_key):
+    """KAKAO_REST_API_KEY 가 있을 때만: 지번 주소(시도+시군구+동+지번) 카카오 주소검색 → 일치(REGION_ADDR) 결과만 반환."""
+    if not rest_key:
+        return None
+    nl = parse_lotno(lotno)
+    if not nl:
+        return None
+    lot = ("산" if nl[0] else "") + nl[1] + (("-" + nl[2]) if nl[2] else "")
+    queries = ["%s %s %s %s" % (gu["sido"], gu["name"], dong_name, lot)]
+    if gu["key"] in ("seohae", "geomdan"):
+        queries.append("인천광역시 서구 %s %s" % (dong_name, lot))
+    for q in queries:
+        url = "https://dapi.kakao.com/v2/local/search/address.json?" + urllib.parse.urlencode({"query": q})
+        req = urllib.request.Request(url, headers={"Authorization": "KakaoAK " + rest_key, "User-Agent": UA})
+        try:
+            with urllib.request.urlopen(req, timeout=TIMEOUT) as r:
+                j = json.loads(r.read().decode("utf-8", "ignore"))
+        except Exception:  # noqa: BLE001
+            return None
+        hit = match_jibun_docs(j.get("documents") or [], gu, dong_name, lotno)
+        if hit:
+            hit.update(dict(ok=True, src="kakao_jibun", q=q))
+            return hit
+        time.sleep(0.15)
+    return None
+
+
+def lookup_jibun_coord(gu, dong_name, lotno, cache, rest_key, stat, cache_dirty):
+    """지번 좌표 조회(1순위). 반환: (entry 또는 None, 확인필요 여부).
+    순서: 저장소 지번 캐시의 성공분 → (캐시 없음 + KAKAO_REST_API_KEY 있음) 카카오 주소검색 후 캐시 저장.
+    캐시에 실패로 기록된 지번은 매일 재조회하지 않고 '확인 필요'로 둔다."""
+    key = jibun_cache_key(gu["key"], dong_name, lotno)
+    e = cache.get(key)
+    if e is not None:
+        if e.get("ok") and e.get("lat") is not None:
+            stat["jibun"] += 1
+            return e, False
+        stat["jibun_missing"] += 1
+        return None, True
+    if rest_key:
+        hit = kakao_jibun_search(gu, dong_name, lotno, rest_key)
+        if hit:
+            cache[key] = dict(ok=True, src="kakao_jibun", lat=hit["lat"], lon=hit["lon"], addr=hit.get("addr"), q=hit.get("q"),
+                              checked=datetime.now(KST).strftime("%Y-%m-%d"))
+            cache_dirty[0] = True
+            stat["jibun_new"] += 1
+            return cache[key], False
+        if parse_lotno(lotno):
+            cache[key] = dict(ok=False, src="kakao_jibun", status="NOT_FOUND", checked=datetime.now(KST).strftime("%Y-%m-%d"))
+            cache_dirty[0] = True
+    stat["jibun_missing"] += 1
+    return None, True
+
+
+def mark_checks(items):
+    """확정 판정에서 제외할 '확인 필요' 표시.
+      - checkKind='coord'   : 지번 주소 좌표를 확정하지 못해 법원 좌표(임시)로 표시 — 좌표 확인 필요
+      - checkKind='boundary': 지번 좌표가 공개 경계에서 BOUNDARY_CHECK_M(5m) 이내 — 경계 확인 필요
+    status(inside/near/outside)는 참고용 원값으로 남기고, 집계·필터에서는 check 를 별도로 센다."""
+    for it in items:
+        k = None
+        if it.get("coordNeedsCheck") or it.get("needsGeocode"):
+            k = "coord"
+        elif it.get("status") == "inside" and it.get("zoneDepth") is not None and it["zoneDepth"] <= BOUNDARY_CHECK_M:
+            k = "boundary"
+        elif it.get("status") == "near" and it.get("nearDist") is not None and it["nearDist"] <= BOUNDARY_CHECK_M:
+            k = "boundary"
+        it["check"] = bool(k)
+        if k:
+            it["checkKind"] = k
+        else:
+            it.pop("checkKind", None)
+
+
+def build_items(gu, raw_sched, raw_detail, old_items, rest_key=None, jibun_cache=None, cache_dirty=None):
+    """원시 응답 → items 스키마 + 좌표: 지번 주소(카카오 지번) 1순위 → 없으면 법원 좌표(임시) + coordNeedsCheck."""
     by_name = dong_lookup_maps(gu)
     old_by_key = {}
     for o in old_items:
         old_by_key[(o.get("saNo"), int(o.get("mokmulSer") or 0))] = o
 
+    if jibun_cache is None:
+        jibun_cache = {}
+    if cache_dirty is None:
+        cache_dirty = [False]
     items = []
     skipped = []
     needs = []
-    stat = dict(kept=0, epsg=0, kakao=0, centroid=0, cache=0)
+    stat = dict(kept=0, epsg=0, kakao=0, centroid=0, cache=0, jibun=0, jibun_new=0, jibun_missing=0, court=0, coordCheck=0)
     seen = set()
 
     for src, arr in (("sched", raw_sched), ("detail", raw_detail)):
@@ -1304,21 +1451,40 @@ def build_items(gu, raw_sched, raw_detail, old_items, rest_key=None):
             dong_name = next(d[1] for d in gu["dongs"] if d[0] == dk)
 
             old = old_by_key.get(key)
+            # 1) 법원 좌표(참고·임시용) — 응답 xCordi·yCordi → 없으면 기존 데이터에 저장된 법원 좌표
+            court_ll = court_xy_to_latlon(it.get("xCordi"), it.get("yCordi"))
+            if court_ll is None and old is not None:
+                if old.get("coordLat") is not None and old.get("coordLon") is not None:
+                    court_ll = (old["coordLat"], old["coordLon"])
+                elif old.get("lat") is not None and old.get("coordSrc") != "kakao_jibun":
+                    court_ll = (old["lat"], old["lon"])
+            # 2) 지번 주소 좌표 1순위 (카카오 지번 조회 캐시)
+            lotno = (it.get("daepyoLotno") or "").strip()
+            jib, need_check = lookup_jibun_coord(gu, dong_name, lotno, jibun_cache, rest_key, stat, cache_dirty)
             lat = lon = None
-            if old is not None and old.get("lat") is not None and old.get("lon") is not None:
+            coord_src = None
+            if jib is not None:
+                lat, lon = jib["lat"], jib["lon"]
+                coord_src = jib.get("src") or "kakao_jibun"
+            elif court_ll is not None:
+                lat, lon = court_ll
+                coord_src = "court"
+                stat["court"] += 1
+                stat["coordCheck"] += 1
+            elif old is not None and old.get("lat") is not None and old.get("lon") is not None:
                 lat, lon = old["lat"], old["lon"]
+                coord_src = old.get("coordSrc") or "cache"
                 stat["cache"] += 1
-                stat["kept"] += 1
+                stat["coordCheck"] += 1
             else:
-                ll = court_xy_to_latlon(it.get("xCordi"), it.get("yCordi"))
-                if ll is not None:
-                    lat, lon = ll
-                    stat["epsg"] += 1
-                else:
-                    kg = kakao_geocode((it.get("printSt") or "").strip(), rest_key)
-                    if kg is not None:
-                        lat, lon = kg
-                        stat["kakao"] += 1
+                kg = kakao_geocode((it.get("printSt") or "").strip(), rest_key)
+                if kg is not None:
+                    lat, lon = kg
+                    coord_src = "kakao_addr"
+                    stat["kakao"] += 1
+                    stat["coordCheck"] += 1
+            if old is not None:
+                stat["kept"] += 1
 
             print_cs = (it.get("printCsNo") or "")
             cs = print_cs.replace("<br/>", " ").strip()
@@ -1347,7 +1513,14 @@ def build_items(gu, raw_sched, raw_detail, old_items, rest_key=None):
                 mulStatcd=it.get("mulStatcd") or "",
                 mulBigo=(it.get("mulBigo") or "").strip(),
                 lat=lat, lon=lon,
+                coordSrc=coord_src,
             )
+            if court_ll is not None:
+                rec["coordLat"], rec["coordLon"] = round(court_ll[0], 6), round(court_ll[1], 6)
+                if jib is not None:
+                    rec["courtCoordDiffM"] = round(dist_point_m(jib["lon"], jib["lat"], court_ll[1], court_ll[0]), 1)
+            if need_check:
+                rec["coordNeedsCheck"] = True
             if old is not None:
                 if "geoLat" in old and "geoLon" in old:
                     rec["geoLat"] = old["geoLat"]
@@ -1390,7 +1563,7 @@ def build_items(gu, raw_sched, raw_detail, old_items, rest_key=None):
     items.sort(key=lambda r: (r["maeGiil"], r["saNo"], r["mokmulSer"]))
     for i, it in enumerate(items, start=1):
         it["id"] = i
-    stat["old_kept"] = len(items) - stat["epsg"] - stat["kakao"] - stat["centroid"]
+    stat["old_kept"] = stat.get("kept", 0)
     return items, skipped, needs, stat
 
 
@@ -1595,6 +1768,50 @@ def judge_seoul_new(items, gu_key, pub, ref_zones):
         it["refIn"], it["refNear"] = _ref_judge(lon, lat, ref_zones)
 
 
+def run_judges(gu, items, zones_by_gu, prev_items):
+    """구별 판정 로직 일괄 적용 + '확인 필요'(좌표/경계) 표시. build_gu_data·self_check·rejudge 공용."""
+    gu_key = gu["key"]
+
+    def pub(zs):
+        return [z for z in zs if z.get("isPublicBoundary") and z.get("polys")]
+
+    def with_gu(zs, gk):
+        out = []
+        for z in zs:
+            zz = dict(z)
+            zz["guKey"] = gk
+            out.append(zz)
+        return out
+
+    yc_pub = pub(zones_by_gu["yangcheon"])
+    gs_pub = pub(zones_by_gu["gangseo"])
+    bc_pub = pub(zones_by_gu["bucheon"])
+    gm_pub = pub(zones_by_gu.get("gwangmyeong", []))
+    prev_zone = {}
+    for o in prev_items or []:
+        if o.get("zoneId") is not None:
+            prev_zone[(o.get("saNo"), int(o.get("mokmulSer") or 0))] = o["zoneId"]
+
+    if gu["judge"] == "yangcheon":
+        yc_ref = [z for z in zones_by_gu["yangcheon"] if z.get("ref")]
+        judge_yangcheon(items, with_gu(yc_pub, "yangcheon"), yc_ref, prev_zone)
+    elif gu["judge"] == "gangseo":
+        gs_ref = [z for z in zones_by_gu["gangseo"] if z.get("ref")]
+        judge_gangseo(items, with_gu(gs_pub, "gangseo"), with_gu(yc_pub, "yangcheon"), gs_ref)
+    elif gu["judge"] in ("seoul_new", "gwangmyeong", "sw5", "gg3", "gy"):
+        pub_all = []
+        for gk2 in ("yangcheon", "gangseo", "eunpyeong", "seodaemun", "mapo", "yeongdeungpo", "guro", "geumcheon", "dongjak", "gwanak", "seocho", "gangnam", "songpa", "gangdong", "dobong", "gangbuk", "seongbuk", "nowon", "jungnang", "gwangjin", "dongdaemun", "seongdong", "yongsan", "jongno", "junggu", "bucheon", "gwangmyeong") + SW5_GUS + GG3_GUS + GY_GUS + PAJU_GUS + YONGIN_GUS + HNG_GUS + UJB_GUS + GIMPO_GUS + IC_GUS:
+            if gk2 in zones_by_gu:
+                pub_all += with_gu(pub(zones_by_gu[gk2]), gk2)
+        own_ref = [z for z in zones_by_gu[gu_key] if z.get("ref")]
+        judge_seoul_new(items, gu_key, pub_all, own_ref)
+    else:  # bucheon
+        pub_all = with_gu(gs_pub, "gangseo") + with_gu(yc_pub, "yangcheon") + with_gu(bc_pub, "bucheon") + with_gu(gm_pub, "gwangmyeong")
+        bc_ref = [z for z in zones_by_gu["bucheon"] if z.get("ref")]
+        judge_bucheon(items, pub_all, bc_ref)
+    mark_checks(items)
+
+
 def build_groups(items):
     groups = []
     gmap = {}
@@ -1620,13 +1837,20 @@ def build_groups(items):
 
 
 def stat_meta(lst):
+    """집계: inside/near/outside 는 '확인 필요(check)'를 뺀 확정 판정만 세고, check 를 별도로 센다.
+    total = inside + near + outside + check."""
+    ok = [x for x in lst if not x.get("check")]
+    ins = [x for x in ok if x["status"] == "inside"]
     return dict(
         total=len(lst),
-        inside=sum(1 for x in lst if x["status"] == "inside"),
-        near=sum(1 for x in lst if x["status"] == "near"),
-        outside=sum(1 for x in lst if x["status"] == "outside"),
+        inside=len(ins),
+        near=sum(1 for x in ok if x["status"] == "near"),
+        outside=sum(1 for x in ok if x["status"] == "outside"),
+        check=sum(1 for x in lst if x.get("check")),
+        checkCoord=sum(1 for x in lst if x.get("check") and x.get("checkKind") == "coord"),
+        checkBoundary=sum(1 for x in lst if x.get("check") and x.get("checkKind") == "boundary"),
         cases=len(set(x["saNo"] for x in lst)),
-        insideCases=len(set(x["saNo"] for x in lst if x["status"] == "inside")),
+        insideCases=len(set(x["saNo"] for x in ins)),
     )
 
 
@@ -1681,53 +1905,13 @@ def view_of(dk, dname, items, zones, fallback, gu_key):
 
 
 # ------------------------------------------------------------------ 구별 데이터 조립
-def build_gu_data(gu, old_data, zones_by_gu, man_gu, today, raw_sched, raw_detail, rest_key, d_from, d_to, d_to14):
+def build_gu_data(gu, old_data, zones_by_gu, man_gu, today, raw_sched, raw_detail, rest_key, d_from, d_to, d_to14, jibun_cache=None, cache_dirty=None):
     zones = copy.deepcopy(old_data["zones"])       # 정비구역은 100% 보존
     gu_key = gu["key"]
 
-    # 판정 기준(공개 경계)은 기존 데이터의 zones 그대로
-    def pub(zs):
-        return [z for z in zs if z.get("isPublicBoundary") and z.get("polys")]
-
-    yc_pub = [z for z in pub(zones_by_gu["yangcheon"]) if True]
-    gs_pub = pub(zones_by_gu["gangseo"])
-    bc_pub = pub(zones_by_gu["bucheon"])
-    gm_pub = pub(zones_by_gu.get("gwangmyeong", []))
-
-    # pub 항목에 guKey 를 보장(부천 판정의 교차 표시에 필요)
-    def with_gu(zs, gk):
-        out = []
-        for z in zs:
-            zz = dict(z)
-            zz["guKey"] = gk
-            out.append(zz)
-        return out
-
     items, skipped, needs, stat = build_items(gu, raw_sched["items"], raw_detail["items"],
-                                               old_data["items"], rest_key)
-
-    prev_zone = {}
-    for o in old_data["items"]:
-        if o.get("zoneId") is not None:
-            prev_zone[(o.get("saNo"), int(o.get("mokmulSer") or 0))] = o["zoneId"]
-
-    if gu["judge"] == "yangcheon":
-        yc_ref = [z for z in zones_by_gu["yangcheon"] if z.get("ref")]
-        judge_yangcheon(items, with_gu(yc_pub, "yangcheon"), yc_ref, prev_zone)
-    elif gu["judge"] == "gangseo":
-        gs_ref = [z for z in zones_by_gu["gangseo"] if z.get("ref")]
-        judge_gangseo(items, with_gu(gs_pub, "gangseo"), with_gu(yc_pub, "yangcheon"), gs_ref)
-    elif gu["judge"] in ("seoul_new", "gwangmyeong", "sw5", "gg3", "gy"):
-        pub_all = []
-        for gk2 in ("yangcheon", "gangseo", "eunpyeong", "seodaemun", "mapo", "yeongdeungpo", "guro", "geumcheon", "dongjak", "gwanak", "seocho", "gangnam", "songpa", "gangdong", "dobong", "gangbuk", "seongbuk", "nowon", "jungnang", "gwangjin", "dongdaemun", "seongdong", "yongsan", "jongno", "junggu", "bucheon", "gwangmyeong") + SW5_GUS + GG3_GUS + GY_GUS + PAJU_GUS + YONGIN_GUS + HNG_GUS + UJB_GUS + GIMPO_GUS + IC_GUS:
-            if gk2 in zones_by_gu:
-                pub_all += with_gu(pub(zones_by_gu[gk2]), gk2)
-        own_ref = [z for z in zones_by_gu[gu_key] if z.get("ref")]
-        judge_seoul_new(items, gu_key, pub_all, own_ref)
-    else:  # bucheon
-        pub_all = with_gu(gs_pub, "gangseo") + with_gu(yc_pub, "yangcheon") + with_gu(bc_pub, "bucheon") + with_gu(gm_pub, "gwangmyeong")
-        bc_ref = [z for z in zones_by_gu["bucheon"] if z.get("ref")]
-        judge_bucheon(items, pub_all, bc_ref)
+                                               old_data["items"], rest_key, jibun_cache, cache_dirty)
+    run_judges(gu, items, zones_by_gu, old_data["items"])
 
     groups = build_groups(items)
 
@@ -1775,6 +1959,8 @@ def build_gu_data(gu, old_data, zones_by_gu, man_gu, today, raw_sched, raw_detai
         for it in items:
             yc_hit = it.pop("_ycHit", False)
             yc_min = it.pop("_ycMin", 1e9)
+            if it.get("check"):
+                continue
             if yc_hit:
                 cross_in += 1
             elif yc_min <= NEAR_METERS:
@@ -1783,8 +1969,8 @@ def build_gu_data(gu, old_data, zones_by_gu, man_gu, today, raw_sched, raw_detai
         meta["crossNear"] = cross_near
         meta["dongsCount"] = len(gu["dongs"])
     elif gu_key == "bucheon":
-        meta["crossIn"] = sum(1 for x in items if x["status"] == "inside" and x.get("zoneCross"))
-        meta["crossNear"] = sum(1 for x in items if x["status"] == "near" and x.get("nearCross"))
+        meta["crossIn"] = sum(1 for x in items if x["status"] == "inside" and x.get("zoneCross") and not x.get("check"))
+        meta["crossNear"] = sum(1 for x in items if x["status"] == "near" and x.get("nearCross") and not x.get("check"))
         meta["dongsCount"] = len(gu["dongs"])
         meta["zoneSource"] = gu.get("zoneSource", "")
         if gu_key == "bucheon":
@@ -1795,8 +1981,8 @@ def build_gu_data(gu, old_data, zones_by_gu, man_gu, today, raw_sched, raw_detai
             % (len(zones), zones_public, zones_ref)
         )
     elif gu_key == "gwangmyeong" or gu_key in SW5_GUS + GG3_GUS + GY_GUS + PAJU_GUS + YONGIN_GUS + HNG_GUS + UJB_GUS + GIMPO_GUS + IC_GUS:
-        meta["crossIn"] = sum(1 for x in items if x["status"] == "inside" and x.get("zoneCross"))
-        meta["crossNear"] = sum(1 for x in items if x["status"] == "near" and x.get("nearCross"))
+        meta["crossIn"] = sum(1 for x in items if x["status"] == "inside" and x.get("zoneCross") and not x.get("check"))
+        meta["crossNear"] = sum(1 for x in items if x["status"] == "near" and x.get("nearCross") and not x.get("check"))
         meta["dongsCount"] = len(gu["dongs"])
         meta["zoneSource"] = gu.get("zoneSource", "")
         if gu_key == "gwangmyeong":
@@ -1884,8 +2070,8 @@ def build_gu_data(gu, old_data, zones_by_gu, man_gu, today, raw_sched, raw_detai
                     % (gu["name"], len(zones), zones_public, zones_ref)
                 )
     elif gu_key in ("eunpyeong", "seodaemun", "mapo", "yeongdeungpo", "guro", "geumcheon", "dongjak", "gwanak", "seocho", "gangnam", "songpa", "gangdong", "dobong", "gangbuk", "seongbuk", "nowon", "jungnang", "gwangjin", "dongdaemun", "seongdong", "yongsan", "jongno", "junggu"):
-        meta["crossIn"] = sum(1 for x in items if x["status"] == "inside" and x.get("zoneCross"))
-        meta["crossNear"] = sum(1 for x in items if x["status"] == "near" and x.get("nearCross"))
+        meta["crossIn"] = sum(1 for x in items if x["status"] == "inside" and x.get("zoneCross") and not x.get("check"))
+        meta["crossNear"] = sum(1 for x in items if x["status"] == "near" and x.get("nearCross") and not x.get("check"))
         meta["dongsCount"] = len(gu["dongs"])
         meta["zoneSource"] = gu.get("zoneSource", "")
         meta["boundaryNote"] = (
@@ -1942,19 +2128,19 @@ def build_gu_data(gu, old_data, zones_by_gu, man_gu, today, raw_sched, raw_detai
         dk = d[0]
         st = meta["dongs"][dk]
         if gu_key == "yangcheon":
-            by_dong[dk] = {k: st[k] for k in ("dong", "short", "total", "inside", "near", "outside", "cases",
+            by_dong[dk] = {k: st[k] for k in ("dong", "short", "total", "inside", "near", "outside", "check", "checkCoord", "checkBoundary", "cases",
                                                "zones", "zonesPublic", "zonesRef")}
         elif gu_key == "gangseo":
-            by_dong[dk] = {k: st[k] for k in ("dong", "short", "total", "inside", "near", "outside", "cases",
+            by_dong[dk] = {k: st[k] for k in ("dong", "short", "total", "inside", "near", "outside", "check", "checkCoord", "checkBoundary", "cases",
                                                "zones", "zonesPublic", "zonesRef", "zonesCross")}
         elif gu_key == "bucheon":
-            by_dong[dk] = {k: st[k] for k in ("dong", "short", "bcGu", "total", "inside", "near", "outside", "cases",
+            by_dong[dk] = {k: st[k] for k in ("dong", "short", "bcGu", "total", "inside", "near", "outside", "check", "checkCoord", "checkBoundary", "cases",
                                                "zones", "zonesPublic", "zonesRef", "zonesCross")}
         elif gu_key == "gwangmyeong" or gu_key in SW5_GUS + GG3_GUS + GY_GUS + PAJU_GUS + YONGIN_GUS + HNG_GUS + UJB_GUS + GIMPO_GUS + IC_GUS:
-            by_dong[dk] = {k: st[k] for k in ("dong", "short", "total", "inside", "near", "outside", "cases",
+            by_dong[dk] = {k: st[k] for k in ("dong", "short", "total", "inside", "near", "outside", "check", "checkCoord", "checkBoundary", "cases",
                                                "zones", "zonesPublic", "zonesRef", "refIn", "refNear")}
         else:
-            by_dong[dk] = {k: st[k] for k in ("dong", "short", "total", "inside", "near", "outside", "cases",
+            by_dong[dk] = {k: st[k] for k in ("dong", "short", "total", "inside", "near", "outside", "check", "checkCoord", "checkBoundary", "cases",
                                                "zones", "zonesPublic", "zonesRef")}
 
     man_gu_new = dict(key=gu_key, name=gu["name"], short=gu["short"])
@@ -1969,7 +2155,8 @@ def build_gu_data(gu, old_data, zones_by_gu, man_gu, today, raw_sched, raw_detai
         window2=window2,
         dongs=man_dongs,
         stats=dict(items=meta["total"], cases=meta["cases"], inside=meta["inside"], near=meta["near"],
-                   outside=meta["outside"], insideCases=meta["insideCases"], zones=meta["zones"],
+                   outside=meta["outside"], check=meta.get("check", 0), checkCoord=meta.get("checkCoord", 0),
+                   checkBoundary=meta.get("checkBoundary", 0), insideCases=meta["insideCases"], zones=meta["zones"],
                    zonesPublic=meta["zonesPublic"], zonesRef=meta["zonesRef"], byDong=by_dong),
     ))
 
@@ -2003,42 +2190,16 @@ def self_check(zones_by_gu):
         D = json.load(open(os.path.join(DATA_DIR, gu["file"]), encoding="utf-8"))
         items = copy.deepcopy(D["items"])
         orig = D["items"]
-        zones_by = zones_by_gu
-
-        def pub(zs):
-            out = []
-            for z in zs:
-                if z.get("isPublicBoundary") and z.get("polys"):
-                    zz = dict(z)
-                    zz["guKey"] = z.get("guKey")
-                    out.append(zz)
-            return out
-
-        if gk == "yangcheon":
-            judge_yangcheon(items, pub(zones_by["yangcheon"]),
-                            [z for z in zones_by["yangcheon"] if z.get("ref")],
-                            prev_zone={(o["saNo"], int(o["mokmulSer"])): o["zoneId"] for o in orig if o.get("zoneId") is not None})
-        elif gk == "gangseo":
-            judge_gangseo(items, pub(zones_by["gangseo"]), pub(zones_by["yangcheon"]),
-                          [z for z in zones_by["gangseo"] if z.get("ref")])
-        elif gk in ("eunpyeong", "seodaemun", "mapo", "yeongdeungpo", "guro", "geumcheon", "dongjak", "gwanak", "seocho", "gangnam", "songpa", "gangdong", "dobong", "gangbuk", "seongbuk", "nowon", "jungnang", "gwangjin", "dongdaemun", "seongdong", "yongsan", "jongno", "junggu", "gwangmyeong") + SW5_GUS + GG3_GUS + GY_GUS + PAJU_GUS + YONGIN_GUS + HNG_GUS + UJB_GUS + GIMPO_GUS + IC_GUS:
-            pub_all = []
-            for gk2 in ("yangcheon", "gangseo", "eunpyeong", "seodaemun", "mapo", "yeongdeungpo", "guro", "geumcheon", "dongjak", "gwanak", "seocho", "gangnam", "songpa", "gangdong", "dobong", "gangbuk", "seongbuk", "nowon", "jungnang", "gwangjin", "dongdaemun", "seongdong", "yongsan", "jongno", "junggu", "bucheon", "gwangmyeong") + SW5_GUS + GG3_GUS + GY_GUS + PAJU_GUS + YONGIN_GUS + HNG_GUS + UJB_GUS + GIMPO_GUS + IC_GUS:
-                for z in zones_by.get(gk2, []):
-                    if z.get("isPublicBoundary") and z.get("polys"):
-                        zz = dict(z)
-                        zz["guKey"] = gk2
-                        pub_all.append(zz)
-            judge_seoul_new(items, gk, pub_all, [z for z in zones_by[gk] if z.get("ref")])
-        else:
-            judge_bucheon(items, pub(zones_by["gangseo"]) + pub(zones_by["yangcheon"]) + pub(zones_by["bucheon"]) + pub(zones_by.get("gwangmyeong", [])),
-                          [z for z in zones_by["bucheon"] if z.get("ref")])
+        for it in items:
+            it.pop("_ycHit", None)
+            it.pop("_ycMin", None)
+        run_judges(gu, items, zones_by_gu, orig)
 
         mism = 0
         samples = []
         for a, b in zip(orig, items):
             bad = {}
-            for k in ("status", "zoneId", "zoneDepth", "nearId", "nearDist", "refIn", "refNear"):
+            for k in ("status", "zoneId", "zoneDepth", "nearId", "nearDist", "refIn", "refNear", "check", "checkKind"):
                 if a.get(k) != b.get(k):
                     bad[k] = (a.get(k), b.get(k))
             for k in ("zoneCross", "nearCross"):
@@ -2052,9 +2213,130 @@ def self_check(zones_by_gu):
     return result
 
 
+# ------------------------------------------------------------------ 지번 좌표 기준 일괄 재판정 (--rejudge, 네트워크 수집 없음)
+def rejudge_all(old, manifest, zones_by_gu, jibun_cache, cache_dirty, today, only=None, dry_run=False):
+    """기존 59개 지역 물건 좌표를 지번 캐시(카카오 지번) 1순위로 다시 잡고 구역 판정·집계·manifest 재계산."""
+    targets = [g for g in GUS if (not only or g["key"] in only)]
+    man = copy.deepcopy(manifest)
+    man_by_key = {g["key"]: g for g in man.get("gus", [])}
+    today_s = today.strftime("%Y-%m-%d")
+    lines = ["== 지번 좌표 기준 일괄 재판정 (%s) ==" % ("드라이런" if dry_run else "저장"), ""]
+    tot_changed = 0
+    tot = dict(items=0, inside=0, near=0, outside=0, check=0, checkCoord=0, checkBoundary=0)
+    for gu in targets:
+        gk = gu["key"]
+        D = old[gk]
+        items = copy.deepcopy(D["items"])
+        stat = dict(kept=0, epsg=0, kakao=0, centroid=0, cache=0, jibun=0, jibun_new=0, jibun_missing=0, court=0, coordCheck=0)
+        changed = 0
+        for it in items:
+            old_lat, old_lon = it.get("lat"), it.get("lon")
+            court_ll = None
+            if it.get("coordLat") is not None and it.get("coordLon") is not None:
+                court_ll = (it["coordLat"], it["coordLon"])
+            elif it.get("coordSrc") != "kakao_jibun" and old_lat is not None:
+                court_ll = (old_lat, old_lon)
+            lotno = (it.get("lotno") or "").strip()
+            jib, need_check = lookup_jibun_coord(gu, it["dong"], lotno, jibun_cache, rest_key=None, stat=stat, cache_dirty=cache_dirty)
+            it.pop("coordNeedsCheck", None)
+            it.pop("courtCoordDiffM", None)
+            if jib is not None:
+                it["lat"], it["lon"] = jib["lat"], jib["lon"]
+                it["coordSrc"] = jib.get("src") or "kakao_jibun"
+                if court_ll is not None:
+                    it["coordLat"], it["coordLon"] = round(court_ll[0], 6), round(court_ll[1], 6)
+                    it["courtCoordDiffM"] = round(dist_point_m(jib["lon"], jib["lat"], court_ll[1], court_ll[0]), 1)
+                it.pop("needsGeocode", None)
+            else:
+                if court_ll is not None:
+                    it["lat"], it["lon"] = round(court_ll[0], 6), round(court_ll[1], 6)
+                it["coordLat"], it["coordLon"] = round(it["lat"], 6), round(it["lon"], 6)
+                it["coordSrc"] = "court"
+                it["coordNeedsCheck"] = True
+            if it["lat"] != old_lat or it["lon"] != old_lon:
+                changed += 1
+        for it in items:
+            it.pop("_ycHit", None)
+            it.pop("_ycMin", None)
+        run_judges(gu, items, zones_by_gu, D["items"])
+        groups = build_groups(items)
+        # meta·dongs 다시 계산(나머지 설명 필드 보존)
+        meta = D["meta"]
+        m = stat_meta(items)
+        meta.update(dict(total=m["total"], inside=m["inside"], near=m["near"], outside=m["outside"],
+                         check=m["check"], checkCoord=m["checkCoord"], checkBoundary=m["checkBoundary"],
+                         cases=m["cases"], insideCases=m["insideCases"],
+                         refIn=sum(1 for x in items if x["refIn"]), refNear=sum(1 for x in items if x["refNear"])))
+        if gk == "gangseo":
+            cross_in = 0
+            cross_near = 0
+            for it in items:
+                yc_hit = it.pop("_ycHit", False)
+                yc_min = it.pop("_ycMin", 1e9)
+                if it.get("check"):
+                    continue
+                if yc_hit:
+                    cross_in += 1
+                elif yc_min <= NEAR_METERS:
+                    cross_near += 1
+            meta["crossIn"] = cross_in
+            meta["crossNear"] = cross_near
+        elif gk in ("bucheon", "gwangmyeong", "eunpyeong", "seodaemun", "mapo", "yeongdeungpo", "guro", "geumcheon", "dongjak", "gwanak", "seocho", "gangnam", "songpa", "gangdong", "dobong", "gangbuk", "seongbuk", "nowon", "jungnang", "gwangjin", "dongdaemun", "seongdong", "yongsan", "jongno", "junggu") + SW5_GUS + GG3_GUS + GY_GUS + PAJU_GUS + YONGIN_GUS + HNG_GUS + UJB_GUS + GIMPO_GUS + IC_GUS:
+            meta["crossIn"] = sum(1 for x in items if x["status"] == "inside" and x.get("zoneCross") and not x.get("check"))
+            meta["crossNear"] = sum(1 for x in items if x["status"] == "near" and x.get("nearCross") and not x.get("check"))
+        meta["date"] = today_s
+        for d in gu["dongs"]:
+            dk, dname = d[0], d[1]
+            lst = [x for x in items if x["dongKey"] == dk]
+            st = stat_meta(lst)
+            ost = meta["dongs"].setdefault(dk, {})
+            ost.update({k: st[k] for k in ("total", "inside", "near", "outside", "check", "checkCoord", "checkBoundary", "cases", "insideCases")})
+            if "refIn" in ost:
+                ost["refIn"] = sum(1 for x in lst if x["refIn"])
+                ost["refNear"] = sum(1 for x in lst if x["refNear"])
+        D["items"] = items
+        D["groups"] = groups
+        D["asOf"] = today_s
+        mg = man_by_key.get(gk)
+        if mg is not None:
+            st_g = mg.setdefault("stats", {})
+            st_g.update({k: meta[k] for k in ("total", "cases", "inside", "near", "outside", "check", "checkCoord", "checkBoundary", "insideCases")})
+            st_g["items"] = meta["total"]
+            st_g.pop("total", None)
+            bd = st_g.setdefault("byDong", {})
+            for d in gu["dongs"]:
+                dk = d[0]
+                st = meta["dongs"][dk]
+                o = bd.setdefault(dk, {})
+                for k in ("total", "inside", "near", "outside", "check", "checkCoord", "checkBoundary", "cases"):
+                    o[k] = st[k]
+                if "refIn" in o or "refIn" in st:
+                    o["refIn"] = st.get("refIn", 0)
+                    o["refNear"] = st.get("refNear", 0)
+            mg["asOf"] = today_s
+        tot["items"] += m["total"]; tot["inside"] += m["inside"]; tot["near"] += m["near"]; tot["outside"] += m["outside"]
+        tot["check"] += m["check"]; tot["checkCoord"] += m["checkCoord"]; tot["checkBoundary"] += m["checkBoundary"]
+        tot_changed += changed
+        lines.append("  %-16s 좌표변경 %3d / %4d · 안 %4d · 인접 %4d · 밖 %4d · 확인필요 %2d (좌표 %d · 경계 %d) · 지번캐시 %d · 지번없음 %d"
+                     % (gk, changed, m["total"], m["inside"], m["near"], m["outside"], m["check"], m["checkCoord"], m["checkBoundary"], stat["jibun"], stat["jibun_missing"]))
+        if not dry_run:
+            dump_json(os.path.join(DATA_DIR, gu["file"]), D, pretty=False)
+    man["updated"] = today_s
+    man["asOf"] = today_s
+    if not dry_run:
+        dump_json(MANIFEST_PATH, man, pretty=True)
+        if cache_dirty[0]:
+            save_jibun_cache(jibun_cache)
+    lines.append("")
+    lines.append("  합계: 물건 %d · 구역 안 %d · 인접 %d · 밖 %d · 확인 필요 %d (좌표 %d · 경계 %d) · 좌표 변경 %d건"
+                 % (tot["items"], tot["inside"], tot["near"], tot["outside"], tot["check"], tot["checkCoord"], tot["checkBoundary"], tot_changed))
+    print("\n".join(lines), flush=True)
+    return 0
+
+
 # ------------------------------------------------------------------ 메인
 def parse_args(argv):
-    args = dict(dry_run=False, only=None, out_dir=None, report=None, self_check=False)
+    args = dict(dry_run=False, only=None, out_dir=None, report=None, self_check=False, rejudge=False)
     i = 0
     while i < len(argv):
         a = argv[i]
@@ -2062,6 +2344,8 @@ def parse_args(argv):
             args["dry_run"] = True
         elif a == "--self-check":
             args["self_check"] = True
+        elif a == "--rejudge":
+            args["rejudge"] = True
         elif a == "--only" and i + 1 < len(argv):
             args["only"] = [x.strip() for x in argv[i + 1].split(",") if x.strip()]
             i += 1
@@ -2122,6 +2406,13 @@ def main(argv):
     man_by_key = {g["key"]: g for g in manifest.get("gus", [])}
     zones_by_gu = {gu["key"]: old[gu["key"]]["zones"] for gu in GUS}
 
+    jibun_cache = load_jibun_cache()
+    cache_dirty = [False]
+
+    if args["rejudge"]:
+        return rejudge_all(old, manifest, zones_by_gu, jibun_cache, cache_dirty, today,
+                           only=args["only"], dry_run=args["dry_run"])
+
     if args["self_check"]:
         res = self_check(zones_by_gu)
         lines = ["== self-check (기존 데이터 재판정 → 저장된 판정과 비교) =="]
@@ -2140,7 +2431,7 @@ def main(argv):
         print("--only 대상 없음:", args["only"])
         return 2
 
-    rest_key = os.environ.get("KAKAO_REST_API_KEY") or None
+    rest_key = os.environ.get("KAKAO_REST_API_KEY") or os.environ.get("KAKAO_API_KEY") or None
     sched_session = CourtSession(WARM_SCHED_URL, "매각예정물건(PGJ157M01)")
     detail_session = CourtSession(WARM_DETAIL_URL, "물건상세검색(PGJ151F01)")
     log = []
@@ -2179,7 +2470,7 @@ def main(argv):
         try:
             D, man_gu_new, extra = build_gu_data(gu, old[gk], zones_by_gu, man_by_key.get(gk), today,
                                                  raw[gk]["sched"], raw[gk]["detail"], rest_key,
-                                                 d_from, d_to, d_to14)
+                                                 d_from, d_to, d_to14, jibun_cache, cache_dirty)
         except Exception as e:  # noqa: BLE001 - 조립 실패도 덮어쓰지 않고 중단
             abort_reasons.append("%s 데이터 조립 실패: %r" % (gk, e))
             continue
@@ -2257,6 +2548,11 @@ def main(argv):
         if extra["needs"]:
             warnings.append("%s: 좌표 미확인(needsGeocode) %d건 — 동 중심점 임시 배치: %s"
                             % (gk, len(extra["needs"]), ", ".join(x["srnSaNo"] for x in extra["needs"][:10])))
+        ncoord = sum(1 for x in new_items if x.get("checkKind") == "coord")
+        nbnd = sum(1 for x in new_items if x.get("checkKind") == "boundary")
+        if ncoord or nbnd:
+            warnings.append("%s: 확인 필요 %d건 (좌표 확인 필요 %d · 경계 확인 필요 %d) — 구역 안/밖 확정 집계에서 제외"
+                            % (gk, ncoord + nbnd, ncoord, nbnd))
         if extra["skipped"]:
             warnings.append("%s: 동 매칭 실패·타 구 물건으로 제외 %d건" % (gk, len(extra["skipped"])))
 
@@ -2278,6 +2574,9 @@ def main(argv):
     man["gus"] = gus_list
     man["updated"] = today.strftime("%Y-%m-%d")
     man["asOf"] = today.strftime("%Y-%m-%d")
+
+    if cache_dirty[0] and not args["dry_run"]:
+        save_jibun_cache(jibun_cache)
 
     # ---- 4) 저장 or 드라이런 출력
     out_dir = args["out_dir"]
@@ -2313,9 +2612,10 @@ def main(argv):
             r["old_stats"]["inside"], r["old_stats"]["near"], r["old_stats"]["outside"],
             r["new_stats"]["inside"], r["new_stats"]["near"], r["new_stats"]["outside"],
             r["old_stats"]["insideCases"], r["new_stats"]["insideCases"]))
-        lines.append("   유지 %d · 신규 %d · 제외(사라짐) %d · 좌표: 캐시 %d / 법원좌표변환 %d / 카카오 %d / 동중심임시 %d" % (
+        lines.append("   유지 %d · 신규 %d · 제외(사라짐) %d · 좌표: 지번캐시 %d / 지번신규 %d / 법원좌표(확인필요) %d / 카카오주소 %d / 동중심임시 %d" % (
             r["kept"], r["added"], r["removed"],
-            r["coord_stat"]["cache"], r["coord_stat"]["epsg"], r["coord_stat"]["kakao"], r["coord_stat"]["centroid"]))
+            r["coord_stat"].get("jibun", 0), r["coord_stat"].get("jibun_new", 0), r["coord_stat"].get("court", 0),
+            r["coord_stat"].get("kakao", 0), r["coord_stat"].get("centroid", 0)))
         lines.append("   유지 물건 판정 변경 %d건 · 물건상세검색 %d건 + 매각예정물건 %d건" % (
             r["judging_changes_count"], r["n14"], r["nsched"]))
         lines.append("   특별태그(HUG·대항력포기 등) %d건 %s" % (

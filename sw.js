@@ -5,7 +5,7 @@
  *    → 오래된 물건·구역 정보가 캐시에 묶여 보이는 일을 막는다.
  *  - 외부 요청(카카오 SDK·지도 타일 등)은 건드리지 않는다.
  */
-const CACHE = 'jipline-shell-v2';
+const CACHE = 'jipline-shell-v3';
 const SHELL = [
   './',
   './index.html',

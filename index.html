@@ -27,7 +27,7 @@
 <meta property="og:site_name" content="집라인 (JIPLINE)">
 <meta property="og:locale" content="ko_KR">
 <meta property="og:title" content="집라인 (JIPLINE) — 정비구역 · 경매지도">
-<meta property="og:description" content="서울 25개 구 · 경기 18개 시 · 인천 5개 구의 정비구역 경계와 법원경매 매각예정 물건을 한 화면에서. 구역 안·밖 판정과 HUG·대항력포기 특별매각조건 필터까지.">
+<meta property="og:description" content="서울 25개 구 · 경기 18개 시 · 인천 5개 구의 정비구역 경계와 법원경매 매각예정 물건을 한 화면에서. 구역 안·밖 판정과 보증기관·대항력 포기 특별매각조건 필터, 유찰 구간별 필터까지.">
 <meta property="og:image" content="https://jipline.kr/assets/og-jipline.png">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
@@ -176,6 +176,7 @@ main{flex:1; display:grid; grid-template-columns:minmax(0,1fr) 400px; min-height
 .dot{width:13px; height:13px; border-radius:50%; flex:none; margin-top:4px; box-sizing:border-box;}
 .dot.in{background:var(--red); box-shadow:0 0 0 2px #fff, 0 0 0 3.5px var(--red);}
 .dot.out{background:#fff; border:2.5px solid #475569;}
+.dot.chk{background:#F59E0B; border:2.5px solid #B45309;}
 .rmain{min-width:0; flex:1;}
 .r1{display:flex; align-items:center; gap:5px; flex-wrap:wrap; font-size:13.5px; line-height:1.3;}
 .r1 b{font-weight:800;}
@@ -222,6 +223,7 @@ main{flex:1; display:grid; grid-template-columns:minmax(0,1fr) 400px; min-height
 .tag.in{background:#FFE4E6; color:#BE123C;}
 .tag.near{background:#FEF3C7; color:#92400E;}
 .tag.ref{background:#F1F5F9; color:#475569; border:1px dashed #94A3B8;}
+.tag.chk{background:#FFFBEB; color:#92400E; border:1px dashed #D97706;}
 .r2{font-size:12.5px; color:#334155; margin-top:2px; line-height:1.38; word-break:keep-all; overflow-wrap:anywhere;}
 .r3{font-size:11.5px; color:var(--muted); margin-top:2px; line-height:1.35;}
 .r3 b{color:#0F172A; font-weight:800;}
@@ -251,10 +253,12 @@ main{flex:1; display:grid; grid-template-columns:minmax(0,1fr) 400px; min-height
 .auc-pin{width:100%; height:100%; border-radius:50%; box-sizing:border-box; display:flex; align-items:center; justify-content:center; font-weight:800; font-size:11px; line-height:1; box-shadow:0 2px 6px rgba(15,23,42,.45);}
 .auc-pin.in{background:#E11D48; color:#fff; border:2.5px solid #fff;}
 .auc-pin.out{background:#fff; color:#334155; border:2.5px solid #475569;}
+.auc-pin.chk{background:#F59E0B; color:#fff; border:2.5px solid #fff;}
 .auc-pin.multi{font-size:12px;}
 .auc-cluster{width:100%; height:100%; border-radius:50%; box-sizing:border-box; display:flex; align-items:center; justify-content:center; font-weight:800; font-size:12px; line-height:1; box-shadow:0 2px 8px rgba(15,23,42,.38);}
 .auc-cluster.in{background:#E11D48; color:#fff; border:2.5px solid #fff; box-shadow:0 2px 8px rgba(15,23,42,.38), 0 0 0 5px rgba(225,29,72,.22);}
 .auc-cluster.out{background:#fff; color:#16243D; border:2.5px solid #475569; box-shadow:0 2px 8px rgba(15,23,42,.38), 0 0 0 5px rgba(71,85,105,.16);}
+.auc-cluster.chk{background:#F59E0B; color:#fff; border:2.5px solid #fff; box-shadow:0 2px 8px rgba(15,23,42,.38), 0 0 0 5px rgba(245,158,11,.22);}
 .ztype.blue{color:#1D4ED8; background:#EFF6FF; border-color:#BFDBFE;}
 .ztype.orange{color:#C2410C; background:#FFF7ED; border-color:#FDBA74;}
 
@@ -328,6 +332,7 @@ main{flex:1; display:grid; grid-template-columns:minmax(0,1fr) 400px; min-height
 .apstat.in{color:#BE123C;}
 .apstat.near{color:#92400E;}
 .apstat.out{color:#475569;}
+.apstat.chk{color:#B45309;}
 .aitem{border-top:1px solid #E2E8F0; padding:6px 0 5px;}
 .aitem:first-of-type{border-top:none;}
 .aitem.hl{background:#FFF1F2; margin:0 -6px; padding:6px 6px 5px; border-radius:6px;}
@@ -362,6 +367,7 @@ main{flex:1; display:grid; grid-template-columns:minmax(0,1fr) 400px; min-height
 .sumbadge{display:inline-block; font-size:10px; font-weight:800; padding:1px 5px; border-radius:5px; line-height:1.45; white-space:nowrap;}
 .sumbadge.in{background:#FFE4E6; color:#BE123C; border:1px solid #FDA4AF;}
 .sumbadge.near{background:#FEF3C7; color:#92400E; border:1px solid #FCD34D;}
+.sumbadge.chk{background:#FFFBEB; color:#92400E; border:1px dashed #D97706;}
 .sumbadge.tag{background:#FEF3C7; color:#92400E; border:1px solid #FCD34D;}
 .sumbadge.tag.hug{background:#FDE68A; border-color:#F59E0B; color:#78350F;}
 .aiq-btn{display:block; width:100%; margin-top:7px; padding:8px 10px; border:none; border-radius:9px; background:#16243D; color:#fff; font-family:inherit; font-weight:800; font-size:12.5px; line-height:1.25; cursor:pointer; box-shadow:0 1px 4px rgba(15,23,42,.18);}
@@ -592,7 +598,8 @@ main{flex:1; display:grid; grid-template-columns:minmax(0,1fr) 400px; min-height
     <div class="fbtns" role="group" aria-label="상태 필터">
       <button type="button" class="fbtn on" data-f="all">전체 <span class="cnt" id="cnt-all"></span></button>
       <button type="button" class="fbtn" data-f="in"><span class="fe">🔴 </span>구역 안 <span class="cnt" id="cnt-in"></span></button>
-      <button type="button" class="fbtn" data-f="out" title="구역 안을 뺀 나머지 (경계 60m 인접 포함)"><span class="fe">○ </span>구역 밖 <span class="cnt" id="cnt-out"></span></button>
+      <button type="button" class="fbtn" data-f="out" title="구역 안을 뺀 나머지 — 구역 밖(경계 60m 인접 포함) · 확인 필요 건은 제외"><span class="fe">○ </span>구역 밖 <span class="cnt" id="cnt-out"></span></button>
+      <button type="button" class="fbtn" data-f="check" id="btn-f-check" title="확인 필요 — 지번 주소 좌표를 확정하지 못한 물건(좌표 확인 필요)과 구역 경계에서 5m 이내라 구역 안/밖을 단정할 수 없는 물건(경계 확인 필요). 구역 안/밖 확정 집계에서 제외됩니다."><span class="fe">⚠ </span>확인 필요 <span class="cnt" id="cnt-check"></span></button>
       <button type="button" class="fbtn ghost" id="btn-fit" title="지도 전체 영역으로 이동"><span class="fl">↗ 전체보기</span><span class="fs">↗ 전체</span></button>
       <button type="button" class="fbtn ghost" id="btn-reset" title="지역·상태·특별조건·유찰 필터 초기화"><span class="fl">필터 초기화</span><span class="fs">초기화</span></button>
     </div>
@@ -600,16 +607,17 @@ main{flex:1; display:grid; grid-template-columns:minmax(0,1fr) 400px; min-height
   <div class="filters f2" role="group" aria-label="특별매각조건·유찰 필터">
     <div class="fbtns" role="group" aria-label="특별매각조건 필터">
       <button type="button" class="fbtn tbtn on" data-t="all"><span class="fl">특별조건 전체</span><span class="fs">전체</span> <span class="cnt" id="cnt-t-all"></span></button>
-      <button type="button" class="fbtn tbtn" data-t="hug" title="HUG·대항력포기·대위변제·SGI·HF·LH 특별매각조건 태그 물건"><span class="fl">⭐ HUG·대항력포기</span><span class="fs">⭐ HUG 등</span> <span class="cnt" id="cnt-t-hug"></span></button>
-      <button type="button" class="fbtn tbtn" data-t="daehang" title="대항력포기 조건 물건만"><span class="fl">대항력포기만</span><span class="fs">대항력포기</span> <span class="cnt" id="cnt-t-dae"></span></button>
+      <button type="button" class="fbtn tbtn" data-t="hug" title="보증기관 전체 — 보증기관 관련 특별매각조건이 붙은 물건을 모아 봅니다 (HUG · 대위변제 · SGI · HF · LH · 대항력포기). 법원 물건비고 원문 기준 · 입찰 전 공고·물건명세서로 꼭 확인하세요 (법적 판단 아님)"><span class="fl">★ 보증기관 전체</span><span class="fs">★ 보증기관</span> <span class="cnt" id="cnt-t-hug"></span></button>
+      <button type="button" class="fbtn tbtn" data-t="daehang" title="대항력 포기 — 법원 물건비고 원문에 '대항력 포기' 관련 문구(대항력 포기 · 임차권등기 포기 · 인수 없음 · 배당으로 소멸)가 있는 물건만 모아 봅니다. 법원 원문 기준 · 입찰 전 공고·물건명세서로 꼭 확인하세요 (법적 판단 아님)"><span class="fl">✅ 대항력 포기</span><span class="fs">✅ 대항력 포기</span> <span class="cnt" id="cnt-t-dae"></span></button>
       <span class="fsep" aria-hidden="true"></span>
       <label class="ysel" for="sel-yuchal">유찰
-        <select id="sel-yuchal" aria-label="유찰 횟수 필터">
+        <select id="sel-yuchal" aria-label="유찰 횟수 필터" title="유찰 횟수 구간별로 모아 봅니다 — 신건 (0회) / 유찰 1회 / 유찰 2회 / 유찰 3회 / 유찰 4회 이상 (구간별 합계 = 전체)">
           <option value="all">전체</option>
-          <option value="new">신건(0회)</option>
-          <option value="1">유찰 1회+</option>
-          <option value="2">유찰 2회+</option>
-          <option value="3">유찰 3회+</option>
+          <option value="new">신건 (0회)</option>
+          <option value="1">유찰 1회</option>
+          <option value="2">유찰 2회</option>
+          <option value="3">유찰 3회</option>
+          <option value="4">유찰 4회 이상</option>
         </select>
       </label>
     </div>
@@ -769,7 +777,7 @@ main{flex:1; display:grid; grid-template-columns:minmax(0,1fr) 400px; min-height
   var GIMPO_KEYS = ['gimpo'];
   var IC_KEYS = ['bupyeong','gyeyang','namdong','seohae','geomdan'];
   var TAG_ANY = ['HUG', '대항력포기', '대위변제', 'SGI', 'HF', 'LH'];
-  var YUCHAL_LABELS = {all:'전체', 'new':'신건(0회)', '1':'유찰 1회+', '2':'유찰 2회+', '3':'유찰 3회+'};
+  var YUCHAL_LABELS = {all:'전체', 'new':'신건 (0회)', '1':'유찰 1회', '2':'유찰 2회', '3':'유찰 3회', '4':'유찰 4회 이상'};
   function specialTagAny(it){ var ts = it.specialTags || []; for(var i=0;i<ts.length;i++){ if(TAG_ANY.indexOf(ts[i]) >= 0) return true; } return false; }
   function tagMatch2(it, mode){
     if(mode === 'all') return true;
@@ -782,8 +790,10 @@ main{flex:1; display:grid; grid-template-columns:minmax(0,1fr) 400px; min-height
     if(mode === 'all') return true;
     var y = yuchalVal(it);
     if(mode === 'new') return y === 0;
-    return y >= Number(mode);
+    if(mode === '4') return y >= 4;
+    return y === Number(mode);
   }
+  function checkKindTxt(it){ return (it.checkKind === 'coord') ? '좌표 확인 필요' : '경계 확인 필요'; }
   function specialBadgeHtml(it){
     var ts = it.specialTags || [];
     if(!ts.length) return '';
@@ -875,7 +885,8 @@ main{flex:1; display:grid; grid-template-columns:minmax(0,1fr) 400px; min-height
   }
   function sumTagsHtml(it){
     var h = '';
-    if(it.status === 'inside' || it.status === 'near'){
+    if(it.check){ h += '<span class="sumbadge chk">⚠ ' + checkKindTxt(it) + '</span>'; }
+    else if(it.status === 'inside' || it.status === 'near'){
       var z = zoneById[it.status === 'inside' ? it.zoneId : it.nearId];
       var ztxt = z ? (' · ' + esc(z.key || z.name)) : '';
       h += '<span class="sumbadge ' + (it.status === 'inside' ? 'in' : 'near') + '">' + (it.status === 'inside' ? '🔴 구역 안' + ztxt : '인접' + ztxt + ' ' + Math.round(it.nearDist) + 'm') + '</span>';
@@ -1148,11 +1159,11 @@ main{flex:1; display:grid; grid-template-columns:minmax(0,1fr) 400px; min-height
   function guMetroKey(gu){ return (gu.region && gu.region.indexOf('경기') >= 0) ? 'gyeonggi' : ((gu.region && gu.region.indexOf('인천') >= 0) ? 'incheon' : 'seoul'); }
 
   function buildHeader(){
-    var totItems = 0, totInside = 0, totZones = 0, totPub = 0, totRef = 0;
+    var totItems = 0, totInside = 0, totZones = 0, totPub = 0, totRef = 0, totCheck = 0;
     MAN.gus.forEach(function(g){
       var s = g.stats || {};
       totItems += s.items || 0; totInside += s.inside || 0; totZones += s.zones || 0;
-      totPub += s.zonesPublic || 0; totRef += s.zonesRef || 0;
+      totPub += s.zonesPublic || 0; totRef += s.zonesRef || 0; totCheck += s.check || 0;
     });
     document.title = '집라인 (JIPLINE) — 정비구역 · 경매지도' + (MAN.asOf ? ' (' + MAN.asOf.replace(/-/g, '.') + ')' : '');
     // 상단 부제: 구 이름을 전부 나열하지 않고 시·도별 개수로 자동 요약 (인천·부산 등 추가 시 자동 확장)
@@ -1170,16 +1181,18 @@ main{flex:1; display:grid; grid-template-columns:minmax(0,1fr) 400px; min-height
       if(c.si) bits.push(c.si + '개 시');
       return mk + ' ' + bits.join(' · ');
     });
-    var subSummary = subParts.join(' · ') + ' · 정비구역 ' + comma(totZones) + '곳 · 경매 ' + comma(totItems) + '건';
+    var subSummary = subParts.join(' · ') + ' · 정비구역 ' + comma(totZones) + '곳 · 경매 ' + comma(totItems) + '건' + (totCheck ? ' · 확인 필요 ' + comma(totCheck) + '건' : '');
     svcSummaryText = subSummary.replace(/ · 정비구역.*$/, '');
     var subEl = document.getElementById('subtitle');
     subEl.textContent = subSummary;
     subEl.title = '서비스 지역: ' + MAN.gus.map(function(g){ return (g.region ? g.region + ' ' : '서울특별시 ') + g.name; }).join(' · ')
       + ' · 정비사업 구역 ' + comma(totZones) + '곳(공개 경계 ' + comma(totPub) + (totRef ? ' · 참고 원 ' + comma(totRef) : '') + ')'
-      + ' · 법원경매(매각예정) ' + comma(totItems) + '건 · 구역 안 ' + comma(totInside) + '건 · ' + (MAN.asOf || '') + ' 기준';
+      + ' · 법원경매(매각예정) ' + comma(totItems) + '건 · 구역 안 ' + comma(totInside) + '건' + (totCheck ? ' · 확인 필요 ' + comma(totCheck) + '건(좌표/경계)' : '') + ' · ' + (MAN.asOf || '') + ' 기준';
     document.getElementById('cnt-all').textContent = totItems;
     document.getElementById('cnt-in').textContent = totInside;
-    document.getElementById('cnt-out').textContent = totItems - totInside;
+    document.getElementById('cnt-out').textContent = totItems - totInside - totCheck;
+    var ckCntEl = document.getElementById('cnt-check'); if(ckCntEl) ckCntEl.textContent = totCheck;
+    var ckBtnEl = document.getElementById('btn-f-check'); if(ckBtnEl && totCheck === 0) ckBtnEl.style.display = 'none';
 
     // 매각기일 범위·출처 문구를 불러온 구(區) 데이터에 맞춰 갱신
     var wS = [], wE = [];
@@ -1503,10 +1516,11 @@ main{flex:1; display:grid; grid-template-columns:minmax(0,1fr) 400px; min-height
     if(MAN.gus.some(function(g){ var s = g.stats || {}; return HNG_KEYS.indexOf(g.key) >= 0 && (s.zonesRef || 0) > 0; })) { var hgR = 0; MAN.gus.forEach(function(g){ if(HNG_KEYS.indexOf(g.key) >= 0) hgR += ((g.stats || {}).zonesRef || 0); }); h += '<div class="lgrow"><span>ℹ️</span><span>경기도 하남시·남양주시·구리시 정비구역 중 공개 경계가 확인되지 않은 ' + hgR + '곳(점선 원)은 위치 참고 원(면적 비례) — 행의 \"참고 원 안\"은 참고 표시(공식 판정 아님)</span></div>'; }
     if(MAN.gus.some(function(g){ var s = g.stats || {}; return UJB_KEYS.indexOf(g.key) >= 0 && (s.zonesRef || 0) > 0; })) { var ubR = 0; MAN.gus.forEach(function(g){ if(UJB_KEYS.indexOf(g.key) >= 0) ubR += ((g.stats || {}).zonesRef || 0); }); h += '<div class="lgrow"><span>ℹ️</span><span>경기도 의정부시 정비구역 중 공개 경계가 확인되지 않은 ' + ubR + '곳(점선 원)은 위치 참고 원(면적 비례) — 행의 "참고 원 안"은 참고 표시(공식 판정 아님)</span></div>'; }
     if(MAN.gus.some(function(g){ var s = g.stats || {}; return IC_KEYS.indexOf(g.key) >= 0 && (s.zonesRef || 0) > 0; })) { var icR = 0; MAN.gus.forEach(function(g){ if(IC_KEYS.indexOf(g.key) >= 0) icR += ((g.stats || {}).zonesRef || 0); }); h += '<div class="lgrow"><span>ℹ️</span><span>인천광역시 1차 5개 구(부평·계양·남동·서해·검단) 정비구역 중 공개 경계가 확인되지 않은 ' + icR + '곳(점선 원)은 위치 참고 원(면적 비례) — 행의 "참고 원 안"은 참고 표시(공식 판정 아님)</span></div>'; }
-    h += '<div class="lgrow"><span>⭐</span><span>금색 배지 = 특별매각조건 태그 물건 (HUG · 대항력포기 · 대위변제 · SGI · HF · LH) — 상단 ⭐ HUG·대항력포기 / 유찰 필터로 모아보기</span></div>';
+    h += '<div class="lgrow"><span>⭐</span><span>금색 배지 = 특별매각조건 태그 물건 (HUG · 대항력포기 · 대위변제 · SGI · HF · LH) — 상단 ★ 보증기관 전체 / ✅ 대항력 포기 / 유찰 필터로 모아보기</span></div>';
     h += '<hr>';
     h += '<div class="lgrow"><span class="dot in"></span><span>🔴 구역 안 경매물건</span></div>';
     h += '<div class="lgrow"><span class="dot out"></span><span>⚪ 구역 밖 경매물건</span></div>';
+    if(MAN.gus.some(function(g){ return ((g.stats || {}).check || 0) > 0; })) h += '<div class="lgrow"><span class="dot chk"></span><span>⚠ 확인 필요 = 좌표 확인 필요(지번 좌표를 확정하지 못해 법원 좌표로 임시 표시) · 경계 확인 필요(지번 좌표가 구역 경계에서 5m 이내) — 구역 안/밖 확정 집계에서 제외</span></div>';
     h += '<div class="lgrow"><span class="clus"></span><span>숫자 원 = 화면에 보이는 물건 수 (멀리서 클러스터 · 확대하면 개별 핀)</span></div>';
     document.getElementById('lgb').innerHTML = h;
   }
@@ -1514,7 +1528,9 @@ main{flex:1; display:grid; grid-template-columns:minmax(0,1fr) 400px; min-height
   // ---------- paged auction list ----------
   function rowHtml(it){
     var tag = '';
-    if(it.status === 'inside'){
+    if(it.check){
+      tag = '<span class="tag chk">⚠ ' + checkKindTxt(it) + (it.checkKind === 'boundary' ? (it.status === 'inside' ? ' · 경계 ' + Math.round(it.zoneDepth) + 'm 안쪽' : ' · 경계 ' + Math.round(it.nearDist) + 'm') : '') + '</span>';
+    } else if(it.status === 'inside'){
       var z = zoneById[it.zoneId];
       tag = '<span class="tag in">' + esc(z.key || z.name) + '</span>';
     } else if(it.status === 'near'){
@@ -1526,7 +1542,7 @@ main{flex:1; display:grid; grid-template-columns:minmax(0,1fr) 400px; min-height
     }
     var d = DONG[it.dongKey] || {};
     return '<div class="row' + (it.id === activeRowId ? ' active' : '') + '" data-id="' + it.id + '" data-dong="' + esc(it.dongKey) + '">'
-      + '<span class="dot ' + (it.status === 'inside' ? 'in' : 'out') + '"></span>'
+      + '<span class="dot ' + (it.check ? 'chk' : (it.status === 'inside' ? 'in' : 'out')) + '"></span>'
       + '<div class="rmain">'
       + '<div class="r1"><span class="dbadge ' + esc(it.dongKey) + '">' + esc(d.short || it.dong || '') + '</span><b>' + esc(it.srnSaNo) + '</b><span class="mk">물건 ' + it.mokmulSer + '</span>' + specialBadgeHtml(it) + tag + '</div>'
       + '<div class="r2">' + esc(it.usg) + ' · ' + esc(it.addr) + '</div>'
@@ -1965,13 +1981,13 @@ main{flex:1; display:grid; grid-template-columns:minmax(0,1fr) 400px; min-height
     return m;
   }
   function styleGroupMarker(m, vis){
-    var n = vis.length, inside = false;
-    for(var i=0;i<n;i++){ if(byId[vis[i]].status === 'inside'){ inside = true; break; } }
-    if(m.n === n && m.inside === inside) return;
-    m.n = n; m.inside = inside;
+    var n = vis.length, inside = false, chk = false;
+    for(var i=0;i<n;i++){ var vi = byId[vis[i]]; if(vi.check){ chk = true; continue; } if(vi.status === 'inside'){ inside = true; } }
+    if(m.n === n && m.inside === inside && m.chk === chk) return;
+    m.n = n; m.inside = inside; m.chk = chk;
     var size = inside ? (n > 1 ? 30 : 26) : (n > 1 ? 26 : 22);
     m.el.style.width = size + 'px'; m.el.style.height = size + 'px';
-    m.inner.className = 'auc-pin ' + (inside ? 'in' : 'out') + (n > 1 ? ' multi' : '');
+    m.inner.className = 'auc-pin ' + ((chk && !inside) ? 'chk' : (inside ? 'in' : 'out')) + (n > 1 ? ' multi' : '');
     m.inner.textContent = n > 1 ? String(n) : '';
     try { m.overlay.setZIndex(inside ? 30 : 20); } catch(e){}
   }
@@ -2043,11 +2059,11 @@ main{flex:1; display:grid; grid-template-columns:minmax(0,1fr) 400px; min-height
         var y = (neLat - gg.lat) / (neLat - swLat) * H;
         var ck = Math.floor(x / CELL_PX) + ':' + Math.floor(y / CELL_PX);
         var c = cells[ck];
-        if(!c){ c = cells[ck] = {groups: [], visList: [], w: 0, lat: 0, lon: 0, n: 0, nIn: 0}; cellKeys.push(ck); }
+        if(!c){ c = cells[ck] = {groups: [], visList: [], w: 0, lat: 0, lon: 0, n: 0, nIn: 0, nChk: 0}; cellKeys.push(ck); }
         var vn = vv.length;
         c.groups.push(gg); c.visList.push(vv);
         c.lat += gg.lat * vn; c.lon += gg.lon * vn; c.w += vn; c.n += vn;
-        for(var q=0;q<vn;q++){ if(byId[vv[q]].status === 'inside') c.nIn++; }
+        for(var q=0;q<vn;q++){ var qi = byId[vv[q]]; if(qi.check){ c.nChk++; } else if(qi.status === 'inside'){ c.nIn++; } }
       }
       for(var ci=0;ci<cellKeys.length;ci++){
         var cc = cells[cellKeys[ci]];
@@ -2057,7 +2073,7 @@ main{flex:1; display:grid; grid-template-columns:minmax(0,1fr) 400px; min-height
           var cl = {lat: cc.lat / cc.w, lon: cc.lon / cc.w, count: cc.n, insideCount: cc.nIn, groups: cc.groups};
           clusterList.push(cl);
           var cm = clusterPool.length ? clusterPool.pop() : createClusterMarker();
-          var cls = cl.insideCount > 0 ? 'in' : 'out';
+          var cls = cl.insideCount > 0 ? 'in' : (cc.nChk === cl.count ? 'chk' : 'out');
           var size = cl.count < 5 ? 30 : (cl.count < 15 ? 36 : 44);
           cm.el.style.width = size + 'px'; cm.el.style.height = size + 'px';
           cm.inner.className = 'auc-cluster ' + cls;
@@ -2090,7 +2106,14 @@ main{flex:1; display:grid; grid-template-columns:minmax(0,1fr) 400px; min-height
 
   function itemHtml(it){
     var statusTxt, statCls;
-    if(it.status === 'inside'){
+    if(it.check){
+      if(it.checkKind === 'coord'){
+        statusTxt = '⚠ 좌표 확인 필요 — 지번 주소로 좌표를 확정하지 못해 법원 좌표(임시)로 표시 중 · 구역 안/밖은 참고값';
+      } else {
+        statusTxt = '⚠ 경계 확인 필요 — 지번 좌표가 구역 경계에서 ' + (it.status === 'inside' ? Math.round(it.zoneDepth) + 'm 안쪽' : Math.round(it.nearDist) + 'm') + ' 이내라 구역 안/밖을 단정하지 않음';
+      }
+      statCls = 'chk';
+    } else if(it.status === 'inside'){
       statusTxt = '🔴 구역 안 · ' + zoneById[it.zoneId].name;
       statCls = 'in';
     } else if(it.status === 'near'){
@@ -2112,6 +2135,7 @@ main{flex:1; display:grid; grid-template-columns:minmax(0,1fr) 400px; min-height
       + '<div class="airow"><b>법원</b> ' + esc(it.court) + ' <span class="dim">· 매각장소 ' + esc(it.maePlace) + '</span></div>'
       + '<div class="airow"><b>상태</b> 진행 중 (매각예정물건)</div>'
       + '<div class="airow"><b>소속 구역</b> <span class="apstat ' + statCls + '" style="margin:0">' + esc(statusTxt) + '</span></div>'
+      + (it.check ? '<div class="airow"><b>판정 안내</b> <span class="dim">확인 필요 건은 구역 안/밖 확정 집계에서 제외됩니다 · 법원 공고·물건명세서 원문으로 확인하세요</span></div>' : '')
       + ((it.refIn && it.refIn.length) ? '<div class="airow"><b>참고 원</b> <span class="apstat near" style="margin:0">' + it.refIn.slice(0,2).map(function(zid){ var rz = zoneById[zid]; return rz ? esc(rz.name) : ''; }).join(' / ') + ' (공식 경계 미공개 · 참고)</span></div>' : '')
       + ((it.refNear && it.refNear.length) ? '<div class="airow"><b>참고 인접</b> <span class="dim">' + it.refNear.slice(0,2).map(function(zid){ var rz = zoneById[zid]; return rz ? esc(rz.name) : ''; }).join(' / ') + ' (참고 원 경계 60m 내 · 참고)</span></div>' : '')
       + '</div>'
@@ -2122,7 +2146,10 @@ main{flex:1; display:grid; grid-template-columns:minmax(0,1fr) 400px; min-height
   }
   function groupPopupHtml(g){
     var head;
-    if(g.status === 'inside'){
+    var g0 = byId[g.items[0]] || {};
+    if(g0.check){
+      head = '<div class="apstat chk">⚠ ' + checkKindTxt(g0) + ' — 구역 안/밖 확정 판정 제외</div>';
+    } else if(g.status === 'inside'){
       head = '<div class="apstat in">🔴 구역 안 · ' + esc(zoneById[g.zoneId].name) + '</div>';
     } else if(g.status === 'near'){
       head = '<div class="apstat near">⚪ 구역 밖 · 경계 인접 (' + esc(zoneById[g.nearId].name) + ' 약 ' + Math.round(g.nearDist) + 'm)</div>';
@@ -2142,8 +2169,9 @@ main{flex:1; display:grid; grid-template-columns:minmax(0,1fr) 400px; min-height
     return {swLat: sw.getLat(), swLng: sw.getLng(), neLat: ne.getLat(), neLng: ne.getLng()};
   }
   function statusMatch(it){
-    if(curFilter === 'in') return it.status === 'inside';
-    if(curFilter === 'out') return it.status !== 'inside';
+    if(curFilter === 'check') return !!it.check;
+    if(curFilter === 'in') return it.status === 'inside' && !it.check;
+    if(curFilter === 'out') return it.status !== 'inside' && !it.check;
     return true;
   }
   function filterMatch(it){
@@ -2176,7 +2204,7 @@ main{flex:1; display:grid; grid-template-columns:minmax(0,1fr) 400px; min-height
     var t0 = performance.now();
     var nd = isUncoveredChip(activeChip);
     var nTotal = 0, nList = 0, nListIn = 0;
-    var cT = {all:0, hug:0, daehang:0}, cY = {all:0, 'new':0, '1':0, '2':0, '3':0};
+    var cT = {all:0, hug:0, daehang:0}, cY = {all:0, 'new':0, '1':0, '2':0, '3':0, '4':0};
     var useVp = vpOnly && !!map;
     if(!map){
       for(var i0=0;i0<ITEMS.length;i0++){
@@ -2186,9 +2214,9 @@ main{flex:1; display:grid; grid-template-columns:minmax(0,1fr) 400px; min-height
         it0._vis = !nd && filterMatch(it0);
         if(st0){
           if(yuchalMatch2(it0, curYuchal)){ cT.all++; if(tagMatch2(it0, 'hug')) cT.hug++; if(tagMatch2(it0, 'daehang')) cT.daehang++; }
-          if(tagMatch2(it0, curTag)){ var y0 = yuchalVal(it0); cY.all++; if(y0 === 0) cY['new']++; if(y0 >= 1) cY['1']++; if(y0 >= 2) cY['2']++; if(y0 >= 3) cY['3']++; }
+          if(tagMatch2(it0, curTag)){ var y0 = yuchalVal(it0); cY.all++; if(y0 === 0) cY['new']++; else if(y0 === 1) cY['1']++; else if(y0 === 2) cY['2']++; else if(y0 === 3) cY['3']++; else cY['4']++; }
         }
-        if(it0._vis){ nTotal++; nList++; if(it0.status === 'inside') nListIn++; }
+        if(it0._vis){ nTotal++; nList++; if(it0.status === 'inside' && !it0.check) nListIn++; }
       }
     } else {
       curView = readBounds();
@@ -2201,9 +2229,9 @@ main{flex:1; display:grid; grid-template-columns:minmax(0,1fr) 400px; min-height
         it._vis = st && tagMatch2(it, curTag) && yuchalMatch2(it, curYuchal);
         if(st && (!useVp || inv)){
           if(yuchalMatch2(it, curYuchal)){ cT.all++; if(tagMatch2(it, 'hug')) cT.hug++; if(tagMatch2(it, 'daehang')) cT.daehang++; }
-          if(tagMatch2(it, curTag)){ var yv = yuchalVal(it); cY.all++; if(yv === 0) cY['new']++; if(yv >= 1) cY['1']++; if(yv >= 2) cY['2']++; if(yv >= 3) cY['3']++; }
+          if(tagMatch2(it, curTag)){ var yv = yuchalVal(it); cY.all++; if(yv === 0) cY['new']++; else if(yv === 1) cY['1']++; else if(yv === 2) cY['2']++; else if(yv === 3) cY['3']++; else cY['4']++; }
         }
-        if(it._vis){ nTotal++; if(inv){ nList++; if(it.status === 'inside') nListIn++; } }
+        if(it._vis){ nTotal++; if(inv){ nList++; if(it.status === 'inside' && !it.check) nListIn++; } }
       }
     }
     updateFacetUI(cT, cY);
@@ -2247,7 +2275,7 @@ main{flex:1; display:grid; grid-template-columns:minmax(0,1fr) 400px; min-height
     });
   }
   function applyFilter(f){
-    curFilter = (f === 'in' || f === 'out') ? f : 'all';
+    curFilter = (f === 'in' || f === 'out' || f === 'check') ? f : 'all';
     syncFilterUI();
     closePopup();
     writeHash();
@@ -2261,7 +2289,7 @@ main{flex:1; display:grid; grid-template-columns:minmax(0,1fr) 400px; min-height
     refreshView();
   }
   function applyYuchal(y){
-    curYuchal = (y === 'new' || y === '1' || y === '2' || y === '3') ? y : 'all';
+    curYuchal = (y === 'new' || y === '1' || y === '2' || y === '3' || y === '4') ? y : 'all';
     syncFilterUI();
     closePopup();
     writeHash();
@@ -2677,8 +2705,8 @@ main{flex:1; display:grid; grid-template-columns:minmax(0,1fr) 400px; min-height
     var h = (location.hash || '').replace(/^#/, ''), p = {};
     h.split('&').forEach(function(kv){ var a = kv.split('='); if(a[0]) p[decodeURIComponent(a[0])] = decodeURIComponent(a[1] || ''); });
     curTag = (p.tag === 'hug' || p.tag === 'daehang') ? p.tag : 'all';
-    curYuchal = (p.yuchal === 'new' || p.yuchal === '1' || p.yuchal === '2' || p.yuchal === '3') ? p.yuchal : 'all';
-    curFilter = (p.f === 'in' || p.f === 'out') ? p.f : 'all';
+    curYuchal = (p.yuchal === 'new' || p.yuchal === '1' || p.yuchal === '2' || p.yuchal === '3' || p.yuchal === '4') ? p.yuchal : 'all';
+    curFilter = (p.f === 'in' || p.f === 'out' || p.f === 'check') ? p.f : 'all';
     syncFilterUI();
   }
   function applyInitialView(){
