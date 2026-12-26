@@ -255,6 +255,94 @@ GUS = [
         zoneSource="국토교통부 브이월드 연속주제 정비구역(LSMD_CONT_UD602_경기, 2026.12 기준, 안산시 41270 24개 폴리곤) · 경기도 도시정비사업 추진현황(2026 3분기) · 경기도 가로주택정비사업 추진현황(2026.8) · 안산시 고시공고",
     ),
     dict(
+        key="gwacheon", name="과천시", short="과천", region="경기도", file="gwacheon.json",
+        sido="경기도", sd="41", sggs=["290"],   # 과천시 41290 (2026-12-26 응답 검증: 관할 수원지방법원 안양지원 B000254)
+        court="수원지방법원 안양지원", courtCode="B000254",
+        title="과천시 정비구역 · 경매물건 지도 (전체 · 10개 법정동)",
+        manifest_title="과천시 정비구역 · 경매물건 지도",
+        judge="gg3",
+        dongs=[("gc_jungang", "중앙동", "중앙"), ("gc_gwanmun", "관문동", "관문"), ("gc_galhyeon", "갈현동", "갈현"), ("gc_wonmun", "원문동", "원문"), ("gc_byeolyang", "별양동", "별양"), ("gc_burim", "부림동", "부림"), ("gc_gwacheon", "과천동", "과천"), ("gc_juam", "주암동", "주암"), ("gc_munwon", "문원동", "문원"), ("gc_makgye", "막계동", "막계")],
+        aliases={},
+        zoneSource="국토교통부 브이월드 연속주제 정비구역(LSMD_CONT_UD602_경기, 2026.12 기준, 과천시 41290 8개 피처 중 공개 경계 6곳) · 경기도 도시정비사업 추진현황(2026 3분기, 2026-09-30 기준) · 과천시 고시·공고",
+    ),
+    dict(
+        key="seongnam_sujeong", name="성남시 수정구", short="성남수정", region="경기도", file="seongnam_sujeong.json",
+        sido="경기도", sd="41", sggs=["131"],   # 성남시 수정구 41131 (2026-12-26 응답 검증: 관할 수원지방법원 성남지원 B000251)
+        court="수원지방법원 성남지원", courtCode="B000251",
+        title="성남시 수정구 정비구역 · 경매물건 지도 (전체 · 17개 법정동)",
+        manifest_title="성남시 수정구 정비구역 · 경매물건 지도",
+        judge="gg3",
+        dongs=[("sns_sinheung", "신흥동", "신흥"), ("sns_taepyeong", "태평동", "태평"), ("sns_sujin", "수진동", "수진"), ("sns_dandae", "단대동", "단대"), ("sns_sanseong", "산성동", "산성"), ("sns_yangji", "양지동", "양지"), ("sns_bokjeong", "복정동", "복정"), ("sns_changgok", "창곡동", "창곡"), ("sns_sinchon", "신촌동", "신촌"), ("sns_oya", "오야동", "오야"), ("sns_simgok", "심곡동", "심곡"), ("sns_godeung", "고등동", "고등"), ("sns_sangjeok", "상적동", "상적"), ("sns_dunjeon", "둔전동", "둔전"), ("sns_siheung", "시흥동", "시흥"), ("sns_geumto", "금토동", "금토"), ("sns_sasong", "사송동", "사송")],
+        aliases={},
+        zoneSource="국토교통부 브이월드 연속주제 정비구역(LSMD_CONT_UD602_경기, 2026.12 기준, 성남시 41130 18개 피처 중 공개 경계 — 수정구 10곳·중원구 14곳) · 경기도 도시정비사업 추진현황(2026 3분기, 2026-09-30 기준) · 경기도 가로주택정비사업 추진현황(2026.8) · 성남시 고시·공고",
+    ),
+    dict(
+        key="seongnam_jungwon", name="성남시 중원구", short="성남중원", region="경기도", file="seongnam_jungwon.json",
+        sido="경기도", sd="41", sggs=["133"],   # 성남시 중원구 41133 (관할 수원지방법원 성남지원 B000251)
+        court="수원지방법원 성남지원", courtCode="B000251",
+        title="성남시 중원구 정비구역 · 경매물건 지도 (전체 · 9개 법정동)",
+        manifest_title="성남시 중원구 정비구역 · 경매물건 지도",
+        judge="gg3",
+        dongs=[("snj_seongnam", "성남동", "성남"), ("snj_jungang", "중앙동", "중앙"), ("snj_geumgwang", "금광동", "금광"), ("snj_eunhaeng", "은행동", "은행"), ("snj_sangdaewon", "상대원동", "상대원"), ("snj_hadaewon", "하대원동", "하대원"), ("snj_dochon", "도촌동", "도촌"), ("snj_yeosu", "여수동", "여수"), ("snj_galhyeon", "갈현동", "갈현")],
+        aliases={},
+        zoneSource="국토교통부 브이월드 연속주제 정비구역(LSMD_CONT_UD602_경기, 2026.12 기준, 성남시 41130 18개 피처 중 공개 경계 — 수정구 10곳·중원구 14곳) · 경기도 도시정비사업 추진현황(2026 3분기, 2026-09-30 기준) · 경기도 가로주택정비사업 추진현황(2026.8) · 성남시 고시·공고",
+    ),
+    dict(
+        key="seongnam_bundang", name="성남시 분당구", short="성남분당", region="경기도", file="seongnam_bundang.json",
+        sido="경기도", sd="41", sggs=["135"],   # 성남시 분당구 41135 (관할 수원지방법원 성남지원 B000251)
+        court="수원지방법원 성남지원", courtCode="B000251",
+        title="성남시 분당구 정비구역 · 경매물건 지도 (전체 · 18개 법정동)",
+        manifest_title="성남시 분당구 정비구역 · 경매물건 지도",
+        judge="gg3",
+        dongs=[("snb_bundang", "분당동", "분당"), ("snb_sunae", "수내동", "수내"), ("snb_jeongja", "정자동", "정자"), ("snb_seohyeon", "서현동", "서현"), ("snb_yul", "율동", "율"), ("snb_imae", "이매동", "이매"), ("snb_yatap", "야탑동", "야탑"), ("snb_geumgok", "금곡동", "금곡"), ("snb_gungnae", "궁내동", "궁내"), ("snb_gumi", "구미동", "구미"), ("snb_dongwon", "동원동", "동원"), ("snb_pangyo", "판교동", "판교"), ("snb_baekhyeon", "백현동", "백현"), ("snb_sampyeong", "삼평동", "삼평"), ("snb_unjung", "운중동", "운중"), ("snb_daejang", "대장동", "대장"), ("snb_seokun", "석운동", "석운"), ("snb_hasanun", "하산운동", "하산운")],
+        aliases={},
+        zoneSource="성남시 분당 노후계획도시 선도지구 특별정비구역 지정 고시(2026.01.19·2026.01.27·결합 2026.05.05) · 국토교통부 브이월드 연속주제 정비구역(2026.12)에 분당구 공개 경계 없음",
+    ),
+    dict(
+        key="suwon_jangan", name="수원시 장안구", short="수원장안", region="경기도", file="suwon_jangan.json",
+        sido="경기도", sd="41", sggs=["111"],   # 수원시 장안구 41111 (2026-12-26 응답 검증: 관할 수원지방법원 B000250)
+        court="수원지방법원", courtCode="B000250",
+        title="수원시 장안구 정비구역 · 경매물건 지도 (전체 · 11개 법정동)",
+        manifest_title="수원시 장안구 정비구역 · 경매물건 지도",
+        judge="gg3",
+        dongs=[("swj_pajang", "파장동", "파장"), ("swj_imok", "이목동", "이목"), ("swj_yuljeon", "율전동", "율전"), ("swj_cheoncheon", "천천동", "천천"), ("swj_jeongja", "정자동", "정자"), ("swj_yeonghwa", "영화동", "영화"), ("swj_songjuk", "송죽동", "송죽"), ("swj_jowon", "조원동", "조원"), ("swj_yeonmu", "연무동", "연무"), ("swj_sanggwanggyo", "상광교동", "상광교"), ("swj_hagwanggyo", "하광교동", "하광교")],
+        aliases={},
+        zoneSource="국토교통부 브이월드 연속주제 정비구역(LSMD_CONT_UD602_경기, 2026.12 기준, 수원시 41110 64개 피처 중 공개 경계 — 장안 17·권선 13·팔달 18·영통 12) · 경기도 도시정비사업 추진현황(2026 3분기, 2026-09-30 기준) · 수원시 고시·공고(2025~2026) · 경기도 가로주택정비사업 추진현황(2026.8)",
+    ),
+    dict(
+        key="suwon_gwonseon", name="수원시 권선구", short="수원권선", region="경기도", file="suwon_gwonseon.json",
+        sido="경기도", sd="41", sggs=["113"],   # 수원시 권선구 41113 (관할 수원지방법원 B000250)
+        court="수원지방법원", courtCode="B000250",
+        title="수원시 권선구 정비구역 · 경매물건 지도 (전체 · 16개 법정동)",
+        manifest_title="수원시 권선구 정비구역 · 경매물건 지도",
+        judge="gg3",
+        dongs=[("swg_seryu", "세류동", "세류"), ("swg_pyeong", "평동", "평"), ("swg_gosaek", "고색동", "고색"), ("swg_omokcheon", "오목천동", "오목천"), ("swg_pyeongri", "평리동", "평리"), ("swg_seodun", "서둔동", "서둔"), ("swg_guun", "구운동", "구운"), ("swg_tap", "탑동", "탑"), ("swg_geumgok", "금곡동", "금곡"), ("swg_homaesil", "호매실동", "호매실"), ("swg_gokbanjeong", "곡반정동", "곡반정"), ("swg_gwonseon", "권선동", "권선"), ("swg_jangji", "장지동", "장지"), ("swg_daehwanggyo", "대황교동", "대황교"), ("swg_ipbuk", "입북동", "입북"), ("swg_dangsu", "당수동", "당수")],
+        aliases={},
+        zoneSource="국토교통부 브이월드 연속주제 정비구역(LSMD_CONT_UD602_경기, 2026.12 기준, 수원시 41110 64개 피처 중 공개 경계 — 장안 17·권선 13·팔달 18·영통 12) · 경기도 도시정비사업 추진현황(2026 3분기, 2026-09-30 기준) · 수원시 고시·공고(2025~2026) · 경기도 가로주택정비사업 추진현황(2026.8)",
+    ),
+    dict(
+        key="suwon_paldal", name="수원시 팔달구", short="수원팔달", region="경기도", file="suwon_paldal.json",
+        sido="경기도", sd="41", sggs=["115"],   # 수원시 팔달구 41115 (관할 수원지방법원 B000250)
+        court="수원지방법원", courtCode="B000250",
+        title="수원시 팔달구 정비구역 · 경매물건 지도 (전체 · 22개 법정동)",
+        manifest_title="수원시 팔달구 정비구역 · 경매물건 지도",
+        judge="gg3",
+        dongs=[("swp_gucheon", "구천동", "구천"), ("swp_namsu", "남수동", "남수"), ("swp_namchang", "남창동", "남창"), ("swp_maehyang", "매향동", "매향"), ("swp_buksu", "북수동", "북수"), ("swp_sinpung", "신풍동", "신풍"), ("swp_yeong", "영동", "영"), ("swp_jangan", "장안동", "장안"), ("swp_jung", "중동", "중"), ("swp_paldal1", "팔달로1가", "팔달로1가"), ("swp_paldal2", "팔달로2가", "팔달로2가"), ("swp_paldal3", "팔달로3가", "팔달로3가"), ("swp_maegyo", "매교동", "매교"), ("swp_gyo", "교동", "교"), ("swp_maesan1", "매산로1가", "매산로1가"), ("swp_maesan2", "매산로2가", "매산로2가"), ("swp_maesan3", "매산로3가", "매산로3가"), ("swp_godeung", "고등동", "고등"), ("swp_hwaseo", "화서동", "화서"), ("swp_ji", "지동", "지"), ("swp_uman", "우만동", "우만"), ("swp_ingye", "인계동", "인계")],
+        aliases={},
+        zoneSource="국토교통부 브이월드 연속주제 정비구역(LSMD_CONT_UD602_경기, 2026.12 기준, 수원시 41110 64개 피처 중 공개 경계 — 장안 17·권선 13·팔달 18·영통 12) · 경기도 도시정비사업 추진현황(2026 3분기, 2026-09-30 기준) · 수원시 고시·공고(2025~2026) · 경기도 가로주택정비사업 추진현황(2026.8)",
+    ),
+    dict(
+        key="suwon_yeongtong", name="수원시 영통구", short="수원영통", region="경기도", file="suwon_yeongtong.json",
+        sido="경기도", sd="41", sggs=["117"],   # 수원시 영통구 41117 (관할 수원지방법원 B000250)
+        court="수원지방법원", courtCode="B000250",
+        title="수원시 영통구 정비구역 · 경매물건 지도 (전체 · 7개 법정동)",
+        manifest_title="수원시 영통구 정비구역 · 경매물건 지도",
+        judge="gg3",
+        dongs=[("swy_maetan", "매탄동", "매탄"), ("swy_woncheon", "원천동", "원천"), ("swy_yeongtong", "영통동", "영통"), ("swy_sin", "신동", "신"), ("swy_mangpo", "망포동", "망포"), ("swy_ui", "이의동", "이의"), ("swy_ha", "하동", "하")],
+        aliases={},
+        zoneSource="국토교통부 브이월드 연속주제 정비구역(LSMD_CONT_UD602_경기, 2026.12 기준, 수원시 41110 64개 피처 중 공개 경계 — 장안 17·권선 13·팔달 18·영통 12) · 경기도 도시정비사업 추진현황(2026 3분기, 2026-09-30 기준) · 수원시 고시·공고(2025~2026) · 경기도 가로주택정비사업 추진현황(2026.8)",
+    ),
+    dict(
         key="eunpyeong", name="은평구", short="은평", file="eunpyeong.json",
         sido="서울특별시", sd="11", sggs=["380"], court="서울서부지방법원", courtCode="B000215",
         title="은평구 정비구역 · 경매물건 지도 (전체 · 11개 법정동)",
@@ -650,6 +738,8 @@ GUS = [
 # ------------------------------------------------------------------ 기하 유틸 (build_*.py 와 동일)
 # 경기 서남권 5개 시(7개 지역 단위) — 2026-12-26 추가
 SW5_GUS = ("siheung", "anyang_manan", "anyang_dongan", "gunpo", "uiwang", "ansan_sangnok", "ansan_danwon")
+# 경기권 3개 시(과천·성남 수정/중원/분당 · 수원 장안/권선/팔달/영통, 8개 지역 단위) — 2026-12-26 추가
+GG3_GUS = ("gwacheon", "seongnam_sujeong", "seongnam_jungwon", "seongnam_bundang", "suwon_jangan", "suwon_gwonseon", "suwon_paldal", "suwon_yeongtong")
 
 def pip_ring(x, y, ring):
     ins = False
@@ -1348,7 +1438,7 @@ def view_of(dk, dname, items, zones, fallback, gu_key):
     if gu_key == "yangcheon":
         # build_data.py: 양천은 물건 좌표만으로(0.03 여유)
         margin = 0.03
-    elif gu_key in ("gangseo", "gwangmyeong", "eunpyeong", "seodaemun", "mapo", "yeongdeungpo", "guro", "geumcheon", "dongjak", "gwanak", "seocho", "gangnam", "songpa", "gangdong", "dobong", "gangbuk", "seongbuk", "nowon", "jungnang", "gwangjin", "dongdaemun", "seongdong", "yongsan", "jongno", "junggu") + SW5_GUS:
+    elif gu_key in ("gangseo", "gwangmyeong", "eunpyeong", "seodaemun", "mapo", "yeongdeungpo", "guro", "geumcheon", "dongjak", "gwanak", "seocho", "gangnam", "songpa", "gangdong", "dobong", "gangbuk", "seongbuk", "nowon", "jungnang", "gwangjin", "dongdaemun", "seongdong", "yongsan", "jongno", "junggu") + SW5_GUS + GG3_GUS:
         # build_gangseo_full13.py: dongKeys 에 속한 구역(참고 원·폴리곤)까지(0.04 여유)
         margin = 0.04
         for z in zones:
@@ -1425,9 +1515,9 @@ def build_gu_data(gu, old_data, zones_by_gu, man_gu, today, raw_sched, raw_detai
     elif gu["judge"] == "gangseo":
         gs_ref = [z for z in zones_by_gu["gangseo"] if z.get("ref")]
         judge_gangseo(items, with_gu(gs_pub, "gangseo"), with_gu(yc_pub, "yangcheon"), gs_ref)
-    elif gu["judge"] in ("seoul_new", "gwangmyeong", "sw5"):
+    elif gu["judge"] in ("seoul_new", "gwangmyeong", "sw5", "gg3"):
         pub_all = []
-        for gk2 in ("yangcheon", "gangseo", "eunpyeong", "seodaemun", "mapo", "yeongdeungpo", "guro", "geumcheon", "dongjak", "gwanak", "seocho", "gangnam", "songpa", "gangdong", "dobong", "gangbuk", "seongbuk", "nowon", "jungnang", "gwangjin", "dongdaemun", "seongdong", "yongsan", "jongno", "junggu", "bucheon", "gwangmyeong") + SW5_GUS:
+        for gk2 in ("yangcheon", "gangseo", "eunpyeong", "seodaemun", "mapo", "yeongdeungpo", "guro", "geumcheon", "dongjak", "gwanak", "seocho", "gangnam", "songpa", "gangdong", "dobong", "gangbuk", "seongbuk", "nowon", "jungnang", "gwangjin", "dongdaemun", "seongdong", "yongsan", "jongno", "junggu", "bucheon", "gwangmyeong") + SW5_GUS + GG3_GUS:
             if gk2 in zones_by_gu:
                 pub_all += with_gu(pub(zones_by_gu[gk2]), gk2)
         own_ref = [z for z in zones_by_gu[gu_key] if z.get("ref")]
@@ -1449,7 +1539,7 @@ def build_gu_data(gu, old_data, zones_by_gu, man_gu, today, raw_sched, raw_detai
     w_to = d_to.strftime("%Y-%m-%d")
     w_today = today.strftime("%Y-%m-%d")
     w14 = d_to14.strftime("%Y-%m-%d")
-    if gu_key in ("bucheon", "gwangmyeong", "eunpyeong", "seodaemun", "mapo", "yeongdeungpo", "guro", "geumcheon", "dongjak", "gwanak", "seocho", "gangnam", "songpa", "gangdong", "dobong", "gangbuk", "seongbuk", "nowon", "jungnang", "gwangjin", "dongdaemun", "seongdong", "yongsan", "jongno", "junggu") + SW5_GUS:
+    if gu_key in ("bucheon", "gwangmyeong", "eunpyeong", "seodaemun", "mapo", "yeongdeungpo", "guro", "geumcheon", "dongjak", "gwanak", "seocho", "gangnam", "songpa", "gangdong", "dobong", "gangbuk", "seongbuk", "nowon", "jungnang", "gwangjin", "dongdaemun", "seongdong", "yongsan", "jongno", "junggu") + SW5_GUS + GG3_GUS:
         sched_dates = sorted(it["maeGiil"] for it in items if not it.get("src14") and len(it.get("maeGiil") or "") == 8)
         rng = ""
         if sched_dates:
@@ -1502,7 +1592,7 @@ def build_gu_data(gu, old_data, zones_by_gu, man_gu, today, raw_sched, raw_detai
             "나머지 %d곳은 공개 경계 미확보로 부천시 정비사업 통합 홈페이지 표로보기·고시 기반 위치 참고 원(공식 경계 아님, 판정 제외)"
             % (len(zones), zones_public, zones_ref)
         )
-    elif gu_key == "gwangmyeong" or gu_key in SW5_GUS:
+    elif gu_key == "gwangmyeong" or gu_key in SW5_GUS + GG3_GUS:
         meta["crossIn"] = sum(1 for x in items if x["status"] == "inside" and x.get("zoneCross"))
         meta["crossNear"] = sum(1 for x in items if x["status"] == "near" and x.get("nearCross"))
         meta["dongsCount"] = len(gu["dongs"])
@@ -1514,13 +1604,27 @@ def build_gu_data(gu, old_data, zones_by_gu, man_gu, today, raw_sched, raw_detai
                 "나머지 %d곳은 공개 경계 미확보로 광명시 정비사업 추진현황(2026.4.29)·경기도 도시정비사업 추진현황(2026 2Q)·경기도 가로주택정비사업 추진현황·광명시 고시공고·보도 기반 위치 참고 원(공식 경계 아님, 판정 제외)"
                 % (len(zones), zones_public, zones_ref)
             )
-        else:
+        elif gu_key in SW5_GUS:
             meta["boundaryNote"] = (
                 "%s 정비구역 %d곳 중 공개 경계가 확인된 %d곳은 국토교통부 브이월드 연속주제 정비구역(LSMD_CONT_UD602, 2026.12 기준 · 라이선스 CC BY-NC-ND) "
-                "실제 구역 경계(polys, isPublicBoundary=true)로 표시하고 경매물건 구역 안/경계 60m 인접 판정에 반영(서울 25개 구·부천시·광명시·경기 서남권 5개 시 공개 경계 전체 교차 판정) · "
+                "실제 구역 경계(polys, isPublicBoundary=true)로 표시하고 경매물건 구역 안/경계 60m 인접 판정에 반영(서울 25개 구·부천시·광명시·경기 서남권 5개 시·경기권 3개 시 공개 경계 전체 교차 판정) · "
                 "나머지 %d곳은 공개 경계 미확보로 경기도 도시정비사업 추진현황(2026 3분기, 2026-09-30 기준)·경기도 가로주택정비사업 추진현황(2026.8)·시 고시공고 기반 위치 참고 원(공식 경계 아님, 판정 제외)"
                 % (gu["name"], len(zones), zones_public, zones_ref)
             )
+        else:  # 경기권 3개 시(과천·성남·수원)
+            if zones_public == 0:
+                meta["boundaryNote"] = (
+                    "%s 정비구역 %d곳은 공개 경계 미확보로 성남시 분당 노후계획도시 특별정비구역 지정 고시(2026.01.19·2026.01.27·결합 2026.05.05) 기반 위치 참고 원(면적 비례 · 공식 경계 아님, 판정 제외) — "
+                    "국토교통부 브이월드 연속주제 정비구역(2026.12)에 분당구 공개 경계 없음 · 경매물건 구역 안/인접 판정은 공개 경계가 있는 다른 지역(수정·중원·수원·과천 등) 구역과 교차 판정"
+                    % (gu["name"], len(zones))
+                )
+            else:
+                meta["boundaryNote"] = (
+                    "%s 정비구역 %d곳 중 공개 경계가 확인된 %d곳은 국토교통부 브이월드 연속주제 정비구역(LSMD_CONT_UD602, 2026.12 기준 · 라이선스 CC BY-NC-ND) "
+                    "실제 구역 경계(polys, isPublicBoundary=true)로 표시하고 경매물건 구역 안/경계 60m 인접 판정에 반영(서울 25개 구·부천시·광명시·경기 서남권 5개 시·경기권 3개 시 공개 경계 전체 교차 판정) · "
+                    "나머지 %d곳은 공개 경계 미확보로 경기도 도시정비사업 추진현황(2026 3분기, 2026-09-30 기준)·경기도 가로주택정비사업 추진현황(2026.8)·수원시 고시·공고(2025~2026)·성남시 분당 특별정비구역 고시(2026) 기반 위치 참고 원(공식 경계 아님, 판정 제외)"
+                    % (gu["name"], len(zones), zones_public, zones_ref)
+                )
     elif gu_key in ("eunpyeong", "seodaemun", "mapo", "yeongdeungpo", "guro", "geumcheon", "dongjak", "gwanak", "seocho", "gangnam", "songpa", "gangdong", "dobong", "gangbuk", "seongbuk", "nowon", "jungnang", "gwangjin", "dongdaemun", "seongdong", "yongsan", "jongno", "junggu"):
         meta["crossIn"] = sum(1 for x in items if x["status"] == "inside" and x.get("zoneCross"))
         meta["crossNear"] = sum(1 for x in items if x["status"] == "near" and x.get("nearCross"))
@@ -1553,7 +1657,7 @@ def build_gu_data(gu, old_data, zones_by_gu, man_gu, today, raw_sched, raw_detai
         ))
         if gu_key in ("gangseo", "bucheon"):
             st["zonesCross"] = len([z for z in zones if dk in (z.get("dongKeys") or []) and z["dong"] != dname])
-        if gu_key in ("bucheon", "gwangmyeong") or gu_key in SW5_GUS:
+        if gu_key in ("bucheon", "gwangmyeong") or gu_key in SW5_GUS + GG3_GUS:
             st["refIn"] = sum(1 for x in lst if x["refIn"])
             st["refNear"] = sum(1 for x in lst if x["refNear"])
         meta["dongs"][dk] = st
@@ -1588,7 +1692,7 @@ def build_gu_data(gu, old_data, zones_by_gu, man_gu, today, raw_sched, raw_detai
         elif gu_key == "bucheon":
             by_dong[dk] = {k: st[k] for k in ("dong", "short", "bcGu", "total", "inside", "near", "outside", "cases",
                                                "zones", "zonesPublic", "zonesRef", "zonesCross")}
-        elif gu_key == "gwangmyeong" or gu_key in SW5_GUS:
+        elif gu_key == "gwangmyeong" or gu_key in SW5_GUS + GG3_GUS:
             by_dong[dk] = {k: st[k] for k in ("dong", "short", "total", "inside", "near", "outside", "cases",
                                                "zones", "zonesPublic", "zonesRef", "refIn", "refNear")}
         else:
@@ -1659,9 +1763,9 @@ def self_check(zones_by_gu):
         elif gk == "gangseo":
             judge_gangseo(items, pub(zones_by["gangseo"]), pub(zones_by["yangcheon"]),
                           [z for z in zones_by["gangseo"] if z.get("ref")])
-        elif gk in ("eunpyeong", "seodaemun", "mapo", "yeongdeungpo", "guro", "geumcheon", "dongjak", "gwanak", "seocho", "gangnam", "songpa", "gangdong", "dobong", "gangbuk", "seongbuk", "nowon", "jungnang", "gwangjin", "dongdaemun", "seongdong", "yongsan", "jongno", "junggu", "gwangmyeong") + SW5_GUS:
+        elif gk in ("eunpyeong", "seodaemun", "mapo", "yeongdeungpo", "guro", "geumcheon", "dongjak", "gwanak", "seocho", "gangnam", "songpa", "gangdong", "dobong", "gangbuk", "seongbuk", "nowon", "jungnang", "gwangjin", "dongdaemun", "seongdong", "yongsan", "jongno", "junggu", "gwangmyeong") + SW5_GUS + GG3_GUS:
             pub_all = []
-            for gk2 in ("yangcheon", "gangseo", "eunpyeong", "seodaemun", "mapo", "yeongdeungpo", "guro", "geumcheon", "dongjak", "gwanak", "seocho", "gangnam", "songpa", "gangdong", "dobong", "gangbuk", "seongbuk", "nowon", "jungnang", "gwangjin", "dongdaemun", "seongdong", "yongsan", "jongno", "junggu", "bucheon", "gwangmyeong") + SW5_GUS:
+            for gk2 in ("yangcheon", "gangseo", "eunpyeong", "seodaemun", "mapo", "yeongdeungpo", "guro", "geumcheon", "dongjak", "gwanak", "seocho", "gangnam", "songpa", "gangdong", "dobong", "gangbuk", "seongbuk", "nowon", "jungnang", "gwangjin", "dongdaemun", "seongdong", "yongsan", "jongno", "junggu", "bucheon", "gwangmyeong") + SW5_GUS + GG3_GUS:
                 for z in zones_by.get(gk2, []):
                     if z.get("isPublicBoundary") and z.get("polys"):
                         zz = dict(z)
