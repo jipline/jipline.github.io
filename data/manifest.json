@@ -24370,6 +24370,468 @@
           }
         }
       }
+    },
+    {
+      "key": "gimpo",
+      "name": "김포시",
+      "short": "김포",
+      "region": "경기도",
+      "file": "data/gimpo.json",
+      "title": "김포시 정비구역 · 경매물건 지도",
+      "asOf": "2026-12-26",
+      "source": "대법원 법원경매정보 courtauction.go.kr",
+      "window": "2026-12-26 ~ 2027-02-24 (매각예정물건 — 물건상세검색 오늘~+14일 275건 + 매각예정물건목록 오늘+15일~+60일 280건)",
+      "window2": "날짜 구간: 2026-12-26 ~ 2027-01-09 (물건상세검색, 오늘~+14일: 275건) · 2027-01-10 ~ 2027-02-24 (매각예정물건, 오늘+15일~+60일: 280건; 실제 매각기일 2027-01-12~01-27)",
+      "dongs": [
+        {
+          "key": "gp_bukbyeon",
+          "name": "북변동",
+          "short": "북변",
+          "view": {
+            "sw": [
+              37.621207,
+              126.701917
+            ],
+            "ne": [
+              37.634168,
+              126.714877
+            ]
+          }
+        },
+        {
+          "key": "gp_geolpo",
+          "name": "걸포동",
+          "short": "걸포",
+          "view": {
+            "sw": [
+              37.631979,
+              126.70304
+            ],
+            "ne": [
+              37.644939,
+              126.721513
+            ]
+          }
+        },
+        {
+          "key": "gp_unyang",
+          "name": "운양동",
+          "short": "운양",
+          "view": {
+            "sw": [
+              37.646155,
+              126.677433
+            ],
+            "ne": [
+              37.661706,
+              126.701803
+            ]
+          }
+        },
+        {
+          "key": "gp_janggi",
+          "name": "장기동",
+          "short": "장기",
+          "view": {
+            "sw": [
+              37.636693,
+              126.660721
+            ],
+            "ne": [
+              37.654918,
+              126.686016
+            ]
+          }
+        },
+        {
+          "key": "gp_gamjeong",
+          "name": "감정동",
+          "short": "감정",
+          "view": {
+            "sw": [
+              37.615608,
+              126.686429
+            ],
+            "ne": [
+              37.63676,
+              126.70582
+            ]
+          }
+        },
+        {
+          "key": "gp_sau",
+          "name": "사우동",
+          "short": "사우",
+          "view": {
+            "sw": [
+              37.613295,
+              126.711889
+            ],
+            "ne": [
+              37.626256,
+              126.728354
+            ]
+          }
+        },
+        {
+          "key": "gp_pungmu",
+          "name": "풍무동",
+          "short": "풍무",
+          "view": {
+            "sw": [
+              37.599591,
+              126.720911
+            ],
+            "ne": [
+              37.615167,
+              126.734595
+            ]
+          }
+        },
+        {
+          "key": "gp_masan",
+          "name": "마산동",
+          "short": "마산",
+          "view": {
+            "sw": [
+              37.632331,
+              126.629909
+            ],
+            "ne": [
+              37.645292,
+              126.650455
+            ]
+          }
+        },
+        {
+          "key": "gp_gurae",
+          "name": "구래동",
+          "short": "구래",
+          "view": {
+            "sw": [
+              37.641479,
+              126.618366
+            ],
+            "ne": [
+              37.655133,
+              126.640614
+            ]
+          }
+        },
+        {
+          "key": "gp_tongjin",
+          "name": "통진읍",
+          "short": "통진",
+          "view": {
+            "sw": [
+              37.679471,
+              126.573334
+            ],
+            "ne": [
+              37.735857,
+              126.618677
+            ]
+          }
+        },
+        {
+          "key": "gp_gochon",
+          "name": "고촌읍",
+          "short": "고촌",
+          "view": {
+            "sw": [
+              37.588207,
+              126.743146
+            ],
+            "ne": [
+              37.629416,
+              126.795334
+            ]
+          }
+        },
+        {
+          "key": "gp_yangchon",
+          "name": "양촌읍",
+          "short": "양촌",
+          "view": {
+            "sw": [
+              37.600808,
+              126.58792
+            ],
+            "ne": [
+              37.674835,
+              126.653916
+            ]
+          }
+        },
+        {
+          "key": "gp_daegot",
+          "name": "대곶면",
+          "short": "대곶",
+          "view": {
+            "sw": [
+              37.61272,
+              126.533097
+            ],
+            "ne": [
+              37.689526,
+              126.605722
+            ]
+          }
+        },
+        {
+          "key": "gp_wolgot",
+          "name": "월곶면",
+          "short": "월곶",
+          "view": {
+            "sw": [
+              37.705118,
+              126.530761
+            ],
+            "ne": [
+              37.756816,
+              126.588412
+            ]
+          }
+        },
+        {
+          "key": "gp_haseong",
+          "name": "하성면",
+          "short": "하성",
+          "view": {
+            "sw": [
+              37.688092,
+              126.597114
+            ],
+            "ne": [
+              37.749283,
+              126.657935
+            ]
+          }
+        }
+      ],
+      "stats": {
+        "items": 555,
+        "cases": 247,
+        "inside": 2,
+        "near": 0,
+        "outside": 553,
+        "insideCases": 2,
+        "zones": 5,
+        "zonesPublic": 5,
+        "zonesRef": 0,
+        "byDong": {
+          "gp_bukbyeon": {
+            "dong": "북변동",
+            "short": "북변",
+            "total": 2,
+            "inside": 1,
+            "near": 0,
+            "outside": 1,
+            "cases": 2,
+            "zones": 3,
+            "zonesPublic": 3,
+            "zonesRef": 0,
+            "refIn": 0,
+            "refNear": 0
+          },
+          "gp_geolpo": {
+            "dong": "걸포동",
+            "short": "걸포",
+            "total": 6,
+            "inside": 0,
+            "near": 0,
+            "outside": 6,
+            "cases": 3,
+            "zones": 0,
+            "zonesPublic": 0,
+            "zonesRef": 0,
+            "refIn": 0,
+            "refNear": 0
+          },
+          "gp_unyang": {
+            "dong": "운양동",
+            "short": "운양",
+            "total": 35,
+            "inside": 0,
+            "near": 0,
+            "outside": 35,
+            "cases": 24,
+            "zones": 0,
+            "zonesPublic": 0,
+            "zonesRef": 0,
+            "refIn": 0,
+            "refNear": 0
+          },
+          "gp_janggi": {
+            "dong": "장기동",
+            "short": "장기",
+            "total": 22,
+            "inside": 0,
+            "near": 0,
+            "outside": 22,
+            "cases": 16,
+            "zones": 0,
+            "zonesPublic": 0,
+            "zonesRef": 0,
+            "refIn": 0,
+            "refNear": 0
+          },
+          "gp_gamjeong": {
+            "dong": "감정동",
+            "short": "감정",
+            "total": 7,
+            "inside": 0,
+            "near": 0,
+            "outside": 7,
+            "cases": 6,
+            "zones": 0,
+            "zonesPublic": 0,
+            "zonesRef": 0,
+            "refIn": 0,
+            "refNear": 0
+          },
+          "gp_sau": {
+            "dong": "사우동",
+            "short": "사우",
+            "total": 13,
+            "inside": 0,
+            "near": 0,
+            "outside": 13,
+            "cases": 13,
+            "zones": 0,
+            "zonesPublic": 0,
+            "zonesRef": 0,
+            "refIn": 0,
+            "refNear": 0
+          },
+          "gp_pungmu": {
+            "dong": "풍무동",
+            "short": "풍무",
+            "total": 26,
+            "inside": 0,
+            "near": 0,
+            "outside": 26,
+            "cases": 23,
+            "zones": 0,
+            "zonesPublic": 0,
+            "zonesRef": 0,
+            "refIn": 0,
+            "refNear": 0
+          },
+          "gp_masan": {
+            "dong": "마산동",
+            "short": "마산",
+            "total": 16,
+            "inside": 0,
+            "near": 0,
+            "outside": 16,
+            "cases": 10,
+            "zones": 0,
+            "zonesPublic": 0,
+            "zonesRef": 0,
+            "refIn": 0,
+            "refNear": 0
+          },
+          "gp_gurae": {
+            "dong": "구래동",
+            "short": "구래",
+            "total": 75,
+            "inside": 0,
+            "near": 0,
+            "outside": 75,
+            "cases": 45,
+            "zones": 0,
+            "zonesPublic": 0,
+            "zonesRef": 0,
+            "refIn": 0,
+            "refNear": 0
+          },
+          "gp_tongjin": {
+            "dong": "통진읍",
+            "short": "통진",
+            "total": 82,
+            "inside": 0,
+            "near": 0,
+            "outside": 82,
+            "cases": 24,
+            "zones": 1,
+            "zonesPublic": 1,
+            "zonesRef": 0,
+            "refIn": 0,
+            "refNear": 0
+          },
+          "gp_gochon": {
+            "dong": "고촌읍",
+            "short": "고촌",
+            "total": 31,
+            "inside": 0,
+            "near": 0,
+            "outside": 31,
+            "cases": 20,
+            "zones": 0,
+            "zonesPublic": 0,
+            "zonesRef": 0,
+            "refIn": 0,
+            "refNear": 0
+          },
+          "gp_yangchon": {
+            "dong": "양촌읍",
+            "short": "양촌",
+            "total": 88,
+            "inside": 1,
+            "near": 0,
+            "outside": 87,
+            "cases": 25,
+            "zones": 1,
+            "zonesPublic": 1,
+            "zonesRef": 0,
+            "refIn": 0,
+            "refNear": 0
+          },
+          "gp_daegot": {
+            "dong": "대곶면",
+            "short": "대곶",
+            "total": 78,
+            "inside": 0,
+            "near": 0,
+            "outside": 78,
+            "cases": 14,
+            "zones": 0,
+            "zonesPublic": 0,
+            "zonesRef": 0,
+            "refIn": 0,
+            "refNear": 0
+          },
+          "gp_wolgot": {
+            "dong": "월곶면",
+            "short": "월곶",
+            "total": 49,
+            "inside": 0,
+            "near": 0,
+            "outside": 49,
+            "cases": 12,
+            "zones": 0,
+            "zonesPublic": 0,
+            "zonesRef": 0,
+            "refIn": 0,
+            "refNear": 0
+          },
+          "gp_haseong": {
+            "dong": "하성면",
+            "short": "하성",
+            "total": 25,
+            "inside": 0,
+            "near": 0,
+            "outside": 25,
+            "cases": 10,
+            "zones": 0,
+            "zonesPublic": 0,
+            "zonesRef": 0,
+            "refIn": 0,
+            "refNear": 0
+          }
+        }
+      }
     }
   ]
 }
