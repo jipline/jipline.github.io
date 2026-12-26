@@ -7,7 +7,7 @@
 <link rel="preconnect" href="https://t1.kakaocdn.net" crossorigin>
 <link rel="preload" as="script" href="https://dapi.kakao.com/v2/maps/sdk.js?appkey=b9210bce6b7b32ab78da4b98c5f49624&autoload=false">
 <title>집라인 (JIPLINE) — 정비구역 · 경매지도</title>
-<meta name="description" content="집라인 — 서울 25개 구 · 경기 18개 시 · 인천 5개 구의 정비구역(재개발·재건축·모아타운) 경계와 법원경매 매각예정 물건을 한 화면에서 보는 정비구역 · 경매지도">
+<meta name="description" content="집라인 — 서울 25개 구 · 경기 18개 시 · 인천 9개 구의 정비구역(재개발·재건축·모아타운) 경계와 법원경매 매각예정 물건을 한 화면에서 보는 정비구역 · 경매지도">
 <meta name="theme-color" content="#0f172a">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
@@ -27,7 +27,7 @@
 <meta property="og:site_name" content="집라인 (JIPLINE)">
 <meta property="og:locale" content="ko_KR">
 <meta property="og:title" content="집라인 (JIPLINE) — 정비구역 · 경매지도">
-<meta property="og:description" content="서울 25개 구 · 경기 18개 시 · 인천 5개 구의 정비구역 경계와 법원경매 매각예정 물건을 한 화면에서. 구역 안·밖 판정과 보증기관·대항력 포기 특별매각조건 필터, 유찰 구간별 필터까지.">
+<meta property="og:description" content="서울 25개 구 · 경기 18개 시 · 인천 9개 구의 정비구역 경계와 법원경매 매각예정 물건을 한 화면에서. 구역 안·밖 판정과 보증기관·대항력 포기 특별매각조건 필터, 유찰 구간별 필터까지.">
 <meta property="og:image" content="https://jipline.kr/assets/og-jipline.png">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
@@ -35,7 +35,7 @@
 <meta property="og:url" content="https://jipline.kr/">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="집라인 (JIPLINE) — 정비구역 · 경매지도">
-<meta name="twitter:description" content="서울 25개 구 · 경기 18개 시 · 인천 5개 구의 정비구역 경계와 법원경매 매각예정 물건을 한 화면에서.">
+<meta name="twitter:description" content="서울 25개 구 · 경기 18개 시 · 인천 9개 구의 정비구역 경계와 법원경매 매각예정 물건을 한 화면에서.">
 <meta name="twitter:image" content="https://jipline.kr/assets/og-jipline.png">
 <style>
 :root{
@@ -775,7 +775,7 @@ main{flex:1; display:grid; grid-template-columns:minmax(0,1fr) 400px; min-height
   var HNG_KEYS = ['hanam','namyangju','guri'];
   var UJB_KEYS = ['uijeongbu'];
   var GIMPO_KEYS = ['gimpo'];
-  var IC_KEYS = ['bupyeong','gyeyang','namdong','seohae','geomdan'];
+  var IC_KEYS = ['bupyeong','gyeyang','namdong','seohae','geomdan','michuhol','yeonsu','jemulpo','yeongjong'];
   var TAG_ANY = ['HUG', '대항력포기', '대위변제', 'SGI', 'HF', 'LH'];
   var YUCHAL_LABELS = {all:'전체', 'new':'신건 (0회)', '1':'유찰 1회', '2':'유찰 2회', '3':'유찰 3회', '4':'유찰 4회 이상'};
   function specialTagAny(it){ var ts = it.specialTags || []; for(var i=0;i<ts.length;i++){ if(TAG_ANY.indexOf(ts[i]) >= 0) return true; } return false; }
@@ -1229,7 +1229,7 @@ main{flex:1; display:grid; grid-template-columns:minmax(0,1fr) 400px; min-height
       + (function(){ var hg = MAN.gus.filter(function(g){ return HNG_KEYS.indexOf(g.key) >= 0; }); if(!hg.length) return ''; var hp = 0, hr = 0; hg.forEach(function(g){ var st = g.stats || {}; hp += st.zonesPublic || 0; hr += st.zonesRef || 0; }); return ' · 경기도 하남시·남양주시·구리시 정비구역 경계: 국토교통부 브이월드 연속주제 정비구역(2026.12 기준) ' + hp + '곳(실제 구역 경계, CC BY-NC-ND) · 나머지 ' + hr + '곳은 경기도 도시정비사업 추진현황(2026 3분기)·경기도 가로주택정비사업 추진현황(2026.8)·남양주시 재정비촉진사업 현황(2026 3분기)·구리시 도시재정비센터·하남시 고시·공고(2025~2026) 기반 위치 참고 원(판정 제외)'; })()
       + (function(){ var ub = MAN.gus.filter(function(g){ return UJB_KEYS.indexOf(g.key) >= 0; }); if(!ub.length) return ''; var up = 0, ur = 0; ub.forEach(function(g){ var st = g.stats || {}; up += st.zonesPublic || 0; ur += st.zonesRef || 0; }); return ' · 경기도 의정부시 정비구역 경계: 국토교통부 브이월드 연속주제 정비구역(2026.12 기준) ' + up + '곳(실제 구역 경계, CC BY-NC-ND) · 나머지 ' + ur + '곳은 경기도 도시정비사업 추진현황(2026 3분기)·경기도 가로주택정비사업 추진현황(2026.8)·의정부시 고시·공고(2022~2026) 기반 위치 참고 원(판정 제외)'; })()
       + (function(){ var gm = MAN.gus.filter(function(g){ return GIMPO_KEYS.indexOf(g.key) >= 0; }); if(!gm.length) return ''; var gp = 0, gr = 0; gm.forEach(function(g){ var st = g.stats || {}; gp += st.zonesPublic || 0; gr += st.zonesRef || 0; }); return ' · 경기도 김포시 정비구역 경계: 국토교통부 브이월드 연속주제 정비구역(2026.12 기준) ' + gp + '곳(실제 구역 경계, CC BY-NC-ND — 재정비촉진구역 북변3·4·5구역 · 주거환경개선 서암·양곡마을) · 참고 원 ' + gr + '곳(공개 경계 미확보 없음 · 김포시 고시·공고 2019~2026)'; })()
-      + (function(){ var ic = MAN.gus.filter(function(g){ return IC_KEYS.indexOf(g.key) >= 0; }); if(!ic.length) return ''; var ip = 0, ir = 0; ic.forEach(function(g){ var st = g.stats || {}; ip += st.zonesPublic || 0; ir += st.zonesRef || 0; }); return ' · 인천광역시 1차 5개 구(부평·계양·남동·서해·검단) 정비구역 경계: 국토교통부 브이월드 연속주제 정비구역(2026.12 기준) ' + ip + '곳(실제 구역 경계, CC BY-NC-ND) · 나머지 ' + ir + '곳은 인천광역시 도시 및 주거환경 정비사업 추진현황(2026-11-30 기준)·인천광역시 소규모주택정비사업 추진현황(2026-09-30 기준) 기반 위치 참고 원(판정 제외)'; })()
+      + (function(){ var ic = MAN.gus.filter(function(g){ return IC_KEYS.indexOf(g.key) >= 0; }); if(!ic.length) return ''; var ip = 0, ir = 0; ic.forEach(function(g){ var st = g.stats || {}; ip += st.zonesPublic || 0; ir += st.zonesRef || 0; }); return ' · 인천광역시 9개 구(부평·계양·남동·서해·검단·미추홀·연수·제물포·영종) 정비구역 경계: 국토교통부 브이월드 연속주제 정비구역(2026.12 기준) ' + ip + '곳(실제 구역 경계, CC BY-NC-ND) · 나머지 ' + ir + '곳은 인천광역시 도시 및 주거환경 정비사업 추진현황(2026-11-30 기준)·인천광역시 소규모주택정비사업 추진현황(2026-09-30 기준) 기반 위치 참고 원(판정 제외)'; })()
       + ' · 배경지도 © Kakao (카카오맵)'
       + ' · 경계 미공개 ' + comma(totRef) + '곳은 위치 참고 원(판정 제외)'
       + ' · 서비스 지역: ' + svcNames
@@ -1515,7 +1515,7 @@ main{flex:1; display:grid; grid-template-columns:minmax(0,1fr) 400px; min-height
     if(MAN.gus.some(function(g){ var s = g.stats || {}; return YONGIN_KEYS.indexOf(g.key) >= 0 && (s.zonesRef || 0) > 0; })) { var ynR = 0; MAN.gus.forEach(function(g){ if(YONGIN_KEYS.indexOf(g.key) >= 0) ynR += ((g.stats || {}).zonesRef || 0); }); h += '<div class=\"lgrow\"><span>ℹ️</span><span>경기도 용인시(수지·기흥·처인) 정비구역 중 공개 경계가 확인되지 않은 ' + ynR + '곳(점선 원)은 위치 참고 원(면적 비례) — 행의 \"참고 원 안\"은 참고 표시(공식 판정 아님)</span></div>'; }
     if(MAN.gus.some(function(g){ var s = g.stats || {}; return HNG_KEYS.indexOf(g.key) >= 0 && (s.zonesRef || 0) > 0; })) { var hgR = 0; MAN.gus.forEach(function(g){ if(HNG_KEYS.indexOf(g.key) >= 0) hgR += ((g.stats || {}).zonesRef || 0); }); h += '<div class="lgrow"><span>ℹ️</span><span>경기도 하남시·남양주시·구리시 정비구역 중 공개 경계가 확인되지 않은 ' + hgR + '곳(점선 원)은 위치 참고 원(면적 비례) — 행의 \"참고 원 안\"은 참고 표시(공식 판정 아님)</span></div>'; }
     if(MAN.gus.some(function(g){ var s = g.stats || {}; return UJB_KEYS.indexOf(g.key) >= 0 && (s.zonesRef || 0) > 0; })) { var ubR = 0; MAN.gus.forEach(function(g){ if(UJB_KEYS.indexOf(g.key) >= 0) ubR += ((g.stats || {}).zonesRef || 0); }); h += '<div class="lgrow"><span>ℹ️</span><span>경기도 의정부시 정비구역 중 공개 경계가 확인되지 않은 ' + ubR + '곳(점선 원)은 위치 참고 원(면적 비례) — 행의 "참고 원 안"은 참고 표시(공식 판정 아님)</span></div>'; }
-    if(MAN.gus.some(function(g){ var s = g.stats || {}; return IC_KEYS.indexOf(g.key) >= 0 && (s.zonesRef || 0) > 0; })) { var icR = 0; MAN.gus.forEach(function(g){ if(IC_KEYS.indexOf(g.key) >= 0) icR += ((g.stats || {}).zonesRef || 0); }); h += '<div class="lgrow"><span>ℹ️</span><span>인천광역시 1차 5개 구(부평·계양·남동·서해·검단) 정비구역 중 공개 경계가 확인되지 않은 ' + icR + '곳(점선 원)은 위치 참고 원(면적 비례) — 행의 "참고 원 안"은 참고 표시(공식 판정 아님)</span></div>'; }
+    if(MAN.gus.some(function(g){ var s = g.stats || {}; return IC_KEYS.indexOf(g.key) >= 0 && (s.zonesRef || 0) > 0; })) { var icR = 0; MAN.gus.forEach(function(g){ if(IC_KEYS.indexOf(g.key) >= 0) icR += ((g.stats || {}).zonesRef || 0); }); h += '<div class="lgrow"><span>ℹ️</span><span>인천광역시 9개 구(부평·계양·남동·서해·검단·미추홀·연수·제물포·영종) 정비구역 중 공개 경계가 확인되지 않은 ' + icR + '곳(점선 원)은 위치 참고 원(면적 비례) — 행의 "참고 원 안"은 참고 표시(공식 판정 아님)</span></div>'; }
     h += '<div class="lgrow"><span>⭐</span><span>금색 배지 = 특별매각조건 태그 물건 (HUG · 대항력포기 · 대위변제 · SGI · HF · LH) — 상단 ★ 보증기관 전체 / ✅ 대항력 포기 / 유찰 필터로 모아보기</span></div>';
     h += '<hr>';
     h += '<div class="lgrow"><span class="dot in"></span><span>🔴 구역 안 경매물건</span></div>';
