@@ -9,6 +9,7 @@
 <title>집라인 (JIPLINE) — 정비구역 · 경매지도</title>
 <meta name="description" content="집라인 — 서울 25개 구 · 경기 18개 시 · 인천 11개 구·군의 정비구역(재개발·재건축·모아타운) 경계와 법원경매 매각예정 물건을 한 화면에서 보는 정비구역 · 경매지도">
 <meta name="theme-color" content="#0f172a">
+<link rel="canonical" href="https://jipline.kr/">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="집라인">
@@ -65,7 +66,11 @@ header#top{
 .brand-sub{font-size:11.5px; font-weight:600; color:#AAB9CE; white-space:nowrap;}
 .t2{font-size:12px; color:#B9C7DC; white-space:nowrap; overflow:hidden; text-overflow:ellipsis; min-width:0; flex:1 1 auto; padding-left:12px; border-left:1px solid rgba(185,199,220,.22);}
 .t2:empty{padding-left:0; border-left:none;}
-.pwa-install{display:inline-flex; flex:none; margin-left:auto; align-items:center; gap:4px; cursor:pointer; font-family:inherit; font-weight:800; font-size:12px; line-height:1.2; color:#F3E3B4; background:rgba(217,185,92,.14); border:1.5px solid rgba(217,185,92,.75); border-radius:999px; padding:4px 11px; white-space:nowrap;}
+.topacts{display:flex; align-items:center; gap:6px; margin-left:auto; flex:none;}
+.toplink{display:inline-flex; align-items:center; gap:3px; flex:none; text-decoration:none; cursor:pointer; font-family:inherit; font-weight:800; font-size:12px; line-height:1.2; color:#F3E3B4; background:rgba(217,185,92,.14); border:1.5px solid rgba(217,185,92,.75); border-radius:999px; padding:4px 11px; white-space:nowrap;}
+.toplink:hover{background:rgba(217,185,92,.24);}
+.toplink:focus-visible{outline:2px solid #F3E3B4; outline-offset:1px;}
+.pwa-install{display:inline-flex; flex:none; align-items:center; gap:4px; cursor:pointer; font-family:inherit; font-weight:800; font-size:12px; line-height:1.2; color:#F3E3B4; background:rgba(217,185,92,.14); border:1.5px solid rgba(217,185,92,.75); border-radius:999px; padding:4px 11px; white-space:nowrap;}
 .pwa-install:hover{background:rgba(217,185,92,.24);}
 .pwa-install:focus-visible{outline:2px solid #F3E3B4; outline-offset:1px;}
 html.pwa-standalone .pwa-install, html.pwa-installed .pwa-install{display:none !important;}
@@ -374,6 +379,18 @@ main{flex:1; display:grid; grid-template-columns:minmax(0,1fr) 400px; min-height
 .aiq-btn:hover{background:#24385C;}
 .aiq-btn:focus-visible{outline:2px solid #2563EB; outline-offset:2px;}
 
+/* ---------- 관련 판례 1줄 카드 (물건 상세 팝업) ---------- */
+.relcase{display:block; margin-top:6px; padding:6px 8px 5px; border-radius:8px; border:1px solid #E7D9A8; background:linear-gradient(180deg,#FFFDF5,#FFF6DC); text-decoration:none; color:#1E293B; line-height:1.35;}
+.relcase:hover{background:#FFF0C4;}
+.relcase:focus-visible{outline:2px solid #B45309; outline-offset:1px;}
+.relcase-top{display:flex; align-items:center; gap:5px; flex-wrap:wrap; font-size:10.5px; font-weight:800; color:#8A5A00;}
+.relcase-num{color:#16243D; font-size:11px; font-weight:800;}
+.relcase-go{margin-left:auto; font-weight:800; color:#A16207;}
+.relcase-title{display:block; font-size:12px; font-weight:800; color:#16243D; margin-top:2px;}
+.relcase-why{display:block; font-size:10px; color:#8A6A2A; margin-top:2px;}
+.relcase-more{display:inline-block; margin-top:6px; font-size:10.5px; font-weight:700; color:#64748B; text-decoration:none;}
+.relcase-more:hover{color:#16243D; text-decoration:underline;}
+
 /* ---------- inquiry modal (jipline.kr 내 상담 신청) ---------- */
 #inqOverlay{position:fixed; inset:0; z-index:3000; background:rgba(15,23,42,.58); display:flex; align-items:center; justify-content:center; padding:16px; -webkit-backdrop-filter:blur(2px); backdrop-filter:blur(2px);}
 #inqOverlay[hidden]{display:none;}
@@ -516,6 +533,8 @@ main{flex:1; display:grid; grid-template-columns:minmax(0,1fr) 400px; min-height
   .brand-div{height:20px;}
   .brand-sub{font-size:10px;}
   .t2{display:none;}
+  .topacts{gap:4px;}
+  .toplink{font-size:10.5px; padding:3px 8px; gap:2px;}
   .pwa-install{font-size:10.5px; padding:3px 8px; gap:3px;}
   .filters{flex:none; width:100%; display:flex; flex-direction:column; align-items:stretch; gap:3px; flex-wrap:nowrap; overflow:visible;}
   .regsel{width:100%; flex:none; gap:4px;}
@@ -587,7 +606,10 @@ main{flex:1; display:grid; grid-template-columns:minmax(0,1fr) 400px; min-height
       </div>
     </div>
     <div class="t2" id="subtitle"></div>
-    <button type="button" id="pwaInstall" class="pwa-install" aria-label="홈 화면에 앱으로 설치">📲 앱 설치</button>
+    <div class="topacts">
+      <a class="toplink" href="cases/" aria-label="판례 자료실 보기">⚖️ 판례</a>
+      <button type="button" id="pwaInstall" class="pwa-install" aria-label="홈 화면에 앱으로 설치">📲 앱 설치</button>
+    </div>
   </div>
   <div class="filters" role="group" aria-label="지역·필터">
     <div class="regsel" role="group" aria-label="지역 선택">
@@ -777,6 +799,7 @@ main{flex:1; display:grid; grid-template-columns:minmax(0,1fr) 400px; min-height
   var GIMPO_KEYS = ['gimpo'];
   var IC_KEYS = ['bupyeong','gyeyang','namdong','seohae','geomdan','michuhol','yeonsu','jemulpo','yeongjong','ganghwa','ongjin'];
   var TAG_ANY = ['HUG', '대항력포기', '대위변제', 'SGI', 'HF', 'LH'];
+  var CASES = [], CASE_RULES = [], CASES_UPDATED = null;
   var YUCHAL_LABELS = {all:'전체', 'new':'신건 (0회)', '1':'유찰 1회', '2':'유찰 2회', '3':'유찰 3회', '4':'유찰 4회 이상'};
   function specialTagAny(it){ var ts = it.specialTags || []; for(var i=0;i<ts.length;i++){ if(TAG_ANY.indexOf(ts[i]) >= 0) return true; } return false; }
   function tagMatch2(it, mode){
@@ -1094,6 +1117,46 @@ main{flex:1; display:grid; grid-template-columns:minmax(0,1fr) 400px; min-height
   }
   function fetchJson(url){
     return fetch(url, {cache:'no-cache'}).then(function(r){ if(!r.ok) throw new Error('HTTP ' + r.status + ' ' + url); return r.json(); });
+  }
+  // ---------- 판례 자료실(data/cases.json) → 물건 상세 '관련 판례 1줄' 매칭 ----------
+  // 매칭 규칙은 cases.json 각 판례의 matchRules(usg·bigo·specialTags)에 그대로 적혀 있다.
+  // 규칙에 걸리는 실제 물건 텍스트/플래그가 있을 때만 붙이고, 없으면 조용한 자료실 링크만 보여 준다.
+  function loadCases(){
+    return fetchJson('data/cases.json').then(function(d){
+      CASES = (d && d.cases) || [];
+      CASE_RULES = [];
+      CASES.forEach(function(c){
+        var anchor = c.anchorId || c.caseNumber;
+        (c.matchRules || []).forEach(function(r){
+          CASE_RULES.push({priority: r.priority || 10, usg: r.usg || null, bigo: r.bigo || null, specialTags: r.specialTags || null, label: r.label || '', c: c, anchor: anchor});
+        });
+      });
+      CASE_RULES.sort(function(a,b){ return b.priority - a.priority; });
+      CASES_UPDATED = d.updated || null;
+    }).catch(function(){ /* 자료가 없어도 물건 상세는 정상 동작 — 조용한 자료실 링크만 표시 */ });
+  }
+  function arrHasAny(hay, arr){ for(var i=0;i<arr.length;i++){ if(hay.indexOf(arr[i]) >= 0) return true; } return false; }
+  function matchCaseFor(it){
+    if(!CASE_RULES.length || !it) return null;
+    var bigo = it.mulBigo || '', usg = it.usg || '', tags = it.specialTags || [];
+    for(var i=0;i<CASE_RULES.length;i++){
+      var r = CASE_RULES[i];
+      if(r.usg && !arrHasAny(usg, r.usg)) continue;
+      if(r.bigo && !arrHasAny(bigo, r.bigo)) continue;
+      if(r.specialTags && !r.specialTags.some(function(t){ return tags.indexOf(t) >= 0; })) continue;
+      return r;
+    }
+    return null;
+  }
+  function relCaseHtml(it){
+    var r = matchCaseFor(it);
+    if(!r) return '<a class="relcase-more" href="cases/" target="_blank" rel="noopener">⚖️ 판례 자료실 보기 →</a>';
+    var c = r.c;
+    return '<a class="relcase" href="cases/#' + esc(r.anchor) + '" target="_blank" rel="noopener" title="' + esc(c.summary) + '">'
+      + '<span class="relcase-top"><span class="relcase-k">⚖️ 관련 판례</span><span class="relcase-num">' + esc(c.caseNumber) + '</span><span class="relcase-go">자료실 보기 →</span></span>'
+      + '<span class="relcase-title">' + esc(c.title) + '</span>'
+      + '<span class="relcase-why">매칭: ' + esc(r.label) + ' · 일반 법리 안내</span>'
+      + '</a>';
   }
   function ll(lat, lon){ return new kakao.maps.LatLng(lat, lon); }
   function distM(lat1, lon1, lat2, lon2){
@@ -2140,6 +2203,7 @@ main{flex:1; display:grid; grid-template-columns:minmax(0,1fr) 400px; min-height
       + ((it.refIn && it.refIn.length) ? '<div class="airow"><b>참고 원</b> <span class="apstat near" style="margin:0">' + it.refIn.slice(0,2).map(function(zid){ var rz = zoneById[zid]; return rz ? esc(rz.name) : ''; }).join(' / ') + ' (공식 경계 미공개 · 참고)</span></div>' : '')
       + ((it.refNear && it.refNear.length) ? '<div class="airow"><b>참고 인접</b> <span class="dim">' + it.refNear.slice(0,2).map(function(zid){ var rz = zoneById[zid]; return rz ? esc(rz.name) : ''; }).join(' / ') + ' (참고 원 경계 60m 내 · 참고)</span></div>' : '')
       + '</div>'
+      + relCaseHtml(it)
       + (it.mulBigo ? '<div class="aiwarn">※ ' + esc(it.mulBigo) + '</div>' : '')
       + '<button type="button" class="aiq-btn" data-inq-id="' + it.id + '">💬 권리·입찰 / 대출 문의</button>'
       + '</div>';
@@ -2761,6 +2825,7 @@ main{flex:1; display:grid; grid-template-columns:minmax(0,1fr) 400px; min-height
 
   function boot(){
     PERF.boot.start = Math.round(performance.now());
+    loadCases();
     setBoot('지도 데이터를 불러오는 중…');
     fetchJson('data/manifest.json').then(function(man){
       MAN = man;
@@ -2819,6 +2884,8 @@ main{flex:1; display:grid; grid-template-columns:minmax(0,1fr) 400px; min-height
         closePopup: closePopup,
         openInquiry: openInquiry, closeInquiry: closeInquiry,
         sumBarHtml: sumBarHtml, itemHtml: itemHtml,
+        matchCaseFor: matchCaseFor, relCaseHtml: relCaseHtml,
+        casesInfo: function(){ return {cases: CASES.length, rules: CASE_RULES.length, updated: CASES_UPDATED}; },
         stats: function(){
           return {
             zones: ZONES.length, items: ITEMS.length, groups: GROUPS.length,

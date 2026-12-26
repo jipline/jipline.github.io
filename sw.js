@@ -5,10 +5,12 @@
  *    → 오래된 물건·구역 정보가 캐시에 묶여 보이는 일을 막는다.
  *  - 외부 요청(카카오 SDK·지도 타일 등)은 건드리지 않는다.
  */
-const CACHE = 'jipline-shell-v3';
+const CACHE = 'jipline-shell-v4';
 const SHELL = [
   './',
   './index.html',
+  './cases/',
+  './cases/index.html',
   './manifest.webmanifest',
   './assets/favicon.ico',
   './assets/favicon-16.png',
@@ -74,7 +76,8 @@ self.addEventListener('fetch', function (e) {
       return caches.match(req).then(function (hit) {
         if (hit) return hit;
         if (req.mode === 'navigate') {
-          return caches.match('./index.html').then(function (h) { return h || Response.error(); });
+          var navFallback = (url.pathname.indexOf('/cases') >= 0) ? './cases/index.html' : './index.html';
+          return caches.match(navFallback).then(function (h) { return h || caches.match('./index.html').then(function (h2) { return h2 || Response.error(); }); });
         }
         return Response.error();
       });
