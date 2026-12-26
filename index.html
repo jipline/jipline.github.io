@@ -9,10 +9,15 @@
 <title>집라인 (JIPLINE) — 정비구역 · 경매지도</title>
 <meta name="description" content="집라인 — 서울 25개 구 · 경기 18개 시의 정비구역(재개발·재건축·모아타운) 경계와 법원경매 매각예정 물건을 한 화면에서 보는 정비구역 · 경매지도">
 <meta name="theme-color" content="#0f172a">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="집라인">
+<meta name="apple-mobile-web-app-status-bar-style" content="black">
 <link rel="icon" href="assets/favicon.ico" sizes="any">
 <link rel="icon" type="image/png" sizes="32x32" href="assets/favicon-32.png">
 <link rel="icon" type="image/png" sizes="16x16" href="assets/favicon-16.png">
 <link rel="apple-touch-icon" sizes="180x180" href="assets/apple-touch-icon.png">
+<link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="preconnect" href="https://fonts.googleapis.com" crossorigin>
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -60,10 +65,10 @@ header#top{
 .brand-sub{font-size:11.5px; font-weight:600; color:#AAB9CE; white-space:nowrap;}
 .t2{font-size:12px; color:#B9C7DC; white-space:nowrap; overflow:hidden; text-overflow:ellipsis; min-width:0; flex:1 1 auto; padding-left:12px; border-left:1px solid rgba(185,199,220,.22);}
 .t2:empty{padding-left:0; border-left:none;}
-.pwa-install{display:none; flex:none; margin-left:auto; align-items:center; gap:4px; cursor:pointer; font-family:inherit; font-weight:800; font-size:12px; line-height:1.2; color:#F3E3B4; background:rgba(217,185,92,.14); border:1.5px solid rgba(217,185,92,.75); border-radius:999px; padding:4px 11px; white-space:nowrap;}
-.pwa-install.on{display:inline-flex;}
+.pwa-install{display:inline-flex; flex:none; margin-left:auto; align-items:center; gap:4px; cursor:pointer; font-family:inherit; font-weight:800; font-size:12px; line-height:1.2; color:#F3E3B4; background:rgba(217,185,92,.14); border:1.5px solid rgba(217,185,92,.75); border-radius:999px; padding:4px 11px; white-space:nowrap;}
 .pwa-install:hover{background:rgba(217,185,92,.24);}
 .pwa-install:focus-visible{outline:2px solid #F3E3B4; outline-offset:1px;}
+html.pwa-standalone .pwa-install, html.pwa-installed .pwa-install{display:none !important;}
 .regsel{display:flex; align-items:center; gap:5px; min-width:0; flex:0 1 auto;}
 .regsel select{
   appearance:none; -webkit-appearance:none;
@@ -418,6 +423,30 @@ main{flex:1; display:grid; grid-template-columns:minmax(0,1fr) 400px; min-height
 .inq-success .m{margin-top:6px; font-size:12.5px; color:#475569; line-height:1.55;}
 .inq-success .inq-submit{margin-top:16px;}
 
+/* ---------- PWA 앱 설치 안내 모달 ---------- */
+#pwaOverlay{position:fixed; inset:0; z-index:3100; background:rgba(15,23,42,.58); display:flex; align-items:center; justify-content:center; padding:16px; -webkit-backdrop-filter:blur(2px); backdrop-filter:blur(2px);}
+#pwaOverlay[hidden]{display:none;}
+.pwa-card{width:min(420px,100%); max-height:calc(100dvh - 32px); display:flex; flex-direction:column; background:#fff; border-radius:16px; box-shadow:0 18px 50px rgba(15,23,42,.40); overflow:hidden;}
+.pwa-head{flex:none; display:flex; align-items:flex-start; gap:10px; padding:14px 16px 12px; border-bottom:1px solid #E2E8F0; background:#F8FAFC;}
+.pwa-head > div{flex:1 1 auto; min-width:0;}
+.pwa-title{font-size:17px; font-weight:800; color:#16243D; letter-spacing:-.3px; line-height:1.3;}
+.pwa-sub{font-size:11.5px; color:#64748B; margin-top:3px; line-height:1.4;}
+.pwa-x{flex:none; width:32px; height:32px; border:none; border-radius:50%; background:#E2E8F0; color:#475569; font-size:15px; font-weight:800; cursor:pointer; font-family:inherit; display:flex; align-items:center; justify-content:center;}
+.pwa-x:hover{background:#CBD5E1;}
+.pwa-x:focus-visible{outline:2px solid #2563EB; outline-offset:1px;}
+.pwa-body{flex:1 1 auto; overflow-y:auto; -webkit-overflow-scrolling:touch; overscroll-behavior:contain; padding:14px 16px 16px;}
+.pwa-lead{margin:0 0 12px; font-size:13.5px; font-weight:800; color:#16243D; line-height:1.5; word-break:keep-all;}
+.pwa-steps{list-style:none; margin:0; padding:0; display:flex; flex-direction:column; gap:9px;}
+.pwa-steps li{display:flex; align-items:flex-start; gap:9px; font-size:13px; font-weight:600; color:#1E293B; line-height:1.45; word-break:keep-all;}
+.pwa-steps li b{font-weight:800; color:#0F172A;}
+.pwa-num{flex:none; width:22px; height:22px; margin-top:0; border-radius:50%; background:#16243D; color:#F3E3B4; font-size:11.5px; font-weight:800; display:flex; align-items:center; justify-content:center; line-height:1;}
+.pwa-share{display:inline-flex; align-items:center; justify-content:center; min-width:20px; height:20px; padding:0 4px; margin:0 1px; border:1.5px solid #94A3B8; border-radius:5px; background:#F8FAFC; color:#334155; font-size:11px; font-weight:800; vertical-align:1px; line-height:1;}
+.pwa-tip{margin:12px 0 0; padding:9px 11px; background:#F8FAFC; border:1px solid #E2E8F0; border-radius:9px; font-size:11.5px; color:#475569; line-height:1.55; word-break:keep-all;}
+.pwa-tip b{color:#1E293B; font-weight:800;}
+.pwa-ok{display:block; width:100%; margin-top:14px; padding:11px 12px; border:none; border-radius:10px; background:#16243D; color:#fff; font-family:inherit; font-size:14px; font-weight:800; cursor:pointer; line-height:1.25;}
+.pwa-ok:hover{background:#24385C;}
+.pwa-ok:focus-visible{outline:2px solid #2563EB; outline-offset:2px;}
+
 /* ---------- paged list / toast / boot spinner / locate button ---------- */
 .more-btn{
   display:block; width:calc(100% - 24px); margin:10px 12px 12px; padding:10px 12px; border:1.5px solid #CBD5E1; border-radius:10px;
@@ -463,6 +492,7 @@ main{flex:1; display:grid; grid-template-columns:minmax(0,1fr) 400px; min-height
 /* ---------- mobile: 한 화면(지도 55% + 목록) ---------- */
 @media (max-width: 900px){
   #inqOverlay{padding:8px; align-items:flex-end;}
+  #pwaOverlay{padding:10px;}
   .inq-card{width:100%; max-height:calc(100dvh - 16px); border-radius:16px 16px 12px 12px;}
   .inq-head{padding:12px 14px 10px;}
   .inq-title{font-size:16px;}
@@ -683,8 +713,24 @@ main{flex:1; display:grid; grid-template-columns:minmax(0,1fr) 400px; min-height
     </div>
   </div>
 </div>
+<!-- 집라인 앱 설치 안내 모달 (iOS Safari·기타 브라우저 공통) -->
+<div id="pwaOverlay" hidden>
+  <div class="pwa-card" role="dialog" aria-modal="true" aria-labelledby="pwaTitle" aria-describedby="pwaLead">
+    <div class="pwa-head">
+      <div>
+        <div class="pwa-title" id="pwaTitle">📲 집라인 앱 설치</div>
+        <div class="pwa-sub" id="pwaSub">바탕화면·홈 화면에 아이콘을 만들면 앱처럼 바로 열립니다.</div>
+      </div>
+      <button type="button" class="pwa-x" id="pwaClose" aria-label="닫기">✕</button>
+    </div>
+    <div class="pwa-body">
+      <div id="pwaContent"></div>
+      <button type="button" class="pwa-ok" id="pwaOk">확인</button>
+    </div>
+  </div>
+</div>
 <iframe name="inqHiddenFrame" id="inqHiddenFrame" title="상담 신청 전송" aria-hidden="true" tabindex="-1" style="position:absolute; width:0; height:0; border:0;"></iframe>
-<div id="srcbar"><div class="srcline"><span id="srcShort">출처: 대법원 법원경매정보(2026-12-25) · 서울시 서울플랜+ · 국토교통부 브이월드(CC BY-NC-ND) · © Kakao · 참고용(법적 효력 없음)</span><button type="button" id="srcMoreBtn" aria-expanded="false" aria-controls="srcFull">출처 안내</button></div><div id="srcFull" hidden><div id="srcFullText">출처: 대법원 법원경매정보(courtauction.go.kr) 매각예정물건 2026-12-25 조회 · 구역 경계: 서울시 서울플랜+ 도시계획사업 공간정보 OA-22712(2026.09)(양천·강서·은평·서대문·마포·영등포·구로·금천·관악·동작·서초·강남·송파·강동·도봉·강북·성북) · 부천시 정비구역 경계: 국토교통부 브이월드 연속주제 정비구역(2026.12 기준) 16곳(실제 구역 경계, CC BY-NC-ND) · 나머지 181곳은 부천시 정비사업 통합 홈페이지 표로보기·고시 기반 위치 참고 원(판정 제외) · 배경지도 © Kakao (카카오맵) · 경계 미공개 263곳은 위치 참고 원(판정 제외) · 참고용(법적 효력 없음)</div><div id="installGuide" class="install-guide" hidden><div><b>📲 홈 화면에 추가</b> · iPhone·iPad Safari는 공유 → <b>홈 화면에 추가</b>, Android Chrome은 메뉴 ⋮ → <b>홈 화면에 추가</b></div><div><b>🔖 북마크(Ctrl+D)</b> · PC에서 <b>Ctrl+D</b>(Mac <b>⌘+D</b>)로 즐겨찾기에 저장</div><div><b>🏠 시작페이지 설정</b> · 브라우저 설정의 <b>시작페이지</b>에 이 주소를 지정하면 열 때마다 바로 열립니다</div></div></div></div>
+<div id="srcbar"><div class="srcline"><span id="srcShort">출처: 대법원 법원경매정보(2026-12-25) · 서울시 서울플랜+ · 국토교통부 브이월드(CC BY-NC-ND) · © Kakao · 참고용(법적 효력 없음)</span><button type="button" id="srcMoreBtn" aria-expanded="false" aria-controls="srcFull">출처 안내</button></div><div id="srcFull" hidden><div id="srcFullText">출처: 대법원 법원경매정보(courtauction.go.kr) 매각예정물건 2026-12-25 조회 · 구역 경계: 서울시 서울플랜+ 도시계획사업 공간정보 OA-22712(2026.09)(양천·강서·은평·서대문·마포·영등포·구로·금천·관악·동작·서초·강남·송파·강동·도봉·강북·성북) · 부천시 정비구역 경계: 국토교통부 브이월드 연속주제 정비구역(2026.12 기준) 16곳(실제 구역 경계, CC BY-NC-ND) · 나머지 181곳은 부천시 정비사업 통합 홈페이지 표로보기·고시 기반 위치 참고 원(판정 제외) · 배경지도 © Kakao (카카오맵) · 경계 미공개 263곳은 위치 참고 원(판정 제외) · 참고용(법적 효력 없음)</div><div id="installGuide" class="install-guide" hidden><div><b>📲 홈 화면에 추가</b> · 상단 <b>📲 앱 설치</b> 버튼을 누르면 화면 안내가 나옵니다. iPhone·iPad Safari는 공유 □↑ → <b>홈 화면에 추가</b>, Android Chrome은 메뉴 ⋮ → <b>홈 화면에 추가</b></div><div><b>🔖 북마크(Ctrl+D)</b> · PC에서 <b>Ctrl+D</b>(Mac <b>⌘+D</b>)로 즐겨찾기에 저장</div><div><b>🏠 시작페이지 설정</b> · 브라우저 설정의 <b>시작페이지</b>에 이 주소를 지정하면 열 때마다 바로 열립니다</div></div></div></div>
 
 <script src="regions.js"></script>
 <script async src="https://dapi.kakao.com/v2/maps/sdk.js?appkey=b9210bce6b7b32ab78da4b98c5f49624&autoload=false" onload="window.__KAKAO_SDK_LOADED__=true;(window.__KAKAO_SDK_WAITERS__||[]).forEach(function(f){try{f(true);}catch(e){}});" onerror="window.__KAKAO_SDK_ERR__='SDK 스크립트 로드 실패(HTTP 401/도메인 미등록 또는 네트워크 오류)';(window.__KAKAO_SDK_WAITERS__||[]).forEach(function(f){try{f(false);}catch(e){}});"></script>
@@ -2789,7 +2835,7 @@ main{flex:1; display:grid; grid-template-columns:minmax(0,1fr) 400px; min-height
 })();
 </script>
 <script>
-/* ---------- PWA: 서비스워커 등록 + 홈 화면 추가 UX ---------- */
+/* ---------- PWA: 서비스워커 등록 + 📲 앱 설치(홈 화면에 추가) ---------- */
 (function(){
   'use strict';
   // 1) 서비스워커 등록 — 실패해도 페이지 동작에는 영향 없음
@@ -2799,36 +2845,106 @@ main{flex:1; display:grid; grid-template-columns:minmax(0,1fr) 400px; min-height
     } catch(e) {}
   });
 
-  // 2) Chrome/Android의 beforeinstallprompt가 잡힐 때만 작은 알약 버튼을 표시 (팝업·자동 노출 없음)
+  // 2) 앱 설치 버튼: standalone(홈 화면 앱)으로 실행 중이면 자동 숨김
   var deferredPrompt = null;
   var btn = document.getElementById('pwaInstall');
+  var ov = document.getElementById('pwaOverlay');
+  var content = document.getElementById('pwaContent');
   var guide = document.getElementById('installGuide');
-  var standalone = false;
+  var lastFocus = null;
+  function isStandalone(){
+    try {
+      return (window.matchMedia && window.matchMedia('(display-mode: standalone)').matches) || window.navigator.standalone === true;
+    } catch(e) { return false; }
+  }
+  function applyStandalone(){
+    if (isStandalone()) document.documentElement.classList.add('pwa-standalone');
+  }
+  applyStandalone();
   try {
-    standalone = (window.matchMedia && window.matchMedia('(display-mode: standalone)').matches) || window.navigator.standalone === true;
+    var mm = window.matchMedia ? window.matchMedia('(display-mode: standalone)') : null;
+    if (mm) { if (mm.addEventListener) mm.addEventListener('change', applyStandalone); else if (mm.addListener) mm.addListener(applyStandalone); }
   } catch(e) {}
-  if (standalone) return; // 이미 앱처럼 열려 있으면 아무것도 표시하지 않음
+  if (isStandalone()) return; // 이미 앱처럼 열려 있으면 버튼·안내 모두 표시하지 않음
 
+  var ua = (navigator.userAgent || '');
+  var touchMac = (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);
+  var isIOS = /iPad|iPhone|iPod/.test(ua) || touchMac;
+  var isInApp = /KAKAOTALK|NAVER|DaumApps|Instagram|FBAN|FBAV|Line\//i.test(ua);
+
+  var STEPS_IOS = '<p class="pwa-lead" id="pwaLead">하단 공유 버튼 <span class="pwa-share" aria-hidden="true">□↑</span> → ‘홈 화면에 추가’를 눌러 주세요.</p>'
+    + '<ol class="pwa-steps">'
+    + '<li><span class="pwa-num" aria-hidden="true">1</span><span>Safari에서 이 페이지를 연 상태에서 하단의 <b>공유 버튼 <span class="pwa-share" aria-hidden="true">□↑</span></b>을 누릅니다.</span></li>'
+    + '<li><span class="pwa-num" aria-hidden="true">2</span><span>목록에서 <b>홈 화면에 추가</b>를 누릅니다.</span></li>'
+    + '<li><span class="pwa-num" aria-hidden="true">3</span><span>오른쪽 위 <b>추가</b>를 누르면 홈 화면에 <b>집라인</b> 아이콘이 생깁니다.</span></li>'
+    + '</ol>'
+    + '<p class="pwa-tip">' + (isInApp ? '<b>지금은 앱 안의 브라우저로 보고 있습니다.</b> 오른쪽 위 <b>…</b> → <b>Safari로 열기</b>를 누른 뒤 위 순서대로 진행해 주세요.' : '<b>‘홈 화면에 추가’가 보이지 않을 때</b>는 Safari 주소창의 <b>⋯</b> 또는 <b>공유</b> 메뉴에서 찾을 수 있습니다.') + '</p>';
+
+  var STEPS_GENERIC = '<p class="pwa-lead" id="pwaLead">브라우저 메뉴 <b>⋮</b> → ‘앱 설치’ 또는 ‘홈 화면에 추가’를 눌러 주세요.</p>'
+    + '<ol class="pwa-steps">'
+    + '<li><span class="pwa-num" aria-hidden="true">1</span><span>브라우저 오른쪽 위의 메뉴(<b>⋮</b> 또는 <b>⋯</b>)를 누릅니다.</span></li>'
+    + '<li><span class="pwa-num" aria-hidden="true">2</span><span><b>앱 설치</b> 또는 <b>홈 화면에 추가</b>를 선택합니다.</span></li>'
+    + '<li><span class="pwa-num" aria-hidden="true">3</span><span>확인(설치·추가)을 누르면 바탕화면·홈 화면에 <b>집라인</b> 아이콘이 생깁니다.</span></li>'
+    + '</ol>'
+    + '<p class="pwa-tip"><b>PC Chrome·엣지</b>는 주소창 오른쪽의 <b>설치 아이콘</b>을 눌러도 설치할 수 있습니다. 이미 홈 화면 앱으로 열고 있다면 이 버튼은 자동으로 숨겨집니다.</p>';
+
+  function openGuide(kind){
+    if (!ov || !content) return;
+    lastFocus = document.activeElement;
+    content.innerHTML = (kind === 'ios') ? STEPS_IOS : STEPS_GENERIC;
+    ov.hidden = false;
+    setTimeout(function(){ var x = document.getElementById('pwaClose'); if (x) { try { x.focus({preventScroll:true}); } catch(e){} } }, 30);
+  }
+  function closeGuide(){
+    if (!ov || ov.hidden) return;
+    ov.hidden = true;
+    if (lastFocus && lastFocus.focus) { try { lastFocus.focus({preventScroll:true}); } catch(e){} }
+    lastFocus = null;
+  }
+  if (ov) {
+    var px = document.getElementById('pwaClose'); if (px) px.addEventListener('click', closeGuide);
+    var ok = document.getElementById('pwaOk'); if (ok) ok.addEventListener('click', closeGuide);
+    ov.addEventListener('click', function(e){ if (e.target === ov) closeGuide(); });
+    document.addEventListener('keydown', function(e){ if ((e.key === 'Escape' || e.keyCode === 27) && !ov.hidden) { e.stopPropagation(); closeGuide(); } });
+  }
+
+  // 3) Chrome/Android의 설치 프롬프트 이벤트를 잡아 두었다가 버튼 클릭 시 바로 띄운다
   window.addEventListener('beforeinstallprompt', function(e){
     e.preventDefault();
     deferredPrompt = e;
-    if (btn) btn.classList.add('on');
-    if (guide) guide.hidden = true;
   });
+
   if (btn) btn.addEventListener('click', function(){
-    if (!deferredPrompt) return;
-    var p = deferredPrompt;
-    deferredPrompt = null;
-    try {
-      p.prompt();
-      if (p.userChoice && p.userChoice.then) p.userChoice.then(function(){ btn.classList.remove('on'); }).catch(function(){});
-    } catch(e) { btn.classList.remove('on'); }
+    if (deferredPrompt) {
+      var p = deferredPrompt;
+      deferredPrompt = null;
+      var fallback = false;
+      try {
+        p.prompt();
+        var choice = p.userChoice;
+        if (choice && choice.then) {
+          choice.then(function(ch){
+            if (ch && ch.outcome === 'accepted') {
+              document.documentElement.classList.add('pwa-installed');
+              if (ov) ov.hidden = true;
+            } else {
+              openGuide(isIOS ? 'ios' : 'generic');
+            }
+          }).catch(function(){ openGuide(isIOS ? 'ios' : 'generic'); });
+        }
+      } catch(e) { fallback = true; }
+      if (fallback) openGuide(isIOS ? 'ios' : 'generic');
+      return;
+    }
+    openGuide(isIOS ? 'ios' : 'generic');
   });
+
   window.addEventListener('appinstalled', function(){
-    if (btn) btn.classList.remove('on');
-    if (guide) guide.hidden = true;
+    document.documentElement.classList.add('pwa-installed');
+    if (ov) ov.hidden = true;
   });
-  // 미지원 환경(iOS Safari 등)에서는 출처 안내 패널 안에 3줄 안내만 조용히 표시
+
+  // 출처 안내 패널 안의 보조 안내도 표시
   if (guide) guide.hidden = false;
 })();
 </script>
