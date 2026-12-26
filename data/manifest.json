@@ -14603,6 +14603,850 @@
       }
     },
     {
+      "key": "gwangju",
+      "name": "광주시",
+      "short": "광주",
+      "region": "경기도",
+      "file": "data/gwangju.json",
+      "title": "광주시 정비구역 · 경매물건 지도",
+      "asOf": "2026-12-27",
+      "source": "대법원 법원경매정보 courtauction.go.kr",
+      "window": "2026-12-27 ~ 2027-02-25 (매각예정물건 — 물건상세검색 오늘~+14일 171건 + 매각예정물건목록 오늘+15일~+60일 546건)",
+      "window2": "날짜 구간: 2026-12-27 ~ 2027-01-10 (물건상세검색, 오늘~+14일: 171건) · 2027-01-11 ~ 2027-02-25 (매각예정물건, 오늘+15일~+60일: 546건; 실제 매각기일 2027-01-11~01-25)",
+      "dongs": [
+        {
+          "key": "gj_gyongan",
+          "name": "경안동",
+          "short": "경안",
+          "view": {
+            "sw": [
+              37.403342,
+              127.245649
+            ],
+            "ne": [
+              37.416303,
+              127.258609
+            ]
+          }
+        },
+        {
+          "key": "gj_ssangnyeong",
+          "name": "쌍령동",
+          "short": "쌍령",
+          "view": {
+            "sw": [
+              37.392136,
+              127.267097
+            ],
+            "ne": [
+              37.405097,
+              127.280057
+            ]
+          }
+        },
+        {
+          "key": "gj_songjeong",
+          "name": "송정동",
+          "short": "송정",
+          "view": {
+            "sw": [
+              37.411729,
+              127.246651
+            ],
+            "ne": [
+              37.429625,
+              127.268971
+            ]
+          }
+        },
+        {
+          "key": "gj_hoedeok",
+          "name": "회덕동",
+          "short": "회덕",
+          "view": {
+            "sw": [
+              37.421327,
+              127.235881
+            ],
+            "ne": [
+              37.444176,
+              127.248841
+            ]
+          }
+        },
+        {
+          "key": "gj_tanbeol",
+          "name": "탄벌동",
+          "short": "탄벌",
+          "view": {
+            "sw": [
+              37.404549,
+              127.228253
+            ],
+            "ne": [
+              37.419355,
+              127.245497
+            ]
+          }
+        },
+        {
+          "key": "gj_mokhyeon",
+          "name": "목현동",
+          "short": "목현",
+          "view": {
+            "sw": [
+              37.424077,
+              127.195012
+            ],
+            "ne": [
+              37.437519,
+              127.238267
+            ]
+          }
+        },
+        {
+          "key": "gj_sam",
+          "name": "삼동",
+          "short": "삼",
+          "view": {
+            "sw": [
+              37.403187,
+              127.193094
+            ],
+            "ne": [
+              37.416758,
+              127.206053
+            ]
+          }
+        },
+        {
+          "key": "gj_jungdae",
+          "name": "중대동",
+          "short": "중대",
+          "view": {
+            "sw": [
+              37.396862,
+              127.210412
+            ],
+            "ne": [
+              37.409822,
+              127.223372
+            ]
+          }
+        },
+        {
+          "key": "gj_jik",
+          "name": "직동",
+          "short": "직",
+          "view": null
+        },
+        {
+          "key": "gj_taejeon",
+          "name": "태전동",
+          "short": "태전",
+          "view": {
+            "sw": [
+              37.375775,
+              127.204687
+            ],
+            "ne": [
+              37.39676,
+              127.231193
+            ]
+          }
+        },
+        {
+          "key": "gj_jangji",
+          "name": "장지동",
+          "short": "장지",
+          "view": {
+            "sw": [
+              37.390417,
+              127.227334
+            ],
+            "ne": [
+              37.40342,
+              127.241316
+            ]
+          }
+        },
+        {
+          "key": "gj_yeok",
+          "name": "역동",
+          "short": "역",
+          "view": {
+            "sw": [
+              37.392646,
+              127.246057
+            ],
+            "ne": [
+              37.405606,
+              127.259159
+            ]
+          }
+        },
+        {
+          "key": "gj_mok",
+          "name": "목동",
+          "short": "목",
+          "view": null
+        },
+        {
+          "key": "gj_gosan",
+          "name": "고산동",
+          "short": "고산",
+          "view": {
+            "sw": [
+              37.364322,
+              127.200039
+            ],
+            "ne": [
+              37.377282,
+              127.212999
+            ]
+          }
+        },
+        {
+          "key": "gj_sinhyeon",
+          "name": "신현동",
+          "short": "신현",
+          "view": {
+            "sw": [
+              37.341582,
+              127.137728
+            ],
+            "ne": [
+              37.379483,
+              127.176849
+            ]
+          }
+        },
+        {
+          "key": "gj_neungpyeong",
+          "name": "능평동",
+          "short": "능평",
+          "view": {
+            "sw": [
+              37.339949,
+              127.146966
+            ],
+            "ne": [
+              37.359945,
+              127.180824
+            ]
+          }
+        },
+        {
+          "key": "gj_munhyeong",
+          "name": "문형동",
+          "short": "문형",
+          "view": {
+            "sw": [
+              37.335252,
+              127.193673
+            ],
+            "ne": [
+              37.354272,
+              127.211617
+            ]
+          }
+        },
+        {
+          "key": "gj_chuja",
+          "name": "추자동",
+          "short": "추자",
+          "view": {
+            "sw": [
+              37.349764,
+              127.208176
+            ],
+            "ne": [
+              37.362724,
+              127.221136
+            ]
+          }
+        },
+        {
+          "key": "gj_maesan",
+          "name": "매산동",
+          "short": "매산",
+          "view": {
+            "sw": [
+              37.350554,
+              127.236279
+            ],
+            "ne": [
+              37.363515,
+              127.249239
+            ]
+          }
+        },
+        {
+          "key": "gj_yangbeol",
+          "name": "양벌동",
+          "short": "양벌",
+          "view": {
+            "sw": [
+              37.364881,
+              127.24552
+            ],
+            "ne": [
+              37.381628,
+              127.260611
+            ]
+          }
+        },
+        {
+          "key": "gj_chowol",
+          "name": "초월읍",
+          "short": "초월",
+          "view": {
+            "sw": [
+              37.351258,
+              127.276777
+            ],
+            "ne": [
+              37.430144,
+              127.342414
+            ]
+          }
+        },
+        {
+          "key": "gj_gonjiam",
+          "name": "곤지암읍",
+          "short": "곤지암",
+          "view": {
+            "sw": [
+              37.331632,
+              127.323738
+            ],
+            "ne": [
+              37.393775,
+              127.412631
+            ]
+          }
+        },
+        {
+          "key": "gj_docheok",
+          "name": "도척면",
+          "short": "도척",
+          "view": {
+            "sw": [
+              37.26953,
+              127.291494
+            ],
+            "ne": [
+              37.33714,
+              127.350779
+            ]
+          }
+        },
+        {
+          "key": "gj_toechon",
+          "name": "퇴촌면",
+          "short": "퇴촌",
+          "view": {
+            "sw": [
+              37.423741,
+              127.305439
+            ],
+            "ne": [
+              37.474767,
+              127.377996
+            ]
+          }
+        },
+        {
+          "key": "gj_namjong",
+          "name": "남종면",
+          "short": "남종",
+          "view": {
+            "sw": [
+              37.486975,
+              127.302434
+            ],
+            "ne": [
+              37.499935,
+              127.325192
+            ]
+          }
+        },
+        {
+          "key": "gj_namhansanseong",
+          "name": "남한산성면",
+          "short": "남한산성",
+          "view": {
+            "sw": [
+              37.437063,
+              127.17914
+            ],
+            "ne": [
+              37.479161,
+              127.292288
+            ]
+          }
+        }
+      ],
+      "stats": {
+        "items": 717,
+        "cases": 364,
+        "inside": 0,
+        "near": 0,
+        "outside": 717,
+        "check": 0,
+        "checkCoord": 0,
+        "checkBoundary": 0,
+        "insideCases": 0,
+        "zones": 0,
+        "zonesPublic": 0,
+        "zonesRef": 0,
+        "byDong": {
+          "gj_gyongan": {
+            "dong": "경안동",
+            "short": "경안",
+            "total": 15,
+            "inside": 0,
+            "near": 0,
+            "outside": 15,
+            "check": 0,
+            "checkCoord": 0,
+            "checkBoundary": 0,
+            "cases": 2,
+            "zones": 0,
+            "zonesPublic": 0,
+            "zonesRef": 0,
+            "refIn": 0,
+            "refNear": 0
+          },
+          "gj_ssangnyeong": {
+            "dong": "쌍령동",
+            "short": "쌍령",
+            "total": 7,
+            "inside": 0,
+            "near": 0,
+            "outside": 7,
+            "check": 0,
+            "checkCoord": 0,
+            "checkBoundary": 0,
+            "cases": 7,
+            "zones": 0,
+            "zonesPublic": 0,
+            "zonesRef": 0,
+            "refIn": 0,
+            "refNear": 0
+          },
+          "gj_songjeong": {
+            "dong": "송정동",
+            "short": "송정",
+            "total": 18,
+            "inside": 0,
+            "near": 0,
+            "outside": 18,
+            "check": 0,
+            "checkCoord": 0,
+            "checkBoundary": 0,
+            "cases": 14,
+            "zones": 0,
+            "zonesPublic": 0,
+            "zonesRef": 0,
+            "refIn": 0,
+            "refNear": 0
+          },
+          "gj_hoedeok": {
+            "dong": "회덕동",
+            "short": "회덕",
+            "total": 22,
+            "inside": 0,
+            "near": 0,
+            "outside": 22,
+            "check": 0,
+            "checkCoord": 0,
+            "checkBoundary": 0,
+            "cases": 13,
+            "zones": 0,
+            "zonesPublic": 0,
+            "zonesRef": 0,
+            "refIn": 0,
+            "refNear": 0
+          },
+          "gj_tanbeol": {
+            "dong": "탄벌동",
+            "short": "탄벌",
+            "total": 17,
+            "inside": 0,
+            "near": 0,
+            "outside": 17,
+            "check": 0,
+            "checkCoord": 0,
+            "checkBoundary": 0,
+            "cases": 10,
+            "zones": 0,
+            "zonesPublic": 0,
+            "zonesRef": 0,
+            "refIn": 0,
+            "refNear": 0
+          },
+          "gj_mokhyeon": {
+            "dong": "목현동",
+            "short": "목현",
+            "total": 24,
+            "inside": 0,
+            "near": 0,
+            "outside": 24,
+            "check": 0,
+            "checkCoord": 0,
+            "checkBoundary": 0,
+            "cases": 23,
+            "zones": 0,
+            "zonesPublic": 0,
+            "zonesRef": 0,
+            "refIn": 0,
+            "refNear": 0
+          },
+          "gj_sam": {
+            "dong": "삼동",
+            "short": "삼",
+            "total": 7,
+            "inside": 0,
+            "near": 0,
+            "outside": 7,
+            "check": 0,
+            "checkCoord": 0,
+            "checkBoundary": 0,
+            "cases": 6,
+            "zones": 0,
+            "zonesPublic": 0,
+            "zonesRef": 0,
+            "refIn": 0,
+            "refNear": 0
+          },
+          "gj_jungdae": {
+            "dong": "중대동",
+            "short": "중대",
+            "total": 2,
+            "inside": 0,
+            "near": 0,
+            "outside": 2,
+            "check": 0,
+            "checkCoord": 0,
+            "checkBoundary": 0,
+            "cases": 2,
+            "zones": 0,
+            "zonesPublic": 0,
+            "zonesRef": 0,
+            "refIn": 0,
+            "refNear": 0
+          },
+          "gj_jik": {
+            "dong": "직동",
+            "short": "직",
+            "total": 0,
+            "inside": 0,
+            "near": 0,
+            "outside": 0,
+            "check": 0,
+            "checkCoord": 0,
+            "checkBoundary": 0,
+            "cases": 0,
+            "zones": 0,
+            "zonesPublic": 0,
+            "zonesRef": 0,
+            "refIn": 0,
+            "refNear": 0
+          },
+          "gj_taejeon": {
+            "dong": "태전동",
+            "short": "태전",
+            "total": 11,
+            "inside": 0,
+            "near": 0,
+            "outside": 11,
+            "check": 0,
+            "checkCoord": 0,
+            "checkBoundary": 0,
+            "cases": 10,
+            "zones": 0,
+            "zonesPublic": 0,
+            "zonesRef": 0,
+            "refIn": 0,
+            "refNear": 0
+          },
+          "gj_jangji": {
+            "dong": "장지동",
+            "short": "장지",
+            "total": 4,
+            "inside": 0,
+            "near": 0,
+            "outside": 4,
+            "check": 0,
+            "checkCoord": 0,
+            "checkBoundary": 0,
+            "cases": 4,
+            "zones": 0,
+            "zonesPublic": 0,
+            "zonesRef": 0,
+            "refIn": 0,
+            "refNear": 0
+          },
+          "gj_yeok": {
+            "dong": "역동",
+            "short": "역",
+            "total": 13,
+            "inside": 0,
+            "near": 0,
+            "outside": 13,
+            "check": 0,
+            "checkCoord": 0,
+            "checkBoundary": 0,
+            "cases": 5,
+            "zones": 0,
+            "zonesPublic": 0,
+            "zonesRef": 0,
+            "refIn": 0,
+            "refNear": 0
+          },
+          "gj_mok": {
+            "dong": "목동",
+            "short": "목",
+            "total": 0,
+            "inside": 0,
+            "near": 0,
+            "outside": 0,
+            "check": 0,
+            "checkCoord": 0,
+            "checkBoundary": 0,
+            "cases": 0,
+            "zones": 0,
+            "zonesPublic": 0,
+            "zonesRef": 0,
+            "refIn": 0,
+            "refNear": 0
+          },
+          "gj_gosan": {
+            "dong": "고산동",
+            "short": "고산",
+            "total": 1,
+            "inside": 0,
+            "near": 0,
+            "outside": 1,
+            "check": 0,
+            "checkCoord": 0,
+            "checkBoundary": 0,
+            "cases": 1,
+            "zones": 0,
+            "zonesPublic": 0,
+            "zonesRef": 0,
+            "refIn": 0,
+            "refNear": 0
+          },
+          "gj_sinhyeon": {
+            "dong": "신현동",
+            "short": "신현",
+            "total": 99,
+            "inside": 0,
+            "near": 0,
+            "outside": 99,
+            "check": 0,
+            "checkCoord": 0,
+            "checkBoundary": 0,
+            "cases": 52,
+            "zones": 0,
+            "zonesPublic": 0,
+            "zonesRef": 0,
+            "refIn": 0,
+            "refNear": 0
+          },
+          "gj_neungpyeong": {
+            "dong": "능평동",
+            "short": "능평",
+            "total": 99,
+            "inside": 0,
+            "near": 0,
+            "outside": 99,
+            "check": 0,
+            "checkCoord": 0,
+            "checkBoundary": 0,
+            "cases": 50,
+            "zones": 0,
+            "zonesPublic": 0,
+            "zonesRef": 0,
+            "refIn": 0,
+            "refNear": 0
+          },
+          "gj_munhyeong": {
+            "dong": "문형동",
+            "short": "문형",
+            "total": 19,
+            "inside": 0,
+            "near": 0,
+            "outside": 19,
+            "check": 0,
+            "checkCoord": 0,
+            "checkBoundary": 0,
+            "cases": 15,
+            "zones": 0,
+            "zonesPublic": 0,
+            "zonesRef": 0,
+            "refIn": 0,
+            "refNear": 0
+          },
+          "gj_chuja": {
+            "dong": "추자동",
+            "short": "추자",
+            "total": 4,
+            "inside": 0,
+            "near": 0,
+            "outside": 4,
+            "check": 0,
+            "checkCoord": 0,
+            "checkBoundary": 0,
+            "cases": 4,
+            "zones": 0,
+            "zonesPublic": 0,
+            "zonesRef": 0,
+            "refIn": 0,
+            "refNear": 0
+          },
+          "gj_maesan": {
+            "dong": "매산동",
+            "short": "매산",
+            "total": 9,
+            "inside": 0,
+            "near": 0,
+            "outside": 9,
+            "check": 0,
+            "checkCoord": 0,
+            "checkBoundary": 0,
+            "cases": 9,
+            "zones": 0,
+            "zonesPublic": 0,
+            "zonesRef": 0,
+            "refIn": 0,
+            "refNear": 0
+          },
+          "gj_yangbeol": {
+            "dong": "양벌동",
+            "short": "양벌",
+            "total": 23,
+            "inside": 0,
+            "near": 0,
+            "outside": 23,
+            "check": 0,
+            "checkCoord": 0,
+            "checkBoundary": 0,
+            "cases": 16,
+            "zones": 0,
+            "zonesPublic": 0,
+            "zonesRef": 0,
+            "refIn": 0,
+            "refNear": 0
+          },
+          "gj_chowol": {
+            "dong": "초월읍",
+            "short": "초월",
+            "total": 76,
+            "inside": 0,
+            "near": 0,
+            "outside": 76,
+            "check": 0,
+            "checkCoord": 0,
+            "checkBoundary": 0,
+            "cases": 49,
+            "zones": 0,
+            "zonesPublic": 0,
+            "zonesRef": 0,
+            "refIn": 0,
+            "refNear": 0
+          },
+          "gj_gonjiam": {
+            "dong": "곤지암읍",
+            "short": "곤지암",
+            "total": 79,
+            "inside": 0,
+            "near": 0,
+            "outside": 79,
+            "check": 0,
+            "checkCoord": 0,
+            "checkBoundary": 0,
+            "cases": 24,
+            "zones": 0,
+            "zonesPublic": 0,
+            "zonesRef": 0,
+            "refIn": 0,
+            "refNear": 0
+          },
+          "gj_docheok": {
+            "dong": "도척면",
+            "short": "도척",
+            "total": 54,
+            "inside": 0,
+            "near": 0,
+            "outside": 54,
+            "check": 0,
+            "checkCoord": 0,
+            "checkBoundary": 0,
+            "cases": 16,
+            "zones": 0,
+            "zonesPublic": 0,
+            "zonesRef": 0,
+            "refIn": 0,
+            "refNear": 0
+          },
+          "gj_toechon": {
+            "dong": "퇴촌면",
+            "short": "퇴촌",
+            "total": 97,
+            "inside": 0,
+            "near": 0,
+            "outside": 97,
+            "check": 0,
+            "checkCoord": 0,
+            "checkBoundary": 0,
+            "cases": 29,
+            "zones": 0,
+            "zonesPublic": 0,
+            "zonesRef": 0,
+            "refIn": 0,
+            "refNear": 0
+          },
+          "gj_namjong": {
+            "dong": "남종면",
+            "short": "남종",
+            "total": 3,
+            "inside": 0,
+            "near": 0,
+            "outside": 3,
+            "check": 0,
+            "checkCoord": 0,
+            "checkBoundary": 0,
+            "cases": 2,
+            "zones": 0,
+            "zonesPublic": 0,
+            "zonesRef": 0,
+            "refIn": 0,
+            "refNear": 0
+          },
+          "gj_namhansanseong": {
+            "dong": "남한산성면",
+            "short": "남한산성",
+            "total": 14,
+            "inside": 0,
+            "near": 0,
+            "outside": 14,
+            "check": 0,
+            "checkCoord": 0,
+            "checkBoundary": 0,
+            "cases": 4,
+            "zones": 0,
+            "zonesPublic": 0,
+            "zonesRef": 0,
+            "refIn": 0,
+            "refNear": 0
+          }
+        }
+      }
+    },
+    {
       "key": "bupyeong",
       "name": "부평구",
       "short": "부평",
