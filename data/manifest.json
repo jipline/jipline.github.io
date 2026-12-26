@@ -8735,669 +8735,6 @@
       "window2": "날짜 구간: 2026-12-26 ~ 2027-01-09 (물건상세검색, 오늘~+14일: 32건) · 2027-01-10 ~ 2027-02-24 (매각예정물건, 오늘+15일~+60일: 157건; 실제 매각기일 2027-01-12~01-28)",
       "dongs": [
         {
-          "key": "pj_munsan",
-          "name": "문산리",
-          "short": "문산",
-          "view": {
-            "sw": [
-              37.852482,
-              126.776999
-            ],
-            "ne": [
-              37.865443,
-              126.789958
-            ]
-          }
-        },
-        {
-          "key": "pj_seonyu",
-          "name": "선유리",
-          "short": "선유",
-          "view": {
-            "sw": [
-              37.85943,
-              126.798532
-            ],
-            "ne": [
-              37.87239,
-              126.811492
-            ]
-          }
-        },
-        {
-          "key": "pj_icheon",
-          "name": "이천리",
-          "short": "이천",
-          "view": null
-        },
-        {
-          "key": "pj_dangdong",
-          "name": "당동리",
-          "short": "당동",
-          "view": {
-            "sw": [
-              37.856621,
-              126.778583
-            ],
-            "ne": [
-              37.869581,
-              126.791543
-            ]
-          }
-        },
-        {
-          "key": "pj_samok",
-          "name": "사목리",
-          "short": "사목",
-          "view": null
-        },
-        {
-          "key": "pj_majeong",
-          "name": "마정리",
-          "short": "마정",
-          "view": null
-        },
-        {
-          "key": "pj_uncheon",
-          "name": "운천리",
-          "short": "운천",
-          "view": null
-        },
-        {
-          "key": "pj_jangsan",
-          "name": "장산리",
-          "short": "장산",
-          "view": null
-        },
-        {
-          "key": "pj_imjin",
-          "name": "임진리",
-          "short": "임진",
-          "view": null
-        },
-        {
-          "key": "pj_naepo",
-          "name": "내포리",
-          "short": "내포",
-          "view": null
-        },
-        {
-          "key": "pj_paju",
-          "name": "파주리",
-          "short": "파주",
-          "view": null
-        },
-        {
-          "key": "pj_yeonpung",
-          "name": "연풍리",
-          "short": "연풍",
-          "view": null
-        },
-        {
-          "key": "pj_bugok",
-          "name": "부곡리",
-          "short": "부곡",
-          "view": null
-        },
-        {
-          "key": "pj_baekseok",
-          "name": "백석리",
-          "short": "백석",
-          "view": null
-        },
-        {
-          "key": "pj_bongam",
-          "name": "봉암리",
-          "short": "봉암",
-          "view": null
-        },
-        {
-          "key": "pj_bongseo",
-          "name": "봉서리",
-          "short": "봉서",
-          "view": null
-        },
-        {
-          "key": "pj_hyangyang",
-          "name": "향양리",
-          "short": "향양",
-          "view": null
-        },
-        {
-          "key": "pj_beobwon",
-          "name": "법원리",
-          "short": "법원",
-          "view": null
-        },
-        {
-          "key": "pj_galgok",
-          "name": "갈곡리",
-          "short": "갈곡",
-          "view": null
-        },
-        {
-          "key": "pj_ohyeon",
-          "name": "오현리",
-          "short": "오현",
-          "view": null
-        },
-        {
-          "key": "pj_jikcheon",
-          "name": "직천리",
-          "short": "직천",
-          "view": null
-        },
-        {
-          "key": "pj_ungdam",
-          "name": "웅담리",
-          "short": "웅담",
-          "view": null
-        },
-        {
-          "key": "pj_geumgok",
-          "name": "금곡리",
-          "short": "금곡",
-          "view": null
-        },
-        {
-          "key": "pj_dongmun",
-          "name": "동문리",
-          "short": "동문",
-          "view": null
-        },
-        {
-          "key": "pj_gaya",
-          "name": "가야리",
-          "short": "가야",
-          "view": null
-        },
-        {
-          "key": "pj_daeneung",
-          "name": "대능리",
-          "short": "대능",
-          "view": null
-        },
-        {
-          "key": "pj_sambang",
-          "name": "삼방리",
-          "short": "삼방",
-          "view": null
-        },
-        {
-          "key": "pj_daewon",
-          "name": "대원리",
-          "short": "대원",
-          "view": null
-        },
-        {
-          "key": "pj_bongilcheon",
-          "name": "봉일천리",
-          "short": "봉일천",
-          "view": null
-        },
-        {
-          "key": "pj_noejo",
-          "name": "뇌조리",
-          "short": "뇌조",
-          "view": null
-        },
-        {
-          "key": "pj_osan",
-          "name": "오산리",
-          "short": "오산",
-          "view": null
-        },
-        {
-          "key": "pj_janggok",
-          "name": "장곡리",
-          "short": "장곡",
-          "view": null
-        },
-        {
-          "key": "pj_deungwon",
-          "name": "등원리",
-          "short": "등원",
-          "view": null
-        },
-        {
-          "key": "pj_neungan",
-          "name": "능안리",
-          "short": "능안",
-          "view": null
-        },
-        {
-          "key": "pj_wijeon",
-          "name": "위전리",
-          "short": "위전",
-          "view": null
-        },
-        {
-          "key": "pj_deogeun",
-          "name": "덕은리",
-          "short": "덕은",
-          "view": null
-        },
-        {
-          "key": "pj_yeongtae",
-          "name": "영태리",
-          "short": "영태",
-          "view": null
-        },
-        {
-          "key": "pj_donae",
-          "name": "도내리",
-          "short": "도내",
-          "view": null
-        },
-        {
-          "key": "pj_neungsan",
-          "name": "능산리",
-          "short": "능산",
-          "view": null
-        },
-        {
-          "key": "pj_chukhyeon",
-          "name": "축현리",
-          "short": "축현",
-          "view": null
-        },
-        {
-          "key": "pj_geumseung",
-          "name": "금승리",
-          "short": "금승",
-          "view": null
-        },
-        {
-          "key": "pj_nakha",
-          "name": "낙하리",
-          "short": "낙하",
-          "view": null
-        },
-        {
-          "key": "pj_munji",
-          "name": "문지리",
-          "short": "문지",
-          "view": null
-        },
-        {
-          "key": "pj_ogeum",
-          "name": "오금리",
-          "short": "오금",
-          "view": null
-        },
-        {
-          "key": "pj_geumsan",
-          "name": "금산리",
-          "short": "금산",
-          "view": null
-        },
-        {
-          "key": "pj_manu",
-          "name": "만우리",
-          "short": "만우",
-          "view": null
-        },
-        {
-          "key": "pj_daedong",
-          "name": "대동리",
-          "short": "대동",
-          "view": null
-        },
-        {
-          "key": "pj_seongdong",
-          "name": "성동리",
-          "short": "성동",
-          "view": null
-        },
-        {
-          "key": "pj_beopheung",
-          "name": "법흥리",
-          "short": "법흥",
-          "view": null
-        },
-        {
-          "key": "pj_galhyeon",
-          "name": "갈현리",
-          "short": "갈현",
-          "view": null
-        },
-        {
-          "key": "pj_yongmi",
-          "name": "용미리",
-          "short": "용미",
-          "view": null
-        },
-        {
-          "key": "pj_bunsu",
-          "name": "분수리",
-          "short": "분수",
-          "view": null
-        },
-        {
-          "key": "pj_sinsan",
-          "name": "신산리",
-          "short": "신산",
-          "view": null
-        },
-        {
-          "key": "pj_changman",
-          "name": "창만리",
-          "short": "창만",
-          "view": null
-        },
-        {
-          "key": "pj_majang",
-          "name": "마장리",
-          "short": "마장",
-          "view": null
-        },
-        {
-          "key": "pj_yeongjang",
-          "name": "영장리",
-          "short": "영장",
-          "view": null
-        },
-        {
-          "key": "pj_gisan",
-          "name": "기산리",
-          "short": "기산",
-          "view": null
-        },
-        {
-          "key": "pj_ballang",
-          "name": "발랑리",
-          "short": "발랑",
-          "view": null
-        },
-        {
-          "key": "pj_bangchuk",
-          "name": "방축리",
-          "short": "방축",
-          "view": null
-        },
-        {
-          "key": "pj_dupo",
-          "name": "두포리",
-          "short": "두포",
-          "view": null
-        },
-        {
-          "key": "pj_yulgok",
-          "name": "율곡리",
-          "short": "율곡",
-          "view": null
-        },
-        {
-          "key": "pj_masan",
-          "name": "마산리",
-          "short": "마산",
-          "view": null
-        },
-        {
-          "key": "pj_geumpa",
-          "name": "금파리",
-          "short": "금파",
-          "view": null
-        },
-        {
-          "key": "pj_nullo",
-          "name": "눌노리",
-          "short": "눌노",
-          "view": null
-        },
-        {
-          "key": "pj_deokcheon",
-          "name": "덕천리",
-          "short": "덕천",
-          "view": null
-        },
-        {
-          "key": "pj_jangpa",
-          "name": "장파리",
-          "short": "장파",
-          "view": null
-        },
-        {
-          "key": "pj_maji",
-          "name": "마지리",
-          "short": "마지",
-          "view": null
-        },
-        {
-          "key": "pj_sikhyeon",
-          "name": "식현리",
-          "short": "식현",
-          "view": null
-        },
-        {
-          "key": "pj_mugeon",
-          "name": "무건리",
-          "short": "무건",
-          "view": null
-        },
-        {
-          "key": "pj_seolma",
-          "name": "설마리",
-          "short": "설마",
-          "view": null
-        },
-        {
-          "key": "pj_jeogam",
-          "name": "적암리",
-          "short": "적암",
-          "view": null
-        },
-        {
-          "key": "pj_eoyuji",
-          "name": "어유지리",
-          "short": "어유지",
-          "view": null
-        },
-        {
-          "key": "pj_janghyeon",
-          "name": "장현리",
-          "short": "장현",
-          "view": null
-        },
-        {
-          "key": "pj_yulpo",
-          "name": "율포리",
-          "short": "율포",
-          "view": null
-        },
-        {
-          "key": "pj_gaekhyeon",
-          "name": "객현리",
-          "short": "객현",
-          "view": null
-        },
-        {
-          "key": "pj_gueup",
-          "name": "구읍리",
-          "short": "구읍",
-          "view": null
-        },
-        {
-          "key": "pj_gawol",
-          "name": "가월리",
-          "short": "가월",
-          "view": null
-        },
-        {
-          "key": "pj_juwol",
-          "name": "주월리",
-          "short": "주월",
-          "view": null
-        },
-        {
-          "key": "pj_duji",
-          "name": "두지리",
-          "short": "두지",
-          "view": null
-        },
-        {
-          "key": "pj_jajang",
-          "name": "자장리",
-          "short": "자장",
-          "view": null
-        },
-        {
-          "key": "pj_dapgok",
-          "name": "답곡리",
-          "short": "답곡",
-          "view": null
-        },
-        {
-          "key": "pj_jangjwa",
-          "name": "장좌리",
-          "short": "장좌",
-          "view": null
-        },
-        {
-          "key": "pj_josan",
-          "name": "조산리",
-          "short": "조산",
-          "view": null
-        },
-        {
-          "key": "pj_baegyeon",
-          "name": "백연리",
-          "short": "백연",
-          "view": null
-        },
-        {
-          "key": "pj_eupnae",
-          "name": "읍내리",
-          "short": "읍내",
-          "view": null
-        },
-        {
-          "key": "pj_songsan",
-          "name": "송산리",
-          "short": "송산",
-          "view": null
-        },
-        {
-          "key": "pj_jeomwon",
-          "name": "점원리",
-          "short": "점원",
-          "view": null
-        },
-        {
-          "key": "pj_bangmok",
-          "name": "방목리",
-          "short": "방목",
-          "view": null
-        },
-        {
-          "key": "pj_jeongja",
-          "name": "정자리",
-          "short": "정자",
-          "view": null
-        },
-        {
-          "key": "pj_nosang",
-          "name": "노상리",
-          "short": "노상",
-          "view": null
-        },
-        {
-          "key": "pj_noha",
-          "name": "노하리",
-          "short": "노하",
-          "view": null
-        },
-        {
-          "key": "pj_geogok",
-          "name": "거곡리",
-          "short": "거곡",
-          "view": null
-        },
-        {
-          "key": "pj_dorasan",
-          "name": "도라산리",
-          "short": "도라산",
-          "view": null
-        },
-        {
-          "key": "pj_seokgot",
-          "name": "석곶리",
-          "short": "석곶",
-          "view": null
-        },
-        {
-          "key": "pj_gangjeong",
-          "name": "강정리",
-          "short": "강정",
-          "view": null
-        },
-        {
-          "key": "pj_dongjang",
-          "name": "동장리",
-          "short": "동장",
-          "view": null
-        },
-        {
-          "key": "pj_jeongdong",
-          "name": "정동리",
-          "short": "정동",
-          "view": null
-        },
-        {
-          "key": "pj_deoksan",
-          "name": "덕산리",
-          "short": "덕산",
-          "view": null
-        },
-        {
-          "key": "pj_dongpa",
-          "name": "동파리",
-          "short": "동파",
-          "view": null
-        },
-        {
-          "key": "pj_yongsan",
-          "name": "용산리",
-          "short": "용산",
-          "view": null
-        },
-        {
-          "key": "pj_hapo",
-          "name": "하포리",
-          "short": "하포",
-          "view": null
-        },
-        {
-          "key": "pj_seogok",
-          "name": "서곡리",
-          "short": "서곡",
-          "view": null
-        },
-        {
-          "key": "pj_cho",
-          "name": "초리",
-          "short": "초",
-          "view": null
-        },
-        {
-          "key": "pj_geumneung",
-          "name": "금릉리",
-          "short": "금릉리",
-          "view": null
-        },
-        {
-          "key": "pj_seonjeok",
-          "name": "선적리",
-          "short": "선적",
-          "view": null
-        },
-        {
-          "key": "pj_eoryong",
-          "name": "어룡리",
-          "short": "어룡",
-          "view": null
-        },
-        {
           "key": "pj_geumchon",
           "name": "금촌동",
           "short": "금촌",
@@ -9409,21 +8746,6 @@
             "ne": [
               37.771041,
               126.7795
-            ]
-          }
-        },
-        {
-          "key": "pj_geumneungdong",
-          "name": "금릉동",
-          "short": "금릉",
-          "view": {
-            "sw": [
-              37.750207,
-              126.777861
-            ],
-            "ne": [
-              37.763167,
-              126.790821
             ]
           }
         },
@@ -9443,6 +8765,12 @@
           }
         },
         {
+          "key": "pj_yadong",
+          "name": "야동동",
+          "short": "야동",
+          "view": null
+        },
+        {
           "key": "pj_geomsan",
           "name": "검산동",
           "short": "검산",
@@ -9452,12 +8780,6 @@
           "key": "pj_maekgeum",
           "name": "맥금동",
           "short": "맥금",
-          "view": null
-        },
-        {
-          "key": "pj_yadong",
-          "name": "야동동",
-          "short": "야동",
           "view": null
         },
         {
@@ -9476,80 +8798,17 @@
           }
         },
         {
-          "key": "pj_munbal",
-          "name": "문발동",
-          "short": "문발",
+          "key": "pj_yadang",
+          "name": "야당동",
+          "short": "야당",
           "view": {
             "sw": [
-              37.713677,
-              126.68853
+              37.704801,
+              126.753952
             ],
             "ne": [
-              37.726638,
-              126.70149
-            ]
-          }
-        },
-        {
-          "key": "pj_sannam",
-          "name": "산남동",
-          "short": "산남",
-          "view": {
-            "sw": [
-              37.694546,
-              126.699404
-            ],
-            "ne": [
-              37.707507,
-              126.712364
-            ]
-          }
-        },
-        {
-          "key": "pj_seopae",
-          "name": "서패동",
-          "short": "서패",
-          "view": null
-        },
-        {
-          "key": "pj_songchon",
-          "name": "송촌동",
-          "short": "송촌",
-          "view": null
-        },
-        {
-          "key": "pj_sinchon",
-          "name": "신촌동",
-          "short": "신촌",
-          "view": {
-            "sw": [
-              37.721834,
-              126.6949
-            ],
-            "ne": [
-              37.734794,
-              126.70786
-            ]
-          }
-        },
-        {
-          "key": "pj_yeondasan",
-          "name": "연다산동",
-          "short": "연다산",
-          "view": null
-        },
-        {
-          "key": "pj_odo",
-          "name": "오도동",
-          "short": "오도",
-          "view": {
-            "sw": [
-              37.742713,
-              126.723922
-            ],
-            "ne": [
-              37.755673,
-              126.736881
+              37.723937,
+              126.776296
             ]
           }
         },
@@ -9569,17 +8828,47 @@
           }
         },
         {
-          "key": "pj_dangha",
-          "name": "당하동",
-          "short": "당하",
+          "key": "pj_odo",
+          "name": "오도동",
+          "short": "오도",
           "view": {
             "sw": [
-              37.740694,
-              126.744681
+              37.742713,
+              126.723922
             ],
             "ne": [
-              37.753655,
-              126.75764
+              37.755673,
+              126.736881
+            ]
+          }
+        },
+        {
+          "key": "pj_sangjiseok",
+          "name": "상지석동",
+          "short": "상지석",
+          "view": {
+            "sw": [
+              37.716574,
+              126.772922
+            ],
+            "ne": [
+              37.741114,
+              126.79461
+            ]
+          }
+        },
+        {
+          "key": "pj_sannam",
+          "name": "산남동",
+          "short": "산남",
+          "view": {
+            "sw": [
+              37.694546,
+              126.699404
+            ],
+            "ne": [
+              37.707507,
+              126.712364
             ]
           }
         },
@@ -9597,6 +8886,42 @@
               126.756305
             ]
           }
+        },
+        {
+          "key": "pj_dangha",
+          "name": "당하동",
+          "short": "당하",
+          "view": {
+            "sw": [
+              37.740694,
+              126.744681
+            ],
+            "ne": [
+              37.753655,
+              126.75764
+            ]
+          }
+        },
+        {
+          "key": "pj_munbal",
+          "name": "문발동",
+          "short": "문발",
+          "view": {
+            "sw": [
+              37.713677,
+              126.68853
+            ],
+            "ne": [
+              37.726638,
+              126.70149
+            ]
+          }
+        },
+        {
+          "key": "pj_songchon",
+          "name": "송촌동",
+          "short": "송촌",
+          "view": null
         },
         {
           "key": "pj_mokdong",
@@ -9629,19 +8954,31 @@
           }
         },
         {
-          "key": "pj_sangjiseok",
-          "name": "상지석동",
-          "short": "상지석",
+          "key": "pj_seopae",
+          "name": "서패동",
+          "short": "서패",
+          "view": null
+        },
+        {
+          "key": "pj_sinchon",
+          "name": "신촌동",
+          "short": "신촌",
           "view": {
             "sw": [
-              37.716574,
-              126.772922
+              37.721834,
+              126.6949
             ],
             "ne": [
-              37.741114,
-              126.79461
+              37.734794,
+              126.70786
             ]
           }
+        },
+        {
+          "key": "pj_yeondasan",
+          "name": "연다산동",
+          "short": "연다산",
+          "view": null
         },
         {
           "key": "pj_wadong",
@@ -9659,19 +8996,106 @@
           }
         },
         {
-          "key": "pj_yadang",
-          "name": "야당동",
-          "short": "야당",
+          "key": "pj_geumneungdong",
+          "name": "금릉동",
+          "short": "금릉",
           "view": {
             "sw": [
-              37.704801,
-              126.753952
+              37.750207,
+              126.777861
             ],
             "ne": [
-              37.723937,
-              126.776296
+              37.763167,
+              126.790821
             ]
           }
+        },
+        {
+          "key": "pj_munsan",
+          "name": "문산읍",
+          "short": "문산",
+          "view": {
+            "sw": [
+              37.852482,
+              126.776999
+            ],
+            "ne": [
+              37.865443,
+              126.789958
+            ]
+          }
+        },
+        {
+          "key": "pj_paju",
+          "name": "파주읍",
+          "short": "파주",
+          "view": null
+        },
+        {
+          "key": "pj_beobwon",
+          "name": "법원읍",
+          "short": "법원",
+          "view": null
+        },
+        {
+          "key": "pj_jori",
+          "name": "조리읍",
+          "short": "조리",
+          "view": null
+        },
+        {
+          "key": "pj_wollong",
+          "name": "월롱면",
+          "short": "월롱",
+          "view": null
+        },
+        {
+          "key": "pj_tanhyeon",
+          "name": "탄현면",
+          "short": "탄현",
+          "view": null
+        },
+        {
+          "key": "pj_gwangtan",
+          "name": "광탄면",
+          "short": "광탄",
+          "view": null
+        },
+        {
+          "key": "pj_papyeong",
+          "name": "파평면",
+          "short": "파평",
+          "view": null
+        },
+        {
+          "key": "pj_jeokseong",
+          "name": "적성면",
+          "short": "적성",
+          "view": null
+        },
+        {
+          "key": "pj_gunnae",
+          "name": "군내면",
+          "short": "군내",
+          "view": null
+        },
+        {
+          "key": "pj_jangdan",
+          "name": "장단면",
+          "short": "장단",
+          "view": null
+        },
+        {
+          "key": "pj_jindong",
+          "name": "진동면",
+          "short": "진동",
+          "view": null
+        },
+        {
+          "key": "pj_jinseo",
+          "name": "진서면",
+          "short": "진서",
+          "view": null
         }
       ],
       "stats": {
@@ -9685,1490 +9109,6 @@
         "zonesPublic": 5,
         "zonesRef": 4,
         "byDong": {
-          "pj_munsan": {
-            "dong": "문산리",
-            "short": "문산",
-            "total": 0,
-            "inside": 0,
-            "near": 0,
-            "outside": 0,
-            "cases": 0,
-            "zones": 2,
-            "zonesPublic": 2,
-            "zonesRef": 0,
-            "refIn": 0,
-            "refNear": 0
-          },
-          "pj_seonyu": {
-            "dong": "선유리",
-            "short": "선유",
-            "total": 0,
-            "inside": 0,
-            "near": 0,
-            "outside": 0,
-            "cases": 0,
-            "zones": 1,
-            "zonesPublic": 0,
-            "zonesRef": 1,
-            "refIn": 0,
-            "refNear": 0
-          },
-          "pj_icheon": {
-            "dong": "이천리",
-            "short": "이천",
-            "total": 0,
-            "inside": 0,
-            "near": 0,
-            "outside": 0,
-            "cases": 0,
-            "zones": 0,
-            "zonesPublic": 0,
-            "zonesRef": 0,
-            "refIn": 0,
-            "refNear": 0
-          },
-          "pj_dangdong": {
-            "dong": "당동리",
-            "short": "당동",
-            "total": 0,
-            "inside": 0,
-            "near": 0,
-            "outside": 0,
-            "cases": 0,
-            "zones": 1,
-            "zonesPublic": 0,
-            "zonesRef": 1,
-            "refIn": 0,
-            "refNear": 0
-          },
-          "pj_samok": {
-            "dong": "사목리",
-            "short": "사목",
-            "total": 0,
-            "inside": 0,
-            "near": 0,
-            "outside": 0,
-            "cases": 0,
-            "zones": 0,
-            "zonesPublic": 0,
-            "zonesRef": 0,
-            "refIn": 0,
-            "refNear": 0
-          },
-          "pj_majeong": {
-            "dong": "마정리",
-            "short": "마정",
-            "total": 0,
-            "inside": 0,
-            "near": 0,
-            "outside": 0,
-            "cases": 0,
-            "zones": 0,
-            "zonesPublic": 0,
-            "zonesRef": 0,
-            "refIn": 0,
-            "refNear": 0
-          },
-          "pj_uncheon": {
-            "dong": "운천리",
-            "short": "운천",
-            "total": 0,
-            "inside": 0,
-            "near": 0,
-            "outside": 0,
-            "cases": 0,
-            "zones": 0,
-            "zonesPublic": 0,
-            "zonesRef": 0,
-            "refIn": 0,
-            "refNear": 0
-          },
-          "pj_jangsan": {
-            "dong": "장산리",
-            "short": "장산",
-            "total": 0,
-            "inside": 0,
-            "near": 0,
-            "outside": 0,
-            "cases": 0,
-            "zones": 0,
-            "zonesPublic": 0,
-            "zonesRef": 0,
-            "refIn": 0,
-            "refNear": 0
-          },
-          "pj_imjin": {
-            "dong": "임진리",
-            "short": "임진",
-            "total": 0,
-            "inside": 0,
-            "near": 0,
-            "outside": 0,
-            "cases": 0,
-            "zones": 0,
-            "zonesPublic": 0,
-            "zonesRef": 0,
-            "refIn": 0,
-            "refNear": 0
-          },
-          "pj_naepo": {
-            "dong": "내포리",
-            "short": "내포",
-            "total": 0,
-            "inside": 0,
-            "near": 0,
-            "outside": 0,
-            "cases": 0,
-            "zones": 0,
-            "zonesPublic": 0,
-            "zonesRef": 0,
-            "refIn": 0,
-            "refNear": 0
-          },
-          "pj_paju": {
-            "dong": "파주리",
-            "short": "파주",
-            "total": 0,
-            "inside": 0,
-            "near": 0,
-            "outside": 0,
-            "cases": 0,
-            "zones": 0,
-            "zonesPublic": 0,
-            "zonesRef": 0,
-            "refIn": 0,
-            "refNear": 0
-          },
-          "pj_yeonpung": {
-            "dong": "연풍리",
-            "short": "연풍",
-            "total": 0,
-            "inside": 0,
-            "near": 0,
-            "outside": 0,
-            "cases": 0,
-            "zones": 0,
-            "zonesPublic": 0,
-            "zonesRef": 0,
-            "refIn": 0,
-            "refNear": 0
-          },
-          "pj_bugok": {
-            "dong": "부곡리",
-            "short": "부곡",
-            "total": 0,
-            "inside": 0,
-            "near": 0,
-            "outside": 0,
-            "cases": 0,
-            "zones": 0,
-            "zonesPublic": 0,
-            "zonesRef": 0,
-            "refIn": 0,
-            "refNear": 0
-          },
-          "pj_baekseok": {
-            "dong": "백석리",
-            "short": "백석",
-            "total": 0,
-            "inside": 0,
-            "near": 0,
-            "outside": 0,
-            "cases": 0,
-            "zones": 0,
-            "zonesPublic": 0,
-            "zonesRef": 0,
-            "refIn": 0,
-            "refNear": 0
-          },
-          "pj_bongam": {
-            "dong": "봉암리",
-            "short": "봉암",
-            "total": 0,
-            "inside": 0,
-            "near": 0,
-            "outside": 0,
-            "cases": 0,
-            "zones": 0,
-            "zonesPublic": 0,
-            "zonesRef": 0,
-            "refIn": 0,
-            "refNear": 0
-          },
-          "pj_bongseo": {
-            "dong": "봉서리",
-            "short": "봉서",
-            "total": 0,
-            "inside": 0,
-            "near": 0,
-            "outside": 0,
-            "cases": 0,
-            "zones": 0,
-            "zonesPublic": 0,
-            "zonesRef": 0,
-            "refIn": 0,
-            "refNear": 0
-          },
-          "pj_hyangyang": {
-            "dong": "향양리",
-            "short": "향양",
-            "total": 0,
-            "inside": 0,
-            "near": 0,
-            "outside": 0,
-            "cases": 0,
-            "zones": 0,
-            "zonesPublic": 0,
-            "zonesRef": 0,
-            "refIn": 0,
-            "refNear": 0
-          },
-          "pj_beobwon": {
-            "dong": "법원리",
-            "short": "법원",
-            "total": 0,
-            "inside": 0,
-            "near": 0,
-            "outside": 0,
-            "cases": 0,
-            "zones": 0,
-            "zonesPublic": 0,
-            "zonesRef": 0,
-            "refIn": 0,
-            "refNear": 0
-          },
-          "pj_galgok": {
-            "dong": "갈곡리",
-            "short": "갈곡",
-            "total": 0,
-            "inside": 0,
-            "near": 0,
-            "outside": 0,
-            "cases": 0,
-            "zones": 0,
-            "zonesPublic": 0,
-            "zonesRef": 0,
-            "refIn": 0,
-            "refNear": 0
-          },
-          "pj_ohyeon": {
-            "dong": "오현리",
-            "short": "오현",
-            "total": 0,
-            "inside": 0,
-            "near": 0,
-            "outside": 0,
-            "cases": 0,
-            "zones": 0,
-            "zonesPublic": 0,
-            "zonesRef": 0,
-            "refIn": 0,
-            "refNear": 0
-          },
-          "pj_jikcheon": {
-            "dong": "직천리",
-            "short": "직천",
-            "total": 0,
-            "inside": 0,
-            "near": 0,
-            "outside": 0,
-            "cases": 0,
-            "zones": 0,
-            "zonesPublic": 0,
-            "zonesRef": 0,
-            "refIn": 0,
-            "refNear": 0
-          },
-          "pj_ungdam": {
-            "dong": "웅담리",
-            "short": "웅담",
-            "total": 0,
-            "inside": 0,
-            "near": 0,
-            "outside": 0,
-            "cases": 0,
-            "zones": 0,
-            "zonesPublic": 0,
-            "zonesRef": 0,
-            "refIn": 0,
-            "refNear": 0
-          },
-          "pj_geumgok": {
-            "dong": "금곡리",
-            "short": "금곡",
-            "total": 0,
-            "inside": 0,
-            "near": 0,
-            "outside": 0,
-            "cases": 0,
-            "zones": 0,
-            "zonesPublic": 0,
-            "zonesRef": 0,
-            "refIn": 0,
-            "refNear": 0
-          },
-          "pj_dongmun": {
-            "dong": "동문리",
-            "short": "동문",
-            "total": 0,
-            "inside": 0,
-            "near": 0,
-            "outside": 0,
-            "cases": 0,
-            "zones": 0,
-            "zonesPublic": 0,
-            "zonesRef": 0,
-            "refIn": 0,
-            "refNear": 0
-          },
-          "pj_gaya": {
-            "dong": "가야리",
-            "short": "가야",
-            "total": 0,
-            "inside": 0,
-            "near": 0,
-            "outside": 0,
-            "cases": 0,
-            "zones": 0,
-            "zonesPublic": 0,
-            "zonesRef": 0,
-            "refIn": 0,
-            "refNear": 0
-          },
-          "pj_daeneung": {
-            "dong": "대능리",
-            "short": "대능",
-            "total": 0,
-            "inside": 0,
-            "near": 0,
-            "outside": 0,
-            "cases": 0,
-            "zones": 0,
-            "zonesPublic": 0,
-            "zonesRef": 0,
-            "refIn": 0,
-            "refNear": 0
-          },
-          "pj_sambang": {
-            "dong": "삼방리",
-            "short": "삼방",
-            "total": 0,
-            "inside": 0,
-            "near": 0,
-            "outside": 0,
-            "cases": 0,
-            "zones": 0,
-            "zonesPublic": 0,
-            "zonesRef": 0,
-            "refIn": 0,
-            "refNear": 0
-          },
-          "pj_daewon": {
-            "dong": "대원리",
-            "short": "대원",
-            "total": 0,
-            "inside": 0,
-            "near": 0,
-            "outside": 0,
-            "cases": 0,
-            "zones": 0,
-            "zonesPublic": 0,
-            "zonesRef": 0,
-            "refIn": 0,
-            "refNear": 0
-          },
-          "pj_bongilcheon": {
-            "dong": "봉일천리",
-            "short": "봉일천",
-            "total": 0,
-            "inside": 0,
-            "near": 0,
-            "outside": 0,
-            "cases": 0,
-            "zones": 0,
-            "zonesPublic": 0,
-            "zonesRef": 0,
-            "refIn": 0,
-            "refNear": 0
-          },
-          "pj_noejo": {
-            "dong": "뇌조리",
-            "short": "뇌조",
-            "total": 0,
-            "inside": 0,
-            "near": 0,
-            "outside": 0,
-            "cases": 0,
-            "zones": 0,
-            "zonesPublic": 0,
-            "zonesRef": 0,
-            "refIn": 0,
-            "refNear": 0
-          },
-          "pj_osan": {
-            "dong": "오산리",
-            "short": "오산",
-            "total": 0,
-            "inside": 0,
-            "near": 0,
-            "outside": 0,
-            "cases": 0,
-            "zones": 0,
-            "zonesPublic": 0,
-            "zonesRef": 0,
-            "refIn": 0,
-            "refNear": 0
-          },
-          "pj_janggok": {
-            "dong": "장곡리",
-            "short": "장곡",
-            "total": 0,
-            "inside": 0,
-            "near": 0,
-            "outside": 0,
-            "cases": 0,
-            "zones": 0,
-            "zonesPublic": 0,
-            "zonesRef": 0,
-            "refIn": 0,
-            "refNear": 0
-          },
-          "pj_deungwon": {
-            "dong": "등원리",
-            "short": "등원",
-            "total": 0,
-            "inside": 0,
-            "near": 0,
-            "outside": 0,
-            "cases": 0,
-            "zones": 0,
-            "zonesPublic": 0,
-            "zonesRef": 0,
-            "refIn": 0,
-            "refNear": 0
-          },
-          "pj_neungan": {
-            "dong": "능안리",
-            "short": "능안",
-            "total": 0,
-            "inside": 0,
-            "near": 0,
-            "outside": 0,
-            "cases": 0,
-            "zones": 0,
-            "zonesPublic": 0,
-            "zonesRef": 0,
-            "refIn": 0,
-            "refNear": 0
-          },
-          "pj_wijeon": {
-            "dong": "위전리",
-            "short": "위전",
-            "total": 0,
-            "inside": 0,
-            "near": 0,
-            "outside": 0,
-            "cases": 0,
-            "zones": 0,
-            "zonesPublic": 0,
-            "zonesRef": 0,
-            "refIn": 0,
-            "refNear": 0
-          },
-          "pj_deogeun": {
-            "dong": "덕은리",
-            "short": "덕은",
-            "total": 0,
-            "inside": 0,
-            "near": 0,
-            "outside": 0,
-            "cases": 0,
-            "zones": 0,
-            "zonesPublic": 0,
-            "zonesRef": 0,
-            "refIn": 0,
-            "refNear": 0
-          },
-          "pj_yeongtae": {
-            "dong": "영태리",
-            "short": "영태",
-            "total": 0,
-            "inside": 0,
-            "near": 0,
-            "outside": 0,
-            "cases": 0,
-            "zones": 0,
-            "zonesPublic": 0,
-            "zonesRef": 0,
-            "refIn": 0,
-            "refNear": 0
-          },
-          "pj_donae": {
-            "dong": "도내리",
-            "short": "도내",
-            "total": 0,
-            "inside": 0,
-            "near": 0,
-            "outside": 0,
-            "cases": 0,
-            "zones": 0,
-            "zonesPublic": 0,
-            "zonesRef": 0,
-            "refIn": 0,
-            "refNear": 0
-          },
-          "pj_neungsan": {
-            "dong": "능산리",
-            "short": "능산",
-            "total": 0,
-            "inside": 0,
-            "near": 0,
-            "outside": 0,
-            "cases": 0,
-            "zones": 0,
-            "zonesPublic": 0,
-            "zonesRef": 0,
-            "refIn": 0,
-            "refNear": 0
-          },
-          "pj_chukhyeon": {
-            "dong": "축현리",
-            "short": "축현",
-            "total": 0,
-            "inside": 0,
-            "near": 0,
-            "outside": 0,
-            "cases": 0,
-            "zones": 0,
-            "zonesPublic": 0,
-            "zonesRef": 0,
-            "refIn": 0,
-            "refNear": 0
-          },
-          "pj_geumseung": {
-            "dong": "금승리",
-            "short": "금승",
-            "total": 0,
-            "inside": 0,
-            "near": 0,
-            "outside": 0,
-            "cases": 0,
-            "zones": 0,
-            "zonesPublic": 0,
-            "zonesRef": 0,
-            "refIn": 0,
-            "refNear": 0
-          },
-          "pj_nakha": {
-            "dong": "낙하리",
-            "short": "낙하",
-            "total": 0,
-            "inside": 0,
-            "near": 0,
-            "outside": 0,
-            "cases": 0,
-            "zones": 0,
-            "zonesPublic": 0,
-            "zonesRef": 0,
-            "refIn": 0,
-            "refNear": 0
-          },
-          "pj_munji": {
-            "dong": "문지리",
-            "short": "문지",
-            "total": 0,
-            "inside": 0,
-            "near": 0,
-            "outside": 0,
-            "cases": 0,
-            "zones": 0,
-            "zonesPublic": 0,
-            "zonesRef": 0,
-            "refIn": 0,
-            "refNear": 0
-          },
-          "pj_ogeum": {
-            "dong": "오금리",
-            "short": "오금",
-            "total": 0,
-            "inside": 0,
-            "near": 0,
-            "outside": 0,
-            "cases": 0,
-            "zones": 0,
-            "zonesPublic": 0,
-            "zonesRef": 0,
-            "refIn": 0,
-            "refNear": 0
-          },
-          "pj_geumsan": {
-            "dong": "금산리",
-            "short": "금산",
-            "total": 0,
-            "inside": 0,
-            "near": 0,
-            "outside": 0,
-            "cases": 0,
-            "zones": 0,
-            "zonesPublic": 0,
-            "zonesRef": 0,
-            "refIn": 0,
-            "refNear": 0
-          },
-          "pj_manu": {
-            "dong": "만우리",
-            "short": "만우",
-            "total": 0,
-            "inside": 0,
-            "near": 0,
-            "outside": 0,
-            "cases": 0,
-            "zones": 0,
-            "zonesPublic": 0,
-            "zonesRef": 0,
-            "refIn": 0,
-            "refNear": 0
-          },
-          "pj_daedong": {
-            "dong": "대동리",
-            "short": "대동",
-            "total": 0,
-            "inside": 0,
-            "near": 0,
-            "outside": 0,
-            "cases": 0,
-            "zones": 0,
-            "zonesPublic": 0,
-            "zonesRef": 0,
-            "refIn": 0,
-            "refNear": 0
-          },
-          "pj_seongdong": {
-            "dong": "성동리",
-            "short": "성동",
-            "total": 0,
-            "inside": 0,
-            "near": 0,
-            "outside": 0,
-            "cases": 0,
-            "zones": 0,
-            "zonesPublic": 0,
-            "zonesRef": 0,
-            "refIn": 0,
-            "refNear": 0
-          },
-          "pj_beopheung": {
-            "dong": "법흥리",
-            "short": "법흥",
-            "total": 0,
-            "inside": 0,
-            "near": 0,
-            "outside": 0,
-            "cases": 0,
-            "zones": 0,
-            "zonesPublic": 0,
-            "zonesRef": 0,
-            "refIn": 0,
-            "refNear": 0
-          },
-          "pj_galhyeon": {
-            "dong": "갈현리",
-            "short": "갈현",
-            "total": 0,
-            "inside": 0,
-            "near": 0,
-            "outside": 0,
-            "cases": 0,
-            "zones": 0,
-            "zonesPublic": 0,
-            "zonesRef": 0,
-            "refIn": 0,
-            "refNear": 0
-          },
-          "pj_yongmi": {
-            "dong": "용미리",
-            "short": "용미",
-            "total": 0,
-            "inside": 0,
-            "near": 0,
-            "outside": 0,
-            "cases": 0,
-            "zones": 0,
-            "zonesPublic": 0,
-            "zonesRef": 0,
-            "refIn": 0,
-            "refNear": 0
-          },
-          "pj_bunsu": {
-            "dong": "분수리",
-            "short": "분수",
-            "total": 0,
-            "inside": 0,
-            "near": 0,
-            "outside": 0,
-            "cases": 0,
-            "zones": 0,
-            "zonesPublic": 0,
-            "zonesRef": 0,
-            "refIn": 0,
-            "refNear": 0
-          },
-          "pj_sinsan": {
-            "dong": "신산리",
-            "short": "신산",
-            "total": 0,
-            "inside": 0,
-            "near": 0,
-            "outside": 0,
-            "cases": 0,
-            "zones": 0,
-            "zonesPublic": 0,
-            "zonesRef": 0,
-            "refIn": 0,
-            "refNear": 0
-          },
-          "pj_changman": {
-            "dong": "창만리",
-            "short": "창만",
-            "total": 0,
-            "inside": 0,
-            "near": 0,
-            "outside": 0,
-            "cases": 0,
-            "zones": 0,
-            "zonesPublic": 0,
-            "zonesRef": 0,
-            "refIn": 0,
-            "refNear": 0
-          },
-          "pj_majang": {
-            "dong": "마장리",
-            "short": "마장",
-            "total": 0,
-            "inside": 0,
-            "near": 0,
-            "outside": 0,
-            "cases": 0,
-            "zones": 0,
-            "zonesPublic": 0,
-            "zonesRef": 0,
-            "refIn": 0,
-            "refNear": 0
-          },
-          "pj_yeongjang": {
-            "dong": "영장리",
-            "short": "영장",
-            "total": 0,
-            "inside": 0,
-            "near": 0,
-            "outside": 0,
-            "cases": 0,
-            "zones": 0,
-            "zonesPublic": 0,
-            "zonesRef": 0,
-            "refIn": 0,
-            "refNear": 0
-          },
-          "pj_gisan": {
-            "dong": "기산리",
-            "short": "기산",
-            "total": 0,
-            "inside": 0,
-            "near": 0,
-            "outside": 0,
-            "cases": 0,
-            "zones": 0,
-            "zonesPublic": 0,
-            "zonesRef": 0,
-            "refIn": 0,
-            "refNear": 0
-          },
-          "pj_ballang": {
-            "dong": "발랑리",
-            "short": "발랑",
-            "total": 0,
-            "inside": 0,
-            "near": 0,
-            "outside": 0,
-            "cases": 0,
-            "zones": 0,
-            "zonesPublic": 0,
-            "zonesRef": 0,
-            "refIn": 0,
-            "refNear": 0
-          },
-          "pj_bangchuk": {
-            "dong": "방축리",
-            "short": "방축",
-            "total": 0,
-            "inside": 0,
-            "near": 0,
-            "outside": 0,
-            "cases": 0,
-            "zones": 0,
-            "zonesPublic": 0,
-            "zonesRef": 0,
-            "refIn": 0,
-            "refNear": 0
-          },
-          "pj_dupo": {
-            "dong": "두포리",
-            "short": "두포",
-            "total": 0,
-            "inside": 0,
-            "near": 0,
-            "outside": 0,
-            "cases": 0,
-            "zones": 0,
-            "zonesPublic": 0,
-            "zonesRef": 0,
-            "refIn": 0,
-            "refNear": 0
-          },
-          "pj_yulgok": {
-            "dong": "율곡리",
-            "short": "율곡",
-            "total": 0,
-            "inside": 0,
-            "near": 0,
-            "outside": 0,
-            "cases": 0,
-            "zones": 0,
-            "zonesPublic": 0,
-            "zonesRef": 0,
-            "refIn": 0,
-            "refNear": 0
-          },
-          "pj_masan": {
-            "dong": "마산리",
-            "short": "마산",
-            "total": 0,
-            "inside": 0,
-            "near": 0,
-            "outside": 0,
-            "cases": 0,
-            "zones": 0,
-            "zonesPublic": 0,
-            "zonesRef": 0,
-            "refIn": 0,
-            "refNear": 0
-          },
-          "pj_geumpa": {
-            "dong": "금파리",
-            "short": "금파",
-            "total": 0,
-            "inside": 0,
-            "near": 0,
-            "outside": 0,
-            "cases": 0,
-            "zones": 0,
-            "zonesPublic": 0,
-            "zonesRef": 0,
-            "refIn": 0,
-            "refNear": 0
-          },
-          "pj_nullo": {
-            "dong": "눌노리",
-            "short": "눌노",
-            "total": 0,
-            "inside": 0,
-            "near": 0,
-            "outside": 0,
-            "cases": 0,
-            "zones": 0,
-            "zonesPublic": 0,
-            "zonesRef": 0,
-            "refIn": 0,
-            "refNear": 0
-          },
-          "pj_deokcheon": {
-            "dong": "덕천리",
-            "short": "덕천",
-            "total": 0,
-            "inside": 0,
-            "near": 0,
-            "outside": 0,
-            "cases": 0,
-            "zones": 0,
-            "zonesPublic": 0,
-            "zonesRef": 0,
-            "refIn": 0,
-            "refNear": 0
-          },
-          "pj_jangpa": {
-            "dong": "장파리",
-            "short": "장파",
-            "total": 0,
-            "inside": 0,
-            "near": 0,
-            "outside": 0,
-            "cases": 0,
-            "zones": 0,
-            "zonesPublic": 0,
-            "zonesRef": 0,
-            "refIn": 0,
-            "refNear": 0
-          },
-          "pj_maji": {
-            "dong": "마지리",
-            "short": "마지",
-            "total": 0,
-            "inside": 0,
-            "near": 0,
-            "outside": 0,
-            "cases": 0,
-            "zones": 0,
-            "zonesPublic": 0,
-            "zonesRef": 0,
-            "refIn": 0,
-            "refNear": 0
-          },
-          "pj_sikhyeon": {
-            "dong": "식현리",
-            "short": "식현",
-            "total": 0,
-            "inside": 0,
-            "near": 0,
-            "outside": 0,
-            "cases": 0,
-            "zones": 0,
-            "zonesPublic": 0,
-            "zonesRef": 0,
-            "refIn": 0,
-            "refNear": 0
-          },
-          "pj_mugeon": {
-            "dong": "무건리",
-            "short": "무건",
-            "total": 0,
-            "inside": 0,
-            "near": 0,
-            "outside": 0,
-            "cases": 0,
-            "zones": 0,
-            "zonesPublic": 0,
-            "zonesRef": 0,
-            "refIn": 0,
-            "refNear": 0
-          },
-          "pj_seolma": {
-            "dong": "설마리",
-            "short": "설마",
-            "total": 0,
-            "inside": 0,
-            "near": 0,
-            "outside": 0,
-            "cases": 0,
-            "zones": 0,
-            "zonesPublic": 0,
-            "zonesRef": 0,
-            "refIn": 0,
-            "refNear": 0
-          },
-          "pj_jeogam": {
-            "dong": "적암리",
-            "short": "적암",
-            "total": 0,
-            "inside": 0,
-            "near": 0,
-            "outside": 0,
-            "cases": 0,
-            "zones": 0,
-            "zonesPublic": 0,
-            "zonesRef": 0,
-            "refIn": 0,
-            "refNear": 0
-          },
-          "pj_eoyuji": {
-            "dong": "어유지리",
-            "short": "어유지",
-            "total": 0,
-            "inside": 0,
-            "near": 0,
-            "outside": 0,
-            "cases": 0,
-            "zones": 0,
-            "zonesPublic": 0,
-            "zonesRef": 0,
-            "refIn": 0,
-            "refNear": 0
-          },
-          "pj_janghyeon": {
-            "dong": "장현리",
-            "short": "장현",
-            "total": 0,
-            "inside": 0,
-            "near": 0,
-            "outside": 0,
-            "cases": 0,
-            "zones": 0,
-            "zonesPublic": 0,
-            "zonesRef": 0,
-            "refIn": 0,
-            "refNear": 0
-          },
-          "pj_yulpo": {
-            "dong": "율포리",
-            "short": "율포",
-            "total": 0,
-            "inside": 0,
-            "near": 0,
-            "outside": 0,
-            "cases": 0,
-            "zones": 0,
-            "zonesPublic": 0,
-            "zonesRef": 0,
-            "refIn": 0,
-            "refNear": 0
-          },
-          "pj_gaekhyeon": {
-            "dong": "객현리",
-            "short": "객현",
-            "total": 0,
-            "inside": 0,
-            "near": 0,
-            "outside": 0,
-            "cases": 0,
-            "zones": 0,
-            "zonesPublic": 0,
-            "zonesRef": 0,
-            "refIn": 0,
-            "refNear": 0
-          },
-          "pj_gueup": {
-            "dong": "구읍리",
-            "short": "구읍",
-            "total": 0,
-            "inside": 0,
-            "near": 0,
-            "outside": 0,
-            "cases": 0,
-            "zones": 0,
-            "zonesPublic": 0,
-            "zonesRef": 0,
-            "refIn": 0,
-            "refNear": 0
-          },
-          "pj_gawol": {
-            "dong": "가월리",
-            "short": "가월",
-            "total": 0,
-            "inside": 0,
-            "near": 0,
-            "outside": 0,
-            "cases": 0,
-            "zones": 0,
-            "zonesPublic": 0,
-            "zonesRef": 0,
-            "refIn": 0,
-            "refNear": 0
-          },
-          "pj_juwol": {
-            "dong": "주월리",
-            "short": "주월",
-            "total": 0,
-            "inside": 0,
-            "near": 0,
-            "outside": 0,
-            "cases": 0,
-            "zones": 0,
-            "zonesPublic": 0,
-            "zonesRef": 0,
-            "refIn": 0,
-            "refNear": 0
-          },
-          "pj_duji": {
-            "dong": "두지리",
-            "short": "두지",
-            "total": 0,
-            "inside": 0,
-            "near": 0,
-            "outside": 0,
-            "cases": 0,
-            "zones": 0,
-            "zonesPublic": 0,
-            "zonesRef": 0,
-            "refIn": 0,
-            "refNear": 0
-          },
-          "pj_jajang": {
-            "dong": "자장리",
-            "short": "자장",
-            "total": 0,
-            "inside": 0,
-            "near": 0,
-            "outside": 0,
-            "cases": 0,
-            "zones": 0,
-            "zonesPublic": 0,
-            "zonesRef": 0,
-            "refIn": 0,
-            "refNear": 0
-          },
-          "pj_dapgok": {
-            "dong": "답곡리",
-            "short": "답곡",
-            "total": 0,
-            "inside": 0,
-            "near": 0,
-            "outside": 0,
-            "cases": 0,
-            "zones": 0,
-            "zonesPublic": 0,
-            "zonesRef": 0,
-            "refIn": 0,
-            "refNear": 0
-          },
-          "pj_jangjwa": {
-            "dong": "장좌리",
-            "short": "장좌",
-            "total": 0,
-            "inside": 0,
-            "near": 0,
-            "outside": 0,
-            "cases": 0,
-            "zones": 0,
-            "zonesPublic": 0,
-            "zonesRef": 0,
-            "refIn": 0,
-            "refNear": 0
-          },
-          "pj_josan": {
-            "dong": "조산리",
-            "short": "조산",
-            "total": 0,
-            "inside": 0,
-            "near": 0,
-            "outside": 0,
-            "cases": 0,
-            "zones": 0,
-            "zonesPublic": 0,
-            "zonesRef": 0,
-            "refIn": 0,
-            "refNear": 0
-          },
-          "pj_baegyeon": {
-            "dong": "백연리",
-            "short": "백연",
-            "total": 0,
-            "inside": 0,
-            "near": 0,
-            "outside": 0,
-            "cases": 0,
-            "zones": 0,
-            "zonesPublic": 0,
-            "zonesRef": 0,
-            "refIn": 0,
-            "refNear": 0
-          },
-          "pj_eupnae": {
-            "dong": "읍내리",
-            "short": "읍내",
-            "total": 0,
-            "inside": 0,
-            "near": 0,
-            "outside": 0,
-            "cases": 0,
-            "zones": 0,
-            "zonesPublic": 0,
-            "zonesRef": 0,
-            "refIn": 0,
-            "refNear": 0
-          },
-          "pj_songsan": {
-            "dong": "송산리",
-            "short": "송산",
-            "total": 0,
-            "inside": 0,
-            "near": 0,
-            "outside": 0,
-            "cases": 0,
-            "zones": 0,
-            "zonesPublic": 0,
-            "zonesRef": 0,
-            "refIn": 0,
-            "refNear": 0
-          },
-          "pj_jeomwon": {
-            "dong": "점원리",
-            "short": "점원",
-            "total": 0,
-            "inside": 0,
-            "near": 0,
-            "outside": 0,
-            "cases": 0,
-            "zones": 0,
-            "zonesPublic": 0,
-            "zonesRef": 0,
-            "refIn": 0,
-            "refNear": 0
-          },
-          "pj_bangmok": {
-            "dong": "방목리",
-            "short": "방목",
-            "total": 0,
-            "inside": 0,
-            "near": 0,
-            "outside": 0,
-            "cases": 0,
-            "zones": 0,
-            "zonesPublic": 0,
-            "zonesRef": 0,
-            "refIn": 0,
-            "refNear": 0
-          },
-          "pj_jeongja": {
-            "dong": "정자리",
-            "short": "정자",
-            "total": 0,
-            "inside": 0,
-            "near": 0,
-            "outside": 0,
-            "cases": 0,
-            "zones": 0,
-            "zonesPublic": 0,
-            "zonesRef": 0,
-            "refIn": 0,
-            "refNear": 0
-          },
-          "pj_nosang": {
-            "dong": "노상리",
-            "short": "노상",
-            "total": 0,
-            "inside": 0,
-            "near": 0,
-            "outside": 0,
-            "cases": 0,
-            "zones": 0,
-            "zonesPublic": 0,
-            "zonesRef": 0,
-            "refIn": 0,
-            "refNear": 0
-          },
-          "pj_noha": {
-            "dong": "노하리",
-            "short": "노하",
-            "total": 0,
-            "inside": 0,
-            "near": 0,
-            "outside": 0,
-            "cases": 0,
-            "zones": 0,
-            "zonesPublic": 0,
-            "zonesRef": 0,
-            "refIn": 0,
-            "refNear": 0
-          },
-          "pj_geogok": {
-            "dong": "거곡리",
-            "short": "거곡",
-            "total": 0,
-            "inside": 0,
-            "near": 0,
-            "outside": 0,
-            "cases": 0,
-            "zones": 0,
-            "zonesPublic": 0,
-            "zonesRef": 0,
-            "refIn": 0,
-            "refNear": 0
-          },
-          "pj_dorasan": {
-            "dong": "도라산리",
-            "short": "도라산",
-            "total": 0,
-            "inside": 0,
-            "near": 0,
-            "outside": 0,
-            "cases": 0,
-            "zones": 0,
-            "zonesPublic": 0,
-            "zonesRef": 0,
-            "refIn": 0,
-            "refNear": 0
-          },
-          "pj_seokgot": {
-            "dong": "석곶리",
-            "short": "석곶",
-            "total": 0,
-            "inside": 0,
-            "near": 0,
-            "outside": 0,
-            "cases": 0,
-            "zones": 0,
-            "zonesPublic": 0,
-            "zonesRef": 0,
-            "refIn": 0,
-            "refNear": 0
-          },
-          "pj_gangjeong": {
-            "dong": "강정리",
-            "short": "강정",
-            "total": 0,
-            "inside": 0,
-            "near": 0,
-            "outside": 0,
-            "cases": 0,
-            "zones": 0,
-            "zonesPublic": 0,
-            "zonesRef": 0,
-            "refIn": 0,
-            "refNear": 0
-          },
-          "pj_dongjang": {
-            "dong": "동장리",
-            "short": "동장",
-            "total": 0,
-            "inside": 0,
-            "near": 0,
-            "outside": 0,
-            "cases": 0,
-            "zones": 0,
-            "zonesPublic": 0,
-            "zonesRef": 0,
-            "refIn": 0,
-            "refNear": 0
-          },
-          "pj_jeongdong": {
-            "dong": "정동리",
-            "short": "정동",
-            "total": 0,
-            "inside": 0,
-            "near": 0,
-            "outside": 0,
-            "cases": 0,
-            "zones": 0,
-            "zonesPublic": 0,
-            "zonesRef": 0,
-            "refIn": 0,
-            "refNear": 0
-          },
-          "pj_deoksan": {
-            "dong": "덕산리",
-            "short": "덕산",
-            "total": 0,
-            "inside": 0,
-            "near": 0,
-            "outside": 0,
-            "cases": 0,
-            "zones": 0,
-            "zonesPublic": 0,
-            "zonesRef": 0,
-            "refIn": 0,
-            "refNear": 0
-          },
-          "pj_dongpa": {
-            "dong": "동파리",
-            "short": "동파",
-            "total": 0,
-            "inside": 0,
-            "near": 0,
-            "outside": 0,
-            "cases": 0,
-            "zones": 0,
-            "zonesPublic": 0,
-            "zonesRef": 0,
-            "refIn": 0,
-            "refNear": 0
-          },
-          "pj_yongsan": {
-            "dong": "용산리",
-            "short": "용산",
-            "total": 0,
-            "inside": 0,
-            "near": 0,
-            "outside": 0,
-            "cases": 0,
-            "zones": 0,
-            "zonesPublic": 0,
-            "zonesRef": 0,
-            "refIn": 0,
-            "refNear": 0
-          },
-          "pj_hapo": {
-            "dong": "하포리",
-            "short": "하포",
-            "total": 0,
-            "inside": 0,
-            "near": 0,
-            "outside": 0,
-            "cases": 0,
-            "zones": 0,
-            "zonesPublic": 0,
-            "zonesRef": 0,
-            "refIn": 0,
-            "refNear": 0
-          },
-          "pj_seogok": {
-            "dong": "서곡리",
-            "short": "서곡",
-            "total": 0,
-            "inside": 0,
-            "near": 0,
-            "outside": 0,
-            "cases": 0,
-            "zones": 0,
-            "zonesPublic": 0,
-            "zonesRef": 0,
-            "refIn": 0,
-            "refNear": 0
-          },
-          "pj_cho": {
-            "dong": "초리",
-            "short": "초",
-            "total": 0,
-            "inside": 0,
-            "near": 0,
-            "outside": 0,
-            "cases": 0,
-            "zones": 0,
-            "zonesPublic": 0,
-            "zonesRef": 0,
-            "refIn": 0,
-            "refNear": 0
-          },
-          "pj_geumneung": {
-            "dong": "금릉리",
-            "short": "금릉리",
-            "total": 0,
-            "inside": 0,
-            "near": 0,
-            "outside": 0,
-            "cases": 0,
-            "zones": 0,
-            "zonesPublic": 0,
-            "zonesRef": 0,
-            "refIn": 0,
-            "refNear": 0
-          },
-          "pj_seonjeok": {
-            "dong": "선적리",
-            "short": "선적",
-            "total": 0,
-            "inside": 0,
-            "near": 0,
-            "outside": 0,
-            "cases": 0,
-            "zones": 0,
-            "zonesPublic": 0,
-            "zonesRef": 0,
-            "refIn": 0,
-            "refNear": 0
-          },
-          "pj_eoryong": {
-            "dong": "어룡리",
-            "short": "어룡",
-            "total": 0,
-            "inside": 0,
-            "near": 0,
-            "outside": 0,
-            "cases": 0,
-            "zones": 0,
-            "zonesPublic": 0,
-            "zonesRef": 0,
-            "refIn": 0,
-            "refNear": 0
-          },
           "pj_geumchon": {
             "dong": "금촌동",
             "short": "금촌",
@@ -11183,20 +9123,6 @@
             "refIn": 0,
             "refNear": 0
           },
-          "pj_geumneungdong": {
-            "dong": "금릉동",
-            "short": "금릉",
-            "total": 1,
-            "inside": 0,
-            "near": 0,
-            "outside": 1,
-            "cases": 1,
-            "zones": 1,
-            "zonesPublic": 0,
-            "zonesRef": 1,
-            "refIn": 0,
-            "refNear": 0
-          },
           "pj_adong": {
             "dong": "아동동",
             "short": "아동",
@@ -11208,6 +9134,20 @@
             "zones": 1,
             "zonesPublic": 0,
             "zonesRef": 1,
+            "refIn": 0,
+            "refNear": 0
+          },
+          "pj_yadong": {
+            "dong": "야동동",
+            "short": "야동",
+            "total": 0,
+            "inside": 0,
+            "near": 0,
+            "outside": 0,
+            "cases": 0,
+            "zones": 0,
+            "zonesPublic": 0,
+            "zonesRef": 0,
             "refIn": 0,
             "refNear": 0
           },
@@ -11239,27 +9179,41 @@
             "refIn": 0,
             "refNear": 0
           },
-          "pj_yadong": {
-            "dong": "야동동",
-            "short": "야동",
-            "total": 0,
+          "pj_gyoha": {
+            "dong": "교하동",
+            "short": "교하",
+            "total": 5,
             "inside": 0,
             "near": 0,
-            "outside": 0,
-            "cases": 0,
+            "outside": 5,
+            "cases": 3,
             "zones": 0,
             "zonesPublic": 0,
             "zonesRef": 0,
             "refIn": 0,
             "refNear": 0
           },
-          "pj_gyoha": {
-            "dong": "교하동",
-            "short": "교하",
-            "total": 6,
+          "pj_yadang": {
+            "dong": "야당동",
+            "short": "야당",
+            "total": 63,
             "inside": 0,
             "near": 0,
-            "outside": 6,
+            "outside": 63,
+            "cases": 43,
+            "zones": 0,
+            "zonesPublic": 0,
+            "zonesRef": 0,
+            "refIn": 0,
+            "refNear": 0
+          },
+          "pj_dayul": {
+            "dong": "다율동",
+            "short": "다율",
+            "total": 8,
+            "inside": 0,
+            "near": 0,
+            "outside": 8,
             "cases": 4,
             "zones": 0,
             "zonesPublic": 0,
@@ -11267,14 +9221,28 @@
             "refIn": 0,
             "refNear": 0
           },
-          "pj_munbal": {
-            "dong": "문발동",
-            "short": "문발",
-            "total": 14,
+          "pj_odo": {
+            "dong": "오도동",
+            "short": "오도",
+            "total": 17,
             "inside": 0,
             "near": 0,
-            "outside": 14,
-            "cases": 3,
+            "outside": 17,
+            "cases": 2,
+            "zones": 0,
+            "zonesPublic": 0,
+            "zonesRef": 0,
+            "refIn": 0,
+            "refNear": 0
+          },
+          "pj_sangjiseok": {
+            "dong": "상지석동",
+            "short": "상지석",
+            "total": 10,
+            "inside": 0,
+            "near": 0,
+            "outside": 10,
+            "cases": 9,
             "zones": 0,
             "zonesPublic": 0,
             "zonesRef": 0,
@@ -11295,9 +9263,51 @@
             "refIn": 0,
             "refNear": 0
           },
-          "pj_seopae": {
-            "dong": "서패동",
-            "short": "서패",
+          "pj_dongpae": {
+            "dong": "동패동",
+            "short": "동패",
+            "total": 17,
+            "inside": 0,
+            "near": 0,
+            "outside": 17,
+            "cases": 11,
+            "zones": 0,
+            "zonesPublic": 0,
+            "zonesRef": 0,
+            "refIn": 0,
+            "refNear": 0
+          },
+          "pj_dangha": {
+            "dong": "당하동",
+            "short": "당하",
+            "total": 6,
+            "inside": 0,
+            "near": 0,
+            "outside": 6,
+            "cases": 3,
+            "zones": 0,
+            "zonesPublic": 0,
+            "zonesRef": 0,
+            "refIn": 0,
+            "refNear": 0
+          },
+          "pj_munbal": {
+            "dong": "문발동",
+            "short": "문발",
+            "total": 14,
+            "inside": 0,
+            "near": 0,
+            "outside": 14,
+            "cases": 3,
+            "zones": 0,
+            "zonesPublic": 0,
+            "zonesRef": 0,
+            "refIn": 0,
+            "refNear": 0
+          },
+          "pj_songchon": {
+            "dong": "송촌동",
+            "short": "송촌",
             "total": 0,
             "inside": 0,
             "near": 0,
@@ -11309,9 +9319,37 @@
             "refIn": 0,
             "refNear": 0
           },
-          "pj_songchon": {
-            "dong": "송촌동",
-            "short": "송촌",
+          "pj_mokdong": {
+            "dong": "목동동",
+            "short": "목동",
+            "total": 12,
+            "inside": 0,
+            "near": 0,
+            "outside": 12,
+            "cases": 9,
+            "zones": 0,
+            "zonesPublic": 0,
+            "zonesRef": 0,
+            "refIn": 0,
+            "refNear": 0
+          },
+          "pj_hajiseok": {
+            "dong": "하지석동",
+            "short": "하지석",
+            "total": 3,
+            "inside": 0,
+            "near": 0,
+            "outside": 3,
+            "cases": 1,
+            "zones": 0,
+            "zonesPublic": 0,
+            "zonesRef": 0,
+            "refIn": 0,
+            "refNear": 0
+          },
+          "pj_seopae": {
+            "dong": "서패동",
+            "short": "서패",
             "total": 0,
             "inside": 0,
             "near": 0,
@@ -11351,104 +9389,6 @@
             "refIn": 0,
             "refNear": 0
           },
-          "pj_odo": {
-            "dong": "오도동",
-            "short": "오도",
-            "total": 17,
-            "inside": 0,
-            "near": 0,
-            "outside": 17,
-            "cases": 2,
-            "zones": 0,
-            "zonesPublic": 0,
-            "zonesRef": 0,
-            "refIn": 0,
-            "refNear": 0
-          },
-          "pj_dayul": {
-            "dong": "다율동",
-            "short": "다율",
-            "total": 8,
-            "inside": 0,
-            "near": 0,
-            "outside": 8,
-            "cases": 4,
-            "zones": 0,
-            "zonesPublic": 0,
-            "zonesRef": 0,
-            "refIn": 0,
-            "refNear": 0
-          },
-          "pj_dangha": {
-            "dong": "당하동",
-            "short": "당하",
-            "total": 6,
-            "inside": 0,
-            "near": 0,
-            "outside": 6,
-            "cases": 3,
-            "zones": 0,
-            "zonesPublic": 0,
-            "zonesRef": 0,
-            "refIn": 0,
-            "refNear": 0
-          },
-          "pj_dongpae": {
-            "dong": "동패동",
-            "short": "동패",
-            "total": 17,
-            "inside": 0,
-            "near": 0,
-            "outside": 17,
-            "cases": 11,
-            "zones": 0,
-            "zonesPublic": 0,
-            "zonesRef": 0,
-            "refIn": 0,
-            "refNear": 0
-          },
-          "pj_mokdong": {
-            "dong": "목동동",
-            "short": "목동",
-            "total": 12,
-            "inside": 0,
-            "near": 0,
-            "outside": 12,
-            "cases": 9,
-            "zones": 0,
-            "zonesPublic": 0,
-            "zonesRef": 0,
-            "refIn": 0,
-            "refNear": 0
-          },
-          "pj_hajiseok": {
-            "dong": "하지석동",
-            "short": "하지석",
-            "total": 3,
-            "inside": 0,
-            "near": 0,
-            "outside": 3,
-            "cases": 1,
-            "zones": 0,
-            "zonesPublic": 0,
-            "zonesRef": 0,
-            "refIn": 0,
-            "refNear": 0
-          },
-          "pj_sangjiseok": {
-            "dong": "상지석동",
-            "short": "상지석",
-            "total": 10,
-            "inside": 0,
-            "near": 0,
-            "outside": 10,
-            "cases": 9,
-            "zones": 0,
-            "zonesPublic": 0,
-            "zonesRef": 0,
-            "refIn": 0,
-            "refNear": 0
-          },
           "pj_wadong": {
             "dong": "와동동",
             "short": "와동",
@@ -11463,14 +9403,196 @@
             "refIn": 0,
             "refNear": 0
           },
-          "pj_yadang": {
-            "dong": "야당동",
-            "short": "야당",
-            "total": 62,
+          "pj_geumneungdong": {
+            "dong": "금릉동",
+            "short": "금릉",
+            "total": 1,
             "inside": 0,
             "near": 0,
-            "outside": 62,
-            "cases": 43,
+            "outside": 1,
+            "cases": 1,
+            "zones": 1,
+            "zonesPublic": 0,
+            "zonesRef": 1,
+            "refIn": 0,
+            "refNear": 0
+          },
+          "pj_munsan": {
+            "dong": "문산읍",
+            "short": "문산",
+            "total": 0,
+            "inside": 0,
+            "near": 0,
+            "outside": 0,
+            "cases": 0,
+            "zones": 4,
+            "zonesPublic": 2,
+            "zonesRef": 2,
+            "refIn": 0,
+            "refNear": 0
+          },
+          "pj_paju": {
+            "dong": "파주읍",
+            "short": "파주",
+            "total": 0,
+            "inside": 0,
+            "near": 0,
+            "outside": 0,
+            "cases": 0,
+            "zones": 0,
+            "zonesPublic": 0,
+            "zonesRef": 0,
+            "refIn": 0,
+            "refNear": 0
+          },
+          "pj_beobwon": {
+            "dong": "법원읍",
+            "short": "법원",
+            "total": 0,
+            "inside": 0,
+            "near": 0,
+            "outside": 0,
+            "cases": 0,
+            "zones": 0,
+            "zonesPublic": 0,
+            "zonesRef": 0,
+            "refIn": 0,
+            "refNear": 0
+          },
+          "pj_jori": {
+            "dong": "조리읍",
+            "short": "조리",
+            "total": 0,
+            "inside": 0,
+            "near": 0,
+            "outside": 0,
+            "cases": 0,
+            "zones": 0,
+            "zonesPublic": 0,
+            "zonesRef": 0,
+            "refIn": 0,
+            "refNear": 0
+          },
+          "pj_wollong": {
+            "dong": "월롱면",
+            "short": "월롱",
+            "total": 0,
+            "inside": 0,
+            "near": 0,
+            "outside": 0,
+            "cases": 0,
+            "zones": 0,
+            "zonesPublic": 0,
+            "zonesRef": 0,
+            "refIn": 0,
+            "refNear": 0
+          },
+          "pj_tanhyeon": {
+            "dong": "탄현면",
+            "short": "탄현",
+            "total": 0,
+            "inside": 0,
+            "near": 0,
+            "outside": 0,
+            "cases": 0,
+            "zones": 0,
+            "zonesPublic": 0,
+            "zonesRef": 0,
+            "refIn": 0,
+            "refNear": 0
+          },
+          "pj_gwangtan": {
+            "dong": "광탄면",
+            "short": "광탄",
+            "total": 0,
+            "inside": 0,
+            "near": 0,
+            "outside": 0,
+            "cases": 0,
+            "zones": 0,
+            "zonesPublic": 0,
+            "zonesRef": 0,
+            "refIn": 0,
+            "refNear": 0
+          },
+          "pj_papyeong": {
+            "dong": "파평면",
+            "short": "파평",
+            "total": 0,
+            "inside": 0,
+            "near": 0,
+            "outside": 0,
+            "cases": 0,
+            "zones": 0,
+            "zonesPublic": 0,
+            "zonesRef": 0,
+            "refIn": 0,
+            "refNear": 0
+          },
+          "pj_jeokseong": {
+            "dong": "적성면",
+            "short": "적성",
+            "total": 0,
+            "inside": 0,
+            "near": 0,
+            "outside": 0,
+            "cases": 0,
+            "zones": 0,
+            "zonesPublic": 0,
+            "zonesRef": 0,
+            "refIn": 0,
+            "refNear": 0
+          },
+          "pj_gunnae": {
+            "dong": "군내면",
+            "short": "군내",
+            "total": 0,
+            "inside": 0,
+            "near": 0,
+            "outside": 0,
+            "cases": 0,
+            "zones": 0,
+            "zonesPublic": 0,
+            "zonesRef": 0,
+            "refIn": 0,
+            "refNear": 0
+          },
+          "pj_jangdan": {
+            "dong": "장단면",
+            "short": "장단",
+            "total": 0,
+            "inside": 0,
+            "near": 0,
+            "outside": 0,
+            "cases": 0,
+            "zones": 0,
+            "zonesPublic": 0,
+            "zonesRef": 0,
+            "refIn": 0,
+            "refNear": 0
+          },
+          "pj_jindong": {
+            "dong": "진동면",
+            "short": "진동",
+            "total": 0,
+            "inside": 0,
+            "near": 0,
+            "outside": 0,
+            "cases": 0,
+            "zones": 0,
+            "zonesPublic": 0,
+            "zonesRef": 0,
+            "refIn": 0,
+            "refNear": 0
+          },
+          "pj_jinseo": {
+            "dong": "진서면",
+            "short": "진서",
+            "total": 0,
+            "inside": 0,
+            "near": 0,
+            "outside": 0,
+            "cases": 0,
             "zones": 0,
             "zonesPublic": 0,
             "zonesRef": 0,
