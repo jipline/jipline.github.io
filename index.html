@@ -1145,7 +1145,7 @@ main{flex:1; display:grid; grid-template-columns:minmax(0,1fr) 400px; min-height
   }
 
   // ---------- header / region selects / legend ----------
-  function guMetroKey(gu){ return (gu.region && gu.region.indexOf('경기') >= 0) ? 'gyeonggi' : 'seoul'; }
+  function guMetroKey(gu){ return (gu.region && gu.region.indexOf('경기') >= 0) ? 'gyeonggi' : ((gu.region && gu.region.indexOf('인천') >= 0) ? 'incheon' : 'seoul'); }
 
   function buildHeader(){
     var totItems = 0, totInside = 0, totZones = 0, totPub = 0, totRef = 0;
