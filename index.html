@@ -337,6 +337,86 @@ main{flex:1; display:grid; grid-template-columns:minmax(0,1fr) 400px; min-height
 .aiwarn{font-size:11px; color:#7C2D12; background:#FFF7ED; border-radius:5px; padding:3px 6px; margin-top:3px; line-height:1.4;}
 .pclose{font-size:10.5px; color:#94A3B8; margin-top:4px;}
 
+/* ---------- item summary bar (popup top) ---------- */
+.sumbar{margin:0 0 6px; padding:7px 8px 6px; background:#F8FAFC; border:1px solid #E2E8F0; border-radius:9px;}
+.sumtop{display:flex; align-items:center; gap:5px; flex-wrap:wrap; margin-bottom:4px;}
+.ddbadge{display:inline-block; font-size:11px; font-weight:800; padding:2px 7px; border-radius:6px; background:#E0F2FE; color:#075985; border:1px solid #7DD3FC; line-height:1.2; white-space:nowrap;}
+.ddbadge.soon{background:#FFE4E6; color:#BE123C; border-color:#FDA4AF;}
+.ddbadge.today{background:#E11D48; color:#fff; border-color:#E11D48;}
+.ddbadge.done{background:#F1F5F9; color:#64748B; border-color:#CBD5E1;}
+.dddate{font-size:10.5px; color:#475569; font-weight:700;}
+.sumbar-lbl{display:flex; align-items:baseline; justify-content:space-between; gap:6px; font-size:11px; font-weight:800; color:#334155;}
+.sumbar-lbl b{font-size:15px; font-weight:800; color:#BE123C; letter-spacing:-.2px;}
+.sumbar-track{position:relative; height:9px; margin:3px 0 4px; border-radius:999px; background:#E2E8F0; overflow:hidden;}
+.sumbar-fill{height:100%; border-radius:999px; background:linear-gradient(90deg,#F59E0B,#E11D48); min-width:2px;}
+.sumbar-foot{display:flex; flex-wrap:wrap; gap:1px 6px; font-size:10.5px; color:#64748B; line-height:1.35;}
+.sumbar-foot b{color:#0F172A; font-weight:800;}
+.sumbar-foot .yc{font-weight:800; color:#92400E; background:#FEF3C7; border-radius:4px; padding:0 4px;}
+.sumbar-none{font-size:11px; font-weight:700; color:#64748B; padding:2px 0;}
+.sumtags{display:flex; flex-wrap:wrap; gap:3px; margin-top:4px;}
+.sumbadge{display:inline-block; font-size:10px; font-weight:800; padding:1px 5px; border-radius:5px; line-height:1.45; white-space:nowrap;}
+.sumbadge.in{background:#FFE4E6; color:#BE123C; border:1px solid #FDA4AF;}
+.sumbadge.near{background:#FEF3C7; color:#92400E; border:1px solid #FCD34D;}
+.sumbadge.tag{background:#FEF3C7; color:#92400E; border:1px solid #FCD34D;}
+.sumbadge.tag.hug{background:#FDE68A; border-color:#F59E0B; color:#78350F;}
+.aiq-btn{display:block; width:100%; margin-top:7px; padding:8px 10px; border:none; border-radius:9px; background:#16243D; color:#fff; font-family:inherit; font-weight:800; font-size:12.5px; line-height:1.25; cursor:pointer; box-shadow:0 1px 4px rgba(15,23,42,.18);}
+.aiq-btn:hover{background:#24385C;}
+.aiq-btn:focus-visible{outline:2px solid #2563EB; outline-offset:2px;}
+
+/* ---------- inquiry modal (jipline.kr 내 상담 신청) ---------- */
+#inqOverlay{position:fixed; inset:0; z-index:3000; background:rgba(15,23,42,.58); display:flex; align-items:center; justify-content:center; padding:16px; -webkit-backdrop-filter:blur(2px); backdrop-filter:blur(2px);}
+#inqOverlay[hidden]{display:none;}
+.inq-card{width:min(560px,100%); max-height:calc(100dvh - 32px); display:flex; flex-direction:column; background:#fff; border-radius:16px; box-shadow:0 18px 50px rgba(15,23,42,.40); overflow:hidden;}
+.inq-head{flex:none; display:flex; align-items:flex-start; gap:10px; padding:14px 16px 12px; border-bottom:1px solid #E2E8F0; background:#F8FAFC;}
+.inq-title{font-size:17px; font-weight:800; color:#16243D; letter-spacing:-.3px; line-height:1.3;}
+.inq-sub{font-size:11.5px; color:#64748B; margin-top:3px; line-height:1.4;}
+.inq-x{flex:none; width:32px; height:32px; border:none; border-radius:50%; background:#E2E8F0; color:#475569; font-size:15px; font-weight:800; cursor:pointer; font-family:inherit; display:flex; align-items:center; justify-content:center;}
+.inq-x:hover{background:#CBD5E1;}
+.inq-body{flex:1 1 auto; overflow-y:auto; -webkit-overflow-scrolling:touch; overscroll-behavior:contain; padding:12px 16px 16px;}
+.inq-auto{margin:0 0 12px; padding:9px 11px; background:#F1F5F9; border:1px solid #CBD5E1; border-radius:10px;}
+.inq-auto-h{display:flex; align-items:center; justify-content:space-between; gap:6px; font-size:11px; font-weight:800; color:#475569; margin-bottom:5px;}
+.inq-auto-h .ro{flex:none; font-size:10px; font-weight:700; color:#64748B; background:#E2E8F0; border-radius:4px; padding:1px 5px;}
+.inq-auto-row{display:flex; gap:8px; font-size:12px; line-height:1.5; padding:1px 0;}
+.inq-auto-row .k{flex:none; width:86px; color:#64748B; font-weight:800; font-size:11px;}
+.inq-auto-row .v{min-width:0; flex:1; color:#0F172A; font-weight:700; word-break:keep-all; overflow-wrap:anywhere;}
+.inq-field, .inq-consent{margin-top:11px;}
+.inq-field > label, .inq-field > .inq-label{display:block; font-size:12.5px; font-weight:800; color:#1E293B; margin-bottom:5px;}
+.req{font-size:10px; font-weight:800; color:#BE123C; background:#FFE4E6; border-radius:4px; padding:1px 4px; margin-left:4px; vertical-align:1px;}
+.opt{font-size:10px; font-weight:700; color:#64748B; margin-left:4px;}
+.iqchips{display:flex; flex-wrap:wrap; gap:6px;}
+.iqchip{position:relative; display:inline-flex; cursor:pointer; user-select:none;}
+.iqchip input{position:absolute; opacity:0; width:1px; height:1px;}
+.iqchip span{display:inline-block; padding:7px 11px; border:1.5px solid #CBD5E1; border-radius:999px; font-size:12.5px; font-weight:700; color:#334155; background:#fff; line-height:1.2;}
+.iqchip input:checked + span{background:#16243D; border-color:#16243D; color:#fff;}
+.iqchip input:focus-visible + span{outline:2px solid #2563EB; outline-offset:2px;}
+.inq-input, .inq-textarea{width:100%; border:1.5px solid #CBD5E1; border-radius:9px; padding:9px 11px; font-family:inherit; font-size:14px; color:#0F172A; background:#fff; line-height:1.35; -webkit-appearance:none;}
+.inq-input:focus, .inq-textarea:focus{outline:none; border-color:#2563EB; box-shadow:0 0 0 3px rgba(37,99,235,.15);}
+.inq-textarea{min-height:70px; resize:vertical;}
+.inq-field.err .inq-input, .inq-field.err .inq-textarea{border-color:#E11D48;}
+.inq-err{display:none; margin:4px 0 0; font-size:11.5px; font-weight:700; color:#BE123C;}
+.inq-field.err .inq-err, .inq-consent.err .inq-err{display:block;}
+.iqconsent{display:flex; align-items:flex-start; gap:8px; cursor:pointer; font-size:12.5px; font-weight:800; color:#1E293B; line-height:1.4;}
+.iqconsent input{flex:none; width:18px; height:18px; margin:1px 0 0; accent-color:#16243D;}
+.inq-consent.err .iqconsent{color:#BE123C;}
+.inq-consent.err .iqconsent input{outline:2px solid #E11D48; outline-offset:1px;}
+.inq-privacy{margin-top:6px; padding:9px 11px; background:#F8FAFC; border:1px solid #E2E8F0; border-radius:9px; font-size:11.5px; color:#475569; line-height:1.55;}
+.inq-privacy p{margin:0;}
+.inq-privacy b{color:#1E293B; font-weight:800;}
+.inq-privacy .key{color:#BE123C; font-weight:800;}
+.inq-privacy .fine{color:#64748B; font-size:10.5px; margin-top:3px;}
+.inq-note{font-size:10.5px; color:#64748B; line-height:1.45; margin:9px 0 0;}
+.inq-formerr{margin-top:10px; padding:8px 10px; border-radius:8px; background:#FFF1F2; border:1px solid #FDA4AF; color:#9F1239; font-size:12px; font-weight:700; line-height:1.45;}
+.inq-formerr[hidden]{display:none;}
+.inq-submit{display:block; width:100%; margin-top:12px; padding:12px 14px; border:none; border-radius:11px; background:#16243D; color:#fff; font-family:inherit; font-size:15px; font-weight:800; cursor:pointer; line-height:1.25;}
+.inq-submit:hover{background:#24385C;}
+.inq-submit:disabled{opacity:.6; cursor:default;}
+.inq-success{padding:16px 6px 8px; text-align:center;}
+.inq-success[hidden]{display:none;}
+.inq-success .ico{width:52px; height:52px; margin:0 auto 10px; border-radius:50%; background:#DCFCE7; color:#15803D; display:flex; align-items:center; justify-content:center; font-size:26px; font-weight:800;}
+.inq-success .t{font-size:17px; font-weight:800; color:#16243D;}
+.inq-success .m{margin-top:6px; font-size:12.5px; color:#475569; line-height:1.55;}
+.inq-success .inq-submit{margin-top:16px;}
+
 /* ---------- paged list / toast / boot spinner / locate button ---------- */
 .more-btn{
   display:block; width:calc(100% - 24px); margin:10px 12px 12px; padding:10px 12px; border:1.5px solid #CBD5E1; border-radius:10px;
@@ -381,6 +461,12 @@ main{flex:1; display:grid; grid-template-columns:minmax(0,1fr) 400px; min-height
 
 /* ---------- mobile: 한 화면(지도 55% + 목록) ---------- */
 @media (max-width: 900px){
+  #inqOverlay{padding:8px; align-items:flex-end;}
+  .inq-card{width:100%; max-height:calc(100dvh - 16px); border-radius:16px 16px 12px 12px;}
+  .inq-head{padding:12px 14px 10px;}
+  .inq-title{font-size:16px;}
+  .inq-body{padding:10px 14px 14px;}
+  .inq-auto-row .k{width:78px;}
   html,body{height:100%;}
   body{height:100vh; height:100dvh; display:flex; flex-direction:column; overflow:hidden;}
   header#top{flex:none; padding:4px 10px 5px; gap:3px; display:flex; flex-direction:column; align-items:stretch;}
@@ -532,6 +618,69 @@ main{flex:1; display:grid; grid-template-columns:minmax(0,1fr) 400px; min-height
     <div class="disc"><span class="disc-full">⚠️ 참고용 정보입니다. 실제 입찰 전 반드시 법원 원문 매각공고·매각물건명세서·현황조사서·등기부등본을 직접 확인하세요.</span><span class="disc-short">⚠️ 참고용 · 입찰 전 법원 원문 공고·명세서·등기부 직접 확인</span></div>
   </aside>
 </main>
+<!-- 집라인 상담·대출 문의 모달 (jipline.kr 화면 안에서 열림 · FormSubmit AJAX → cjam2@naver.com) -->
+<div id="inqOverlay" hidden>
+  <div class="inq-card" role="dialog" aria-modal="true" aria-labelledby="inqTitle">
+    <div class="inq-head">
+      <div>
+        <div class="inq-title" id="inqTitle">💬 권리·입찰 / 대출 문의</div>
+        <div class="inq-sub">집라인에서 선택한 경매 물건 정보가 함께 전달됩니다.</div>
+      </div>
+      <button type="button" class="inq-x" id="inqClose" aria-label="닫기">✕</button>
+    </div>
+    <div class="inq-body">
+      <div class="inq-auto" id="inqAuto" aria-label="선택한 경매 물건 정보"></div>
+      <form id="inqForm" novalidate>
+        <div class="inq-field" id="inqF-type" role="group" aria-labelledby="inqTypeLbl">
+          <span class="inq-label" id="inqTypeLbl">문의 유형<span class="req">필수</span><span class="opt">복수 선택 가능</span></span>
+          <div class="iqchips" id="inqTypes">
+            <label class="iqchip"><input type="checkbox" value="권리·입찰 상담"><span>권리·입찰 상담</span></label>
+            <label class="iqchip"><input type="checkbox" value="경락잔금 대출"><span>경락잔금 대출</span></label>
+            <label class="iqchip"><input type="checkbox" value="정비구역 매물"><span>정비구역 매물</span></label>
+            <label class="iqchip"><input type="checkbox" value="기타"><span>기타</span></label>
+          </div>
+          <p class="inq-err">문의 유형을 하나 이상 선택해 주세요.</p>
+        </div>
+        <div class="inq-field" id="inqF-name">
+          <label for="inqName">이름<span class="req">필수</span></label>
+          <input class="inq-input" id="inqName" name="name" type="text" autocomplete="name" placeholder="예: 홍길동" maxlength="30">
+          <p class="inq-err">이름을 입력해 주세요.</p>
+        </div>
+        <div class="inq-field" id="inqF-phone">
+          <label for="inqPhone">연락처<span class="req">필수</span></label>
+          <input class="inq-input" id="inqPhone" name="phone" type="tel" inputmode="tel" autocomplete="tel" placeholder="예: 010-1234-5678" maxlength="20">
+          <p class="inq-err">연락처를 정확히 입력해 주세요. (예: 010-1234-5678)</p>
+        </div>
+        <div class="inq-field" id="inqF-memo">
+          <label for="inqMemo">간단 메모<span class="opt">선택</span></label>
+          <textarea class="inq-textarea" id="inqMemo" name="memo" maxlength="500" placeholder="궁금하신 내용을 간단히 적어 주세요. (선택)"></textarea>
+        </div>
+        <div class="inq-consent" id="inqF-consent">
+          <label class="iqconsent" for="inqConsent">
+            <input type="checkbox" id="inqConsent">
+            <span>개인정보 수집·이용에 동의합니다<span class="req">필수</span></span>
+          </label>
+          <div class="inq-privacy">
+            <p><b>수집 항목</b> 이름, 연락처, 문의 내용, 선택한 경매 물건 정보</p>
+            <p><b>이용 목적</b> 경매·대출·정비구역 상담 응대</p>
+            <p><b>보유·이용 기간</b> <span class="key">상담 완료 후 3년 (삭제 요청 시 즉시 파기)</span></p>
+            <p class="fine">동의를 거부할 권리가 있으며, 거부 시 상담 신청이 제한됩니다.</p>
+          </div>
+          <p class="inq-err">개인정보 수집·이용에 동의해 주세요.</p>
+        </div>
+        <div class="inq-formerr" id="inqFormErr" role="alert" hidden></div>
+        <button type="submit" class="inq-submit" id="inqSubmit">상담 신청 보내기</button>
+        <p class="inq-note">※ 집라인의 경매 정보는 참고용 지표이며, 권리분석·매수 여부를 단정하지 않습니다. 실제 입찰 전 법원 원문 공고·매각물건명세서·등기부등본을 확인해 주세요.</p>
+      </form>
+      <div class="inq-success" id="inqSuccess" hidden>
+        <div class="ico" aria-hidden="true">✓</div>
+        <div class="t">상담 신청이 접수되었습니다</div>
+        <div class="m">남겨 주신 연락처로 확인 후 연락드립니다.<br>감사합니다.</div>
+        <button type="button" class="inq-submit" id="inqDone">닫기</button>
+      </div>
+    </div>
+  </div>
+</div>
 <div id="srcbar"><div class="srcline"><span id="srcShort">출처: 대법원 법원경매정보(2026-12-25) · 서울시 서울플랜+ · 국토교통부 브이월드(CC BY-NC-ND) · © Kakao · 참고용(법적 효력 없음)</span><button type="button" id="srcMoreBtn" aria-expanded="false" aria-controls="srcFull">출처 안내</button></div><div id="srcFull" hidden><div id="srcFullText">출처: 대법원 법원경매정보(courtauction.go.kr) 매각예정물건 2026-12-25 조회 · 구역 경계: 서울시 서울플랜+ 도시계획사업 공간정보 OA-22712(2026.09)(양천·강서·은평·서대문·마포·영등포·구로·금천·관악·동작·서초·강남·송파·강동·도봉·강북·성북) · 부천시 정비구역 경계: 국토교통부 브이월드 연속주제 정비구역(2026.12 기준) 16곳(실제 구역 경계, CC BY-NC-ND) · 나머지 181곳은 부천시 정비사업 통합 홈페이지 표로보기·고시 기반 위치 참고 원(판정 제외) · 배경지도 © Kakao (카카오맵) · 경계 미공개 263곳은 위치 참고 원(판정 제외) · 참고용(법적 효력 없음)</div><div id="installGuide" class="install-guide" hidden><div><b>📲 홈 화면에 추가</b> · iPhone·iPad Safari는 공유 → <b>홈 화면에 추가</b>, Android Chrome은 메뉴 ⋮ → <b>홈 화면에 추가</b></div><div><b>🔖 북마크(Ctrl+D)</b> · PC에서 <b>Ctrl+D</b>(Mac <b>⌘+D</b>)로 즐겨찾기에 저장</div><div><b>🏠 시작페이지 설정</b> · 브라우저 설정의 <b>시작페이지</b>에 이 주소를 지정하면 열 때마다 바로 열립니다</div></div></div></div>
 
 <script src="regions.js"></script>
@@ -626,6 +775,236 @@ main{flex:1; display:grid; grid-template-columns:minmax(0,1fr) 400px; min-height
   function dow(s){ var d = new Date(+s.slice(0,4), +s.slice(4,6)-1, +s.slice(6,8)); return '일월화수목금토'.charAt(d.getDay()); }
   function hhmm(h){ return h ? (h.slice(0,2)+':'+h.slice(2,4)) : ''; }
   function yuchalTxt(y){ return (Number(y) === 0) ? '신건' : ('유찰 ' + y + '회'); }
+
+  // ---------- 물건 핵심 요약 바 (감정가 대비 최저가 막대 · D-day · 핵심 태그) ----------
+  function ymdValid(s){
+    s = String(s || '');
+    if(!/^\d{8}$/.test(s)) return false;
+    var y = +s.slice(0,4), m = +s.slice(4,6), d = +s.slice(6,8);
+    if(y < 1900 || m < 1 || m > 12 || d < 1 || d > 31) return false;
+    var dt = new Date(Date.UTC(y, m-1, d));
+    return dt.getUTCFullYear() === y && dt.getUTCMonth() === m-1 && dt.getUTCDate() === d;
+  }
+  function ddayInfo(ymdStr){
+    var s = String(ymdStr || '');
+    if(!ymdValid(s)) return null;
+    var y = +s.slice(0,4), m = +s.slice(4,6), d = +s.slice(6,8);
+    var target = Date.UTC(y, m-1, d);
+    var now = new Date();
+    var k = new Date(now.getTime() + 9*3600*1000);   // KST 오늘
+    var today = Date.UTC(k.getUTCFullYear(), k.getUTCMonth(), k.getUTCDate());
+    var diff = Math.round((target - today) / 86400000);
+    if(!isFinite(diff)) return null;
+    if(diff < 0) return {days: diff, label: '종료', cls: 'done'};
+    if(diff === 0) return {days: 0, label: '오늘', cls: 'today'};
+    return {days: diff, label: 'D-' + diff, cls: diff <= 3 ? 'soon' : ''};
+  }
+  function pricePct(it){
+    var gv = Number(it && it.gameval), mp = Number(it && it.minPrice);
+    if(!isFinite(gv) || !isFinite(mp) || gv <= 0 || mp <= 0) return null;
+    var r = Number(it && it.rate);
+    var pct = (isFinite(r) && r > 0) ? Math.round(r) : Math.round(mp / gv * 100);
+    if(!isFinite(pct) || pct < 0) return null;
+    if(pct > 999) pct = 999;
+    return {pct: pct, width: Math.max(0, Math.min(100, pct)), gv: gv, mp: mp};
+  }
+  function statusPlain(it){
+    if(it.status === 'inside'){
+      var z = zoneById[it.zoneId];
+      return '구역 안' + (z ? ' · ' + (z.key || z.name) : '');
+    }
+    if(it.status === 'near'){
+      var nz = zoneById[it.nearId];
+      return '구역 밖 · 경계 인접' + (nz ? ' (' + (nz.key || nz.name) + ' 약 ' + Math.round(it.nearDist) + 'm)' : '');
+    }
+    return '구역 밖';
+  }
+  function sumTagsHtml(it){
+    var h = '';
+    if(it.status === 'inside' || it.status === 'near'){
+      var z = zoneById[it.status === 'inside' ? it.zoneId : it.nearId];
+      var ztxt = z ? (' · ' + esc(z.key || z.name)) : '';
+      h += '<span class="sumbadge ' + (it.status === 'inside' ? 'in' : 'near') + '">' + (it.status === 'inside' ? '🔴 구역 안' + ztxt : '인접' + ztxt + ' ' + Math.round(it.nearDist) + 'm') + '</span>';
+    }
+    var ts = it.specialTags || [];
+    for(var i=0;i<ts.length;i++){
+      var t = ts[i];
+      h += '<span class="sumbadge tag' + (t === 'HUG' ? ' hug' : '') + '">' + esc(t === 'HUG' ? '⭐ HUG' : t) + '</span>';
+    }
+    return h;
+  }
+  function sumBarHtml(it){
+    var dateOk = ymdValid(it.maeGiil);
+    var dd = ddayInfo(it.maeGiil);
+    var h = '<div class="sumbar">';
+    if(dd || dateOk){
+      h += '<div class="sumtop">'
+        + (dd ? '<span class="ddbadge ' + dd.cls + '" title="매각기일 기준 · 한국 시간(KST)">' + dd.label + '</span>' : '')
+        + (dateOk ? '<span class="dddate">매각 ' + ymd(String(it.maeGiil)) + ' (' + dow(String(it.maeGiil)) + ')' + (it.maeHh ? ' ' + hhmm(String(it.maeHh)) : '') + '</span>' : '')
+        + '</div>';
+    }
+    var p = pricePct(it);
+    if(p){
+      h += '<div class="sumbar-lbl"><span>감정가 대비 최저가</span><b>' + p.pct + '%</b></div>'
+        + '<div class="sumbar-track" role="img" aria-label="감정가 ' + comma(p.gv) + '원 대비 최저가 ' + comma(p.mp) + '원, ' + p.pct + '퍼센트"><div class="sumbar-fill" style="width:' + p.width + '%"></div></div>'
+        + '<div class="sumbar-foot"><span>감정가 <b>' + won(p.gv) + '</b></span><span>→ 최저가 <b>' + won(p.mp) + '</b> (' + p.pct + '%)</span><span class="yc">' + yuchalTxt(yuchalVal(it)) + '</span></div>';
+    } else {
+      h += '<div class="sumbar-none">감정가 정보 없음</div>';
+    }
+    var tags = sumTagsHtml(it);
+    if(tags) h += '<div class="sumtags">' + tags + '</div>';
+    h += '</div>';
+    return h;
+  }
+
+  // ---------- 집라인 상담·대출 문의 모달 (FormSubmit AJAX → cjam2@naver.com) ----------
+  var INQ_MAIL = 'cjam2@naver.com';
+  var inqItem = null, inqBusy = false, inqLastFocus = null;
+  function inq$(id){ return document.getElementById(id); }
+  function inqAutoHtml(it){
+    var p = pricePct(it);
+    var priceTxt = p ? ('감정가 ' + won(p.gv) + ' / 최저가 ' + won(p.mp) + ' (' + p.pct + '%)') : '감정가 정보 없음';
+    var dateOk = ymdValid(it.maeGiil);
+    var maeTxt = dateOk ? (ymd(String(it.maeGiil)) + ' (' + dow(String(it.maeGiil)) + ')' + (it.maeHh ? ' ' + hhmm(String(it.maeHh)) : '')) : '정보 없음';
+    var dd = ddayInfo(it.maeGiil);
+    if(dd) maeTxt += ' · ' + dd.label;
+    function row(k, v){ return '<div class="inq-auto-row"><span class="k">' + k + '</span><span class="v">' + esc(v) + '</span></div>'; }
+    return '<div class="inq-auto-h"><span>선택한 경매 물건 정보</span><span class="ro">자동 입력 · 읽기 전용</span></div>'
+      + row('사건번호', (it.srnSaNo || '') + (it.court ? ' · ' + it.court : ''))
+      + row('지역/주소', it.addr || '')
+      + row('용도', it.usg || '')
+      + row('감정가 / 최저가', priceTxt)
+      + row('매각기일', maeTxt)
+      + row('구역 안/인접', statusPlain(it));
+  }
+  function inqClearErrors(){
+    ['inqF-type','inqF-name','inqF-phone','inqF-consent'].forEach(function(id){ var el = document.getElementById(id); if(el) el.classList.remove('err'); });
+    var e = inq$('inqFormErr'); if(e){ e.hidden = true; e.textContent = ''; }
+  }
+  function inqReset(){
+    var form = inq$('inqForm');
+    if(form){ form.reset(); form.hidden = false; }
+    var succ = inq$('inqSuccess'); if(succ) succ.hidden = true;
+    inqClearErrors();
+    inqBusy = false;
+    var sb = inq$('inqSubmit'); if(sb){ sb.disabled = false; sb.textContent = '상담 신청 보내기'; }
+  }
+  function openInquiry(it){
+    if(!it) return;
+    var ov = inq$('inqOverlay'); if(!ov) return;
+    inqItem = it;
+    inqLastFocus = document.activeElement;
+    inqReset();
+    var auto = inq$('inqAuto'); if(auto) auto.innerHTML = inqAutoHtml(it);
+    ov.hidden = false;
+    setTimeout(function(){ var c = document.querySelector('#inqTypes input[type="checkbox"]'); if(c){ try{ c.focus({preventScroll:true}); }catch(e){} } }, 30);
+  }
+  function closeInquiry(){
+    var ov = inq$('inqOverlay'); if(!ov || ov.hidden) return;
+    ov.hidden = true;
+    inqItem = null;
+    if(inqLastFocus && inqLastFocus.focus){ try{ inqLastFocus.focus({preventScroll:true}); }catch(e){} }
+    inqLastFocus = null;
+  }
+  function inqShowErr(fieldId){ var el = document.getElementById(fieldId); if(el) el.classList.add('err'); }
+  function inqValidate(){
+    inqClearErrors();
+    var firstBad = null;
+    var types = Array.prototype.slice.call(document.querySelectorAll('#inqTypes input[type="checkbox"]:checked')).map(function(c){ return c.value; });
+    if(!types.length){ inqShowErr('inqF-type'); if(!firstBad) firstBad = document.querySelector('#inqTypes input[type="checkbox"]'); }
+    var nameEl = inq$('inqName'), phoneEl = inq$('inqPhone'), consentEl = inq$('inqConsent'), memoEl = inq$('inqMemo');
+    if(!nameEl.value.trim()){ inqShowErr('inqF-name'); if(!firstBad) firstBad = nameEl; }
+    var digits = phoneEl.value.replace(/[^0-9]/g, '');
+    if(digits.length < 9 || digits.length > 11){ inqShowErr('inqF-phone'); if(!firstBad) firstBad = phoneEl; }
+    if(!consentEl.checked){ inqShowErr('inqF-consent'); if(!firstBad) firstBad = consentEl; }
+    if(firstBad){
+      try { firstBad.focus(); } catch(e){}
+      return null;
+    }
+    return {types: types, name: nameEl.value.trim(), phone: phoneEl.value.trim(), memo: memoEl.value.trim()};
+  }
+  function inqPayload(it, v){
+    var p = pricePct(it);
+    var dateOk = ymdValid(it.maeGiil);
+    var mae = dateOk ? (ymd(String(it.maeGiil)) + ' (' + dow(String(it.maeGiil)) + ')' + (it.maeHh ? ' ' + hhmm(String(it.maeHh)) : '')) : '정보 없음';
+    var now = new Date();
+    var k = new Date(now.getTime() + 9*3600*1000);
+    function pad(n){ return (n < 10 ? '0' : '') + n; }
+    var reqTime = k.getUTCFullYear() + '-' + pad(k.getUTCMonth()+1) + '-' + pad(k.getUTCDate()) + ' ' + pad(k.getUTCHours()) + ':' + pad(k.getUTCMinutes()) + ' (KST)';
+    return {
+      _subject: '[집라인] 상담 신청 · ' + (it.srnSaNo || '물건') + ' · ' + v.types.join('/'),
+      _template: 'table',
+      _captcha: 'false',
+      _honey: '',
+      '접수 구분': '집라인(jipline.kr) 상담 신청',
+      '문의 유형': v.types.join(', '),
+      '이름': v.name,
+      '연락처': v.phone,
+      '간단 메모': v.memo || '없음',
+      '사건번호': it.srnSaNo || '',
+      '법원': it.court || '',
+      '지역/주소': it.addr || '',
+      '용도': it.usg || '',
+      '감정가': p ? (won(p.gv) + ' (' + comma(p.gv) + '원)') : '정보 없음',
+      '최저가': p ? (won(p.mp) + ' (' + comma(p.mp) + '원, 감정가의 ' + p.pct + '%)') : '정보 없음',
+      '매각기일': mae,
+      '구역 안/인접 여부': statusPlain(it),
+      '개인정보 수집·이용 동의': '동의함 · 보유·이용 기간: 상담 완료 후 3년 (삭제 요청 시 즉시 파기)',
+      '신청 시각(KST)': reqTime,
+      '접수 경로': '집라인 물건 상세 팝업'
+    };
+  }
+  function inqSubmitHandler(ev){
+    ev.preventDefault();
+    if(inqBusy || !inqItem) return;
+    var v = inqValidate();
+    if(!v) return;
+    inqBusy = true;
+    var sb = inq$('inqSubmit');
+    sb.disabled = true; sb.textContent = '전송 중…';
+    var errBox = inq$('inqFormErr'); errBox.hidden = true;
+    var payload = inqPayload(inqItem, v);
+    var ctrl = (typeof AbortController !== 'undefined') ? new AbortController() : null;
+    var timer = ctrl ? setTimeout(function(){ try { ctrl.abort(); } catch(e){} }, 20000) : 0;
+    fetch('https://formsubmit.co/ajax/' + INQ_MAIL, {
+      method: 'POST',
+      headers: {'Content-Type': 'application/json', 'Accept': 'application/json'},
+      body: JSON.stringify(payload),
+      signal: ctrl ? ctrl.signal : undefined
+    }).then(function(res){
+      return res.json().catch(function(){ return null; }).then(function(data){
+        if(!res.ok) throw new Error('HTTP ' + res.status);
+        var ok = data && (data.success === true || data.success === 'true');
+        if(!ok) throw new Error((data && data.message) || '전송 실패');
+        return data;
+      });
+    }).then(function(){
+      clearTimeout(timer);
+      inqBusy = false;
+      sb.disabled = false; sb.textContent = '상담 신청 보내기';
+      var form = inq$('inqForm'); if(form) form.hidden = true;
+      var succ = inq$('inqSuccess'); if(succ) succ.hidden = false;
+    }).catch(function(err){
+      clearTimeout(timer);
+      inqBusy = false;
+      var msg = (err && err.name === 'AbortError') ? '응답 시간이 초과되었습니다.' : '네트워크 또는 전송 오류가 발생했습니다.';
+      errBox.textContent = '상담 신청 전송에 실패했습니다. ' + msg + ' 잠시 후 버튼을 눌러 다시 시도해 주세요.';
+      errBox.hidden = false;
+      sb.disabled = false; sb.textContent = '다시 시도';
+    });
+  }
+  function bindInquiryUI(){
+    var ov = inq$('inqOverlay'); if(!ov) return;
+    var x = inq$('inqClose'); if(x) x.addEventListener('click', closeInquiry);
+    var done = inq$('inqDone'); if(done) done.addEventListener('click', closeInquiry);
+    ov.addEventListener('click', function(e){ if(e.target === ov) closeInquiry(); });
+    document.addEventListener('keydown', function(e){ if((e.key === 'Escape' || e.keyCode === 27) && !ov.hidden){ e.stopPropagation(); closeInquiry(); } });
+    var form = inq$('inqForm'); if(form) form.addEventListener('submit', inqSubmitHandler);
+    var typesEl = inq$('inqTypes'); if(typesEl) typesEl.addEventListener('change', function(){ var f = inq$('inqF-type'); if(f) f.classList.remove('err'); });
+    var n = inq$('inqName'); if(n) n.addEventListener('input', function(){ var f = inq$('inqF-name'); if(f) f.classList.remove('err'); });
+    var ph = inq$('inqPhone'); if(ph) ph.addEventListener('input', function(){ var f = inq$('inqF-phone'); if(f) f.classList.remove('err'); });
+    var cs = inq$('inqConsent'); if(cs) cs.addEventListener('change', function(){ var f = inq$('inqF-consent'); if(f) f.classList.remove('err'); });
+  }
   function fetchJson(url){
     return fetch(url, {cache:'no-cache'}).then(function(r){ if(!r.ok) throw new Error('HTTP ' + r.status + ' ' + url); return r.json(); });
   }
@@ -1418,6 +1797,13 @@ main{flex:1; display:grid; grid-template-columns:minmax(0,1fr) 400px; min-height
     var body = document.createElement('div');
     body.className = 'kmap-pop-body';
     body.innerHTML = html;
+    // 물건 상담 문의 버튼 → 집라인 화면 안 모달 열기
+    Array.prototype.forEach.call(body.querySelectorAll('[data-inq-id]'), function(btn){
+      btn.addEventListener('click', function(ev){
+        ev.preventDefault(); ev.stopPropagation();
+        openInquiry(byId[+btn.getAttribute('data-inq-id')]);
+      });
+    });
     // 첫 제목(.apph / .zph)을 sticky 헤더로 옮겨 스크롤해도 제목·× 버튼이 항상 위에 고정되게
     var hd = body.querySelector('.apph, .zph');
     if(hd){ hd.parentNode.removeChild(hd); title.appendChild(hd); }
@@ -1631,6 +2017,7 @@ main{flex:1; display:grid; grid-template-columns:minmax(0,1fr) 400px; min-height
     }
     var d = DONG[it.dongKey] || {};
     var h = '<div class="aitem" id="ai-' + it.id + '">'
+      + sumBarHtml(it)
       + '<div class="aih"><span class="dbadge ' + esc(it.dongKey) + '">' + esc(d.short || it.dong || '') + '</span><b>' + esc(it.srnSaNo) + '</b><span class="mk">물건 ' + it.mokmulSer + '</span><span class="mk">' + esc(it.usg) + '</span>' + specialBadgeHtml(it) + '</div>'
       + '<div class="aiusg">' + esc(it.addr) + '</div>'
       + '<div class="airows">'
@@ -1644,6 +2031,7 @@ main{flex:1; display:grid; grid-template-columns:minmax(0,1fr) 400px; min-height
       + ((it.refNear && it.refNear.length) ? '<div class="airow"><b>참고 인접</b> <span class="dim">' + it.refNear.slice(0,2).map(function(zid){ var rz = zoneById[zid]; return rz ? esc(rz.name) : ''; }).join(' / ') + ' (참고 원 경계 60m 내 · 참고)</span></div>' : '')
       + '</div>'
       + (it.mulBigo ? '<div class="aiwarn">※ ' + esc(it.mulBigo) + '</div>' : '')
+      + '<button type="button" class="aiq-btn" data-inq-id="' + it.id + '">💬 권리·입찰 / 대출 문의</button>'
       + '</div>';
     return h;
   }
@@ -2086,6 +2474,7 @@ main{flex:1; display:grid; grid-template-columns:minmax(0,1fr) 400px; min-height
     goView('all');
   }
   function bindUI(){
+    bindInquiryUI();
     var sm = document.getElementById('sel-metro'), sg = document.getElementById('sel-gu'), sd = document.getElementById('sel-dong');
     if(sm) sm.addEventListener('change', function(){
       rebuildGuSelect('all'); rebuildDongSelect('all');
@@ -2314,6 +2703,8 @@ main{flex:1; display:grid; grid-template-columns:minmax(0,1fr) 400px; min-height
         clusters: function(){ return clusterList.map(function(c){ return {lat:c.lat, lon:c.lon, count:c.count, inside:c.insideCount, groups:c.groups.length}; }); },
         pins: function(){ return Object.keys(markerByGroup).length; },
         closePopup: closePopup,
+        openInquiry: openInquiry, closeInquiry: closeInquiry,
+        sumBarHtml: sumBarHtml, itemHtml: itemHtml,
         stats: function(){
           return {
             zones: ZONES.length, items: ITEMS.length, groups: GROUPS.length,
