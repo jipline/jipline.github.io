@@ -801,7 +801,7 @@ main{flex:1; display:grid; grid-template-columns:minmax(0,1fr) 400px; min-height
   var YANGJU_KEYS = ['yangju'];
   var IC_KEYS = ['bupyeong','gyeyang','namdong','seohae','geomdan','michuhol','yeonsu','jemulpo','yeongjong','ganghwa','ongjin'];
   var TAG_ANY = ['HUG', '대항력포기', '대위변제', 'SGI', 'HF', 'LH'];
-  var CASES = [], CASE_RULES = [], CASES_UPDATED = null;
+  var CASES = [], CASE_RULES = [], CASE_SCORING = [], CASES_UPDATED = null, MATCH_THRESHOLD = 25, CASES_MATCH_VERSION = 1;
   var YUCHAL_LABELS = {all:'전체', 'new':'신건 (0회)', '1':'유찰 1회', '2':'유찰 2회', '3':'유찰 3회', '4':'유찰 4회 이상'};
   function specialTagAny(it){ var ts = it.specialTags || []; for(var i=0;i<ts.length;i++){ if(TAG_ANY.indexOf(ts[i]) >= 0) return true; } return false; }
   function tagMatch2(it, mode){
@@ -1120,35 +1120,65 @@ main{flex:1; display:grid; grid-template-columns:minmax(0,1fr) 400px; min-height
   function fetchJson(url){
     return fetch(url, {cache:'no-cache'}).then(function(r){ if(!r.ok) throw new Error('HTTP ' + r.status + ' ' + url); return r.json(); });
   }
-  // ---------- 판례 자료실(data/cases.json) → 물건 상세 '관련 판례 1줄' 매칭 ----------
-  // 매칭 규칙은 cases.json 각 판례의 matchRules(usg·bigo·specialTags)에 그대로 적혀 있다.
-  // 규칙에 걸리는 실제 물건 텍스트/플래그가 있을 때만 붙이고, 없으면 조용한 자료실 링크만 보여 준다.
+  // ---------- 판례 자료실(data/cases.json) → 물건 상세 '관련 판례 1줄' 매칭 (구체 키워드 점수제 v2) ----------
+  // 매칭 규칙은 cases.json 각 판례의 matchRules에 score·키워드·제외조건으로 적혀 있다.
+  //  - 규칙 하나 안의 usg·bigo·bigoAll·specialTags는 모두 AND, 배열 원소끼리는 OR(부분 문자열).
+  //  - notBigo·notTags는 하나라도 걸리면 그 규칙은 성립하지 않는다(예: 상가 규칙에서 '주택임차권' 문구 제외).
+  //  - 판례별로 걸린 규칙 score를 합산, 합계가 matchThreshold 이상인 판례 중 점수가 가장 높은 판례 1개만 표시.
+  //  - 동점이면 걸린 규칙의 최고점 → cases 배열 순. 기준 미만이면 판례를 얹지 않고 조용한 자료실 링크만 보여 준다.
   function loadCases(){
     return fetchJson('data/cases.json').then(function(d){
       CASES = (d && d.cases) || [];
       CASE_RULES = [];
-      CASES.forEach(function(c){
+      CASE_SCORING = [];
+      CASES.forEach(function(c, ci){
         var anchor = c.anchorId || c.caseNumber;
+        var rules = [];
         (c.matchRules || []).forEach(function(r){
-          CASE_RULES.push({priority: r.priority || 10, usg: r.usg || null, bigo: r.bigo || null, specialTags: r.specialTags || null, label: r.label || '', c: c, anchor: anchor});
+          var rule = {
+            score: (typeof r.score === 'number') ? r.score : (r.priority || 10),
+            usg: r.usg || null, bigo: r.bigo || null, bigoAll: r.bigoAll || null, specialTags: r.specialTags || null,
+            notBigo: r.notBigo || null, notTags: r.notTags || null,
+            label: r.label || '', c: c, anchor: anchor
+          };
+          CASE_RULES.push(rule); rules.push(rule);
         });
+        if(rules.length) CASE_SCORING.push({c: c, anchor: anchor, rules: rules, idx: ci});
       });
-      CASE_RULES.sort(function(a,b){ return b.priority - a.priority; });
+      MATCH_THRESHOLD = (typeof d.matchThreshold === 'number') ? d.matchThreshold : 25;
+      CASES_MATCH_VERSION = d.matchVersion || 1;
       CASES_UPDATED = d.updated || null;
     }).catch(function(){ /* 자료가 없어도 물건 상세는 정상 동작 — 조용한 자료실 링크만 표시 */ });
   }
   function arrHasAny(hay, arr){ for(var i=0;i<arr.length;i++){ if(hay.indexOf(arr[i]) >= 0) return true; } return false; }
+  function arrHasAll(hay, arr){ for(var i=0;i<arr.length;i++){ if(hay.indexOf(arr[i]) < 0) return false; } return true; }
+  function ruleHitsCase(rule, bigo, usg, tags){
+    if(rule.usg && !arrHasAny(usg, rule.usg)) return false;
+    if(rule.bigo && !arrHasAny(bigo, rule.bigo)) return false;
+    if(rule.bigoAll && !arrHasAll(bigo, rule.bigoAll)) return false;
+    if(rule.specialTags && !rule.specialTags.some(function(t){ return tags.indexOf(t) >= 0; })) return false;
+    if(rule.notBigo && arrHasAny(bigo, rule.notBigo)) return false;
+    if(rule.notTags && rule.notTags.some(function(t){ return tags.indexOf(t) >= 0; })) return false;
+    return true;
+  }
   function matchCaseFor(it){
-    if(!CASE_RULES.length || !it) return null;
+    if(!CASE_SCORING.length || !it) return null;
     var bigo = it.mulBigo || '', usg = it.usg || '', tags = it.specialTags || [];
-    for(var i=0;i<CASE_RULES.length;i++){
-      var r = CASE_RULES[i];
-      if(r.usg && !arrHasAny(usg, r.usg)) continue;
-      if(r.bigo && !arrHasAny(bigo, r.bigo)) continue;
-      if(r.specialTags && !r.specialTags.some(function(t){ return tags.indexOf(t) >= 0; })) continue;
-      return r;
+    var best = null;
+    for(var i=0;i<CASE_SCORING.length;i++){
+      var cs = CASE_SCORING[i], total = 0, top = null, hits = [];
+      for(var j=0;j<cs.rules.length;j++){
+        var r = cs.rules[j];
+        if(!ruleHitsCase(r, bigo, usg, tags)) continue;
+        total += r.score; hits.push(r);
+        if(!top || r.score > top.score) top = r;
+      }
+      if(!top || total < MATCH_THRESHOLD) continue;
+      if(!best || total > best.score || (total === best.score && top.score > best.topScore)){
+        best = {c: cs.c, anchor: cs.anchor, label: top.label, score: total, topScore: top.score, matched: hits.map(function(h){ return h.label; })};
+      }
     }
-    return null;
+    return best;
   }
   function relCaseHtml(it){
     var r = matchCaseFor(it);
@@ -2888,8 +2918,8 @@ main{flex:1; display:grid; grid-template-columns:minmax(0,1fr) 400px; min-height
         closePopup: closePopup,
         openInquiry: openInquiry, closeInquiry: closeInquiry,
         sumBarHtml: sumBarHtml, itemHtml: itemHtml,
-        matchCaseFor: matchCaseFor, relCaseHtml: relCaseHtml,
-        casesInfo: function(){ return {cases: CASES.length, rules: CASE_RULES.length, updated: CASES_UPDATED}; },
+        matchCaseFor: matchCaseFor, relCaseHtml: relCaseHtml, ruleHitsCase: ruleHitsCase,
+        casesInfo: function(){ return {cases: CASES.length, rules: CASE_RULES.length, updated: CASES_UPDATED, threshold: MATCH_THRESHOLD, matchVersion: CASES_MATCH_VERSION}; },
         stats: function(){
           return {
             zones: ZONES.length, items: ITEMS.length, groups: GROUPS.length,
