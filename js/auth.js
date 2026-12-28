@@ -42,6 +42,17 @@
     var s = String(u || '').trim();
     return /^(https?:)?\/\//i.test(s) ? s : '';
   }
+  function guLabel(k) {
+    if (!k) return '';
+    try {
+      var m = window.__MAP__ && window.__MAP__.manifest;
+      var gus = (m && m.gus) || [];
+      for (var i = 0; i < gus.length; i++) {
+        if (gus[i].key === k) return ((gus[i].region ? gus[i].region + ' ' : '') + gus[i].name).trim();
+      }
+    } catch (e) {}
+    return k;
+  }
   function notify(msg) {
     var el = document.getElementById('jpToast');
     if (!el) return;
@@ -414,7 +425,7 @@
     if (zbox) {
       if (!nz) zbox.innerHTML = '<p class="jp-empty">아직 찜한 관심 구역이 없어요. 지도에서 정비구역을 누르고 <b>☆ 관심 구역 찜하기</b>를 눌러 보세요.</p>';
       else zbox.innerHTML = state.zones.map(function (r) {
-        return '<div class="jp-row" data-zone-row="' + esc(r.id) + '"><div class="jp-row-main"><div class="jp-row-t">⭐ ' + esc(r.zone_name || r.zone_id) + '</div><div class="jp-row-s">' + esc(r.gu_key || '') + ' · 저장한 정비구역</div></div><button type="button" class="jp-row-x" data-zone-del="' + esc(r.id) + '" aria-label="관심 구역 삭제">삭제</button></div>';
+        return '<div class="jp-row" data-zone-row="' + esc(r.id) + '"><div class="jp-row-main"><div class="jp-row-t">⭐ ' + esc(r.zone_name || r.zone_id) + '</div><div class="jp-row-s">' + esc(guLabel(r.gu_key)) + ' · 저장한 정비구역</div></div><button type="button" class="jp-row-x" data-zone-del="' + esc(r.id) + '" aria-label="관심 구역 삭제">삭제</button></div>';
       }).join('');
     }
     var ibox = document.getElementById('meItems');
