@@ -11,7 +11,7 @@
   python3 scripts/update_auction_data.py --rejudge       # (네트워크 수집 없이) 지번 좌표 캐시 기준으로 기존 데이터 좌표·판정·집계 재계산
 
 좌표·판정 원칙 (2026-12-26 확정 — 신규 지역에도 예외 없이 적용)
-  * 좌표는 지번 주소 기반(카카오 지번 조회)을 무조건 1순위로 쓴다. 조회 결과는 scripts/geocode_cache.json 에 쌓고,
+  * 좌표는 지번 주소 기반(카카오 지번 조회)을 무조건 1순위로 쓴다. 조회 결과는 로컬 캐시(scripts/geocode_cache.json · .gitignore, 저장소 비공개)에만 쌓고,
     주소검색응답이 REGION_ADDR(지번) + 같은 동 + 본번·부번·산 일치일 때만 채택한다.
   * 지번 좌표를 확정하지 못하면 법원 좌표를 임시 표시용으로만 쓰고 coordNeedsCheck=true 로 남긴다(확정 판정 금지).
   * 지번 좌표가 공개 경계에서 5m 이내(안쪽 깊이 또는 인접 거리)면 checkKind='boundary' 로 '경계 확인 필요'.
@@ -53,7 +53,7 @@ HERE = os.path.dirname(os.path.abspath(__file__))
 REPO_ROOT = os.path.dirname(HERE)
 DATA_DIR = os.path.join(REPO_ROOT, "data")
 MANIFEST_PATH = os.path.join(DATA_DIR, "manifest.json")
-GEOCODE_CACHE_PATH = os.path.join(HERE, "geocode_cache.json")   # 지번주소 → 좌표 캐시(카카오 지번 조회 결과 · 저장소에 커밋)
+GEOCODE_CACHE_PATH = os.path.join(HERE, "geocode_cache.json")   # 지번주소 → 좌표 캐시(카카오 지번 조회 결과 · 공개 저장소에 커밋하지 않음 / 없으면 기존 데이터 좌표 유지)
 BOUNDARY_CHECK_M = 5.0   # 지번 좌표가 공개 경계(또는 인접 판정 거리)에서 이 거리(m) 이내면 '경계 확인 필요'로 표시(확정 판정 제외)
 
 KST = timezone(timedelta(hours=9))
@@ -163,7 +163,7 @@ GUS = [
                ("gm_noonsa", "노온사동", "노온사"), ("gm_iljik", "일직동", "일직"),
                ("gm_gahak", "가학동", "가학"), ("gm_okgil", "옥길동", "옥길")],
         aliases={},
-        zoneSource="국토교통부 브이월드 연속주제 정비구역(LSMD_CONT_UD602_경기, 2026.12 기준, 광명시 41210 28개 폴리곤) · 광명시 정비사업 추진현황(2026.4.29) · 경기도 도시정비사업 추진현황(2026 2Q) · 경기도 가로주택정비사업 추진현황 · 광명시 고시공고·언론 보도",
+        zoneSource="국토교통부 용도지역지구정보(도시및주거환경정비/정비구역, CC BY, 2026-12-09 기준, 광명시 41210 28개 폴리곤) · 광명시 정비사업 추진현황(2026.4.29) · 경기도 도시정비사업 추진현황(2026 2Q) · 경기도 가로주택정비사업 추진현황 · 광명시 고시공고·언론 보도",
     ),
     dict(
         key="siheung", name="시흥시", short="시흥", region="경기도", file="siheung.json",
@@ -184,7 +184,7 @@ GUS = [
                ("sj_jeongwang", "정왕동", "정왕"), ("sj_jugyul", "죽율동", "죽율"), ("sj_mujinae", "무지내동", "무지내"),
                ("sj_baegot", "배곧동", "배곧")],
         aliases={},
-        zoneSource="국토교통부 브이월드 연속주제 정비구역(LSMD_CONT_UD602_경기, 2026.12 기준, 시흥시 41390 8개 폴리곤) · 경기도 도시정비사업 추진현황(2026 3분기, 2026-09-30) · 경기도 가로주택정비사업 추진현황(2026.8) · 시흥시 고시·공고",
+        zoneSource="국토교통부 용도지역지구정보(도시및주거환경정비/정비구역, CC BY, 2026-12-09 기준, 시흥시 41390 8개 폴리곤) · 경기도 도시정비사업 추진현황(2026 3분기, 2026-09-30) · 경기도 가로주택정비사업 추진현황(2026.8) · 시흥시 고시·공고",
     ),
     dict(
         key="anyang_manan", name="안양시 만안구", short="안양만안", region="경기도", file="anyang_manan.json",
@@ -195,7 +195,7 @@ GUS = [
         judge="sw5",
         dongs=[("am_anyang", "안양동", "안양"), ("am_seoksu", "석수동", "석수"), ("am_pakdal", "박달동", "박달")],
         aliases={},
-        zoneSource="국토교통부 브이월드 연속주제 정비구역(LSMD_CONT_UD602_경기, 2026.12 기준, 안양시 41170 49개 피처 중 공개 경계 38곳) · 경기도 도시정비사업 추진현황(2026 3분기, 2026-09-30) · 경기도 가로주택정비사업 추진현황(2026.8) · 안양시 도시정비 누리집·고시공고",
+        zoneSource="국토교통부 용도지역지구정보(도시및주거환경정비/정비구역, CC BY, 2026-12-09 기준, 안양시 41170 49개 피처 중 공개 경계 38곳) · 경기도 도시정비사업 추진현황(2026 3분기, 2026-09-30) · 경기도 가로주택정비사업 추진현황(2026.8) · 안양시 도시정비 누리집·고시공고",
     ),
     dict(
         key="anyang_dongan", name="안양시 동안구", short="안양동안", region="경기도", file="anyang_dongan.json",
@@ -206,7 +206,7 @@ GUS = [
         judge="sw5",
         dongs=[("ad_bisan", "비산동", "비산"), ("ad_gwanyang", "관양동", "관양"), ("ad_pyeongchon", "평촌동", "평촌"), ("ad_hogye", "호계동", "호계")],
         aliases={},
-        zoneSource="국토교통부 브이월드 연속주제 정비구역(LSMD_CONT_UD602_경기, 2026.12 기준, 안양시 41170 49개 피처 중 공개 경계 38곳) · 경기도 도시정비사업 추진현황(2026 3분기, 2026-09-30) · 경기도 가로주택정비사업 추진현황(2026.8) · 안양시 도시정비 누리집·고시공고",
+        zoneSource="국토교통부 용도지역지구정보(도시및주거환경정비/정비구역, CC BY, 2026-12-09 기준, 안양시 41170 49개 피처 중 공개 경계 38곳) · 경기도 도시정비사업 추진현황(2026 3분기, 2026-09-30) · 경기도 가로주택정비사업 추진현황(2026.8) · 안양시 도시정비 누리집·고시공고",
     ),
     dict(
         key="gunpo", name="군포시", short="군포", region="경기도", file="gunpo.json",
@@ -219,7 +219,7 @@ GUS = [
                ("gp_sanbon", "산본동", "산본"), ("gp_geumjeong", "금정동", "금정"), ("gp_dundae", "둔대동", "둔대"),
                ("gp_sokdal", "속달동", "속달"), ("gp_daeyami", "대야미동", "대야미"), ("gp_domagyo", "도마교동", "도마교")],
         aliases={},
-        zoneSource="국토교통부 브이월드 연속주제 정비구역(LSMD_CONT_UD602_경기, 2026.12 기준, 군포시 41410 19개 폴리곤 — 일반 재개발 14 · 산본 특별정비구역 2 · 정비계획 수립 중 가칭 3) · 경기도 도시정비사업 추진현황(2026 3분기) · 경기도 가로주택정비사업 추진현황(2026.8) · 군포시 고시공고",
+        zoneSource="국토교통부 용도지역지구정보(도시및주거환경정비/정비구역, CC BY, 2026-12-09 기준, 군포시 41410 19개 폴리곤 — 일반 재개발 14 · 산본 특별정비구역 2 · 정비계획 수립 중 가칭 3) · 경기도 도시정비사업 추진현황(2026 3분기) · 경기도 가로주택정비사업 추진현황(2026.8) · 군포시 고시공고",
     ),
     dict(
         key="uiwang", name="의왕시", short="의왕", region="경기도", file="uiwang.json",
@@ -233,7 +233,7 @@ GUS = [
                ("uw_cheonggye", "청계동", "청계"), ("uw_poil", "포일동", "포일"), ("uw_wolam", "월암동", "월암"),
                ("uw_chopyeong", "초평동", "초평")],
         aliases={},
-        zoneSource="국토교통부 브이월드 연속주제 정비구역(LSMD_CONT_UD602_경기, 2026.12 기준, 의왕시 41430 10개 폴리곤) · 경기도 도시정비사업 추진현황(2026 3분기) · 경기도 가로주택정비사업 추진현황(2026.8) · 의왕시 고시공고",
+        zoneSource="국토교통부 용도지역지구정보(도시및주거환경정비/정비구역, CC BY, 2026-12-09 기준, 의왕시 41430 10개 폴리곤) · 경기도 도시정비사업 추진현황(2026 3분기) · 경기도 가로주택정비사업 추진현황(2026.8) · 의왕시 고시공고",
     ),
     dict(
         key="ansan_sangnok", name="안산시 상록구", short="안산상록", region="경기도", file="ansan_sangnok.json",
@@ -248,7 +248,7 @@ GUS = [
                ("as_geongon", "건건동", "건건"), ("as_sasa", "사사동", "사사"), ("as_suam", "수암동", "수암"),
                ("as_jangsang", "장상동", "장상"), ("as_jangha", "장하동", "장하")],
         aliases={},
-        zoneSource="국토교통부 브이월드 연속주제 정비구역(LSMD_CONT_UD602_경기, 2026.12 기준, 안산시 41270 24개 폴리곤) · 경기도 도시정비사업 추진현황(2026 3분기) · 경기도 가로주택정비사업 추진현황(2026.8) · 안산시 고시공고",
+        zoneSource="국토교통부 용도지역지구정보(도시및주거환경정비/정비구역, CC BY, 2026-12-09 기준, 안산시 41270 24개 폴리곤) · 경기도 도시정비사업 추진현황(2026 3분기) · 경기도 가로주택정비사업 추진현황(2026.8) · 안산시 고시공고",
     ),
     dict(
         key="ansan_danwon", name="안산시 단원구", short="안산단원", region="경기도", file="ansan_danwon.json",
@@ -263,7 +263,7 @@ GUS = [
                ("aw_daebubuk", "대부북동", "대부북"), ("aw_daebunam", "대부남동", "대부남"), ("aw_seongam", "선감동", "선감"),
                ("aw_pungdo", "풍도동", "풍도"), ("aw_hwajeong", "화정동", "화정")],
         aliases={},
-        zoneSource="국토교통부 브이월드 연속주제 정비구역(LSMD_CONT_UD602_경기, 2026.12 기준, 안산시 41270 24개 폴리곤) · 경기도 도시정비사업 추진현황(2026 3분기) · 경기도 가로주택정비사업 추진현황(2026.8) · 안산시 고시공고",
+        zoneSource="국토교통부 용도지역지구정보(도시및주거환경정비/정비구역, CC BY, 2026-12-09 기준, 안산시 41270 24개 폴리곤) · 경기도 도시정비사업 추진현황(2026 3분기) · 경기도 가로주택정비사업 추진현황(2026.8) · 안산시 고시공고",
     ),
     dict(
         key="gwacheon", name="과천시", short="과천", region="경기도", file="gwacheon.json",
@@ -274,7 +274,7 @@ GUS = [
         judge="gg3",
         dongs=[("gc_jungang", "중앙동", "중앙"), ("gc_gwanmun", "관문동", "관문"), ("gc_galhyeon", "갈현동", "갈현"), ("gc_wonmun", "원문동", "원문"), ("gc_byeolyang", "별양동", "별양"), ("gc_burim", "부림동", "부림"), ("gc_gwacheon", "과천동", "과천"), ("gc_juam", "주암동", "주암"), ("gc_munwon", "문원동", "문원"), ("gc_makgye", "막계동", "막계")],
         aliases={},
-        zoneSource="국토교통부 브이월드 연속주제 정비구역(LSMD_CONT_UD602_경기, 2026.12 기준, 과천시 41290 8개 피처 중 공개 경계 6곳) · 경기도 도시정비사업 추진현황(2026 3분기, 2026-09-30 기준) · 과천시 고시·공고",
+        zoneSource="국토교통부 용도지역지구정보(도시및주거환경정비/정비구역, CC BY, 2026-12-09 기준, 과천시 41290 8개 피처 중 공개 경계 6곳) · 경기도 도시정비사업 추진현황(2026 3분기, 2026-09-30 기준) · 과천시 고시·공고",
     ),
     dict(
         key="seongnam_sujeong", name="성남시 수정구", short="성남수정", region="경기도", file="seongnam_sujeong.json",
@@ -285,7 +285,7 @@ GUS = [
         judge="gg3",
         dongs=[("sns_sinheung", "신흥동", "신흥"), ("sns_taepyeong", "태평동", "태평"), ("sns_sujin", "수진동", "수진"), ("sns_dandae", "단대동", "단대"), ("sns_sanseong", "산성동", "산성"), ("sns_yangji", "양지동", "양지"), ("sns_bokjeong", "복정동", "복정"), ("sns_changgok", "창곡동", "창곡"), ("sns_sinchon", "신촌동", "신촌"), ("sns_oya", "오야동", "오야"), ("sns_simgok", "심곡동", "심곡"), ("sns_godeung", "고등동", "고등"), ("sns_sangjeok", "상적동", "상적"), ("sns_dunjeon", "둔전동", "둔전"), ("sns_siheung", "시흥동", "시흥"), ("sns_geumto", "금토동", "금토"), ("sns_sasong", "사송동", "사송")],
         aliases={},
-        zoneSource="국토교통부 브이월드 연속주제 정비구역(LSMD_CONT_UD602_경기, 2026.12 기준, 성남시 41130 18개 피처 중 공개 경계 — 수정구 10곳·중원구 14곳) · 경기도 도시정비사업 추진현황(2026 3분기, 2026-09-30 기준) · 경기도 가로주택정비사업 추진현황(2026.8) · 성남시 고시·공고",
+        zoneSource="국토교통부 용도지역지구정보(도시및주거환경정비/정비구역, CC BY, 2026-12-09 기준, 성남시 41130 18개 피처 중 공개 경계 — 수정구 10곳·중원구 14곳) · 경기도 도시정비사업 추진현황(2026 3분기, 2026-09-30 기준) · 경기도 가로주택정비사업 추진현황(2026.8) · 성남시 고시·공고",
     ),
     dict(
         key="seongnam_jungwon", name="성남시 중원구", short="성남중원", region="경기도", file="seongnam_jungwon.json",
@@ -296,7 +296,7 @@ GUS = [
         judge="gg3",
         dongs=[("snj_seongnam", "성남동", "성남"), ("snj_jungang", "중앙동", "중앙"), ("snj_geumgwang", "금광동", "금광"), ("snj_eunhaeng", "은행동", "은행"), ("snj_sangdaewon", "상대원동", "상대원"), ("snj_hadaewon", "하대원동", "하대원"), ("snj_dochon", "도촌동", "도촌"), ("snj_yeosu", "여수동", "여수"), ("snj_galhyeon", "갈현동", "갈현")],
         aliases={},
-        zoneSource="국토교통부 브이월드 연속주제 정비구역(LSMD_CONT_UD602_경기, 2026.12 기준, 성남시 41130 18개 피처 중 공개 경계 — 수정구 10곳·중원구 14곳) · 경기도 도시정비사업 추진현황(2026 3분기, 2026-09-30 기준) · 경기도 가로주택정비사업 추진현황(2026.8) · 성남시 고시·공고",
+        zoneSource="국토교통부 용도지역지구정보(도시및주거환경정비/정비구역, CC BY, 2026-12-09 기준, 성남시 41130 18개 피처 중 공개 경계 — 수정구 10곳·중원구 14곳) · 경기도 도시정비사업 추진현황(2026 3분기, 2026-09-30 기준) · 경기도 가로주택정비사업 추진현황(2026.8) · 성남시 고시·공고",
     ),
     dict(
         key="seongnam_bundang", name="성남시 분당구", short="성남분당", region="경기도", file="seongnam_bundang.json",
@@ -307,7 +307,7 @@ GUS = [
         judge="gg3",
         dongs=[("snb_bundang", "분당동", "분당"), ("snb_sunae", "수내동", "수내"), ("snb_jeongja", "정자동", "정자"), ("snb_seohyeon", "서현동", "서현"), ("snb_yul", "율동", "율"), ("snb_imae", "이매동", "이매"), ("snb_yatap", "야탑동", "야탑"), ("snb_geumgok", "금곡동", "금곡"), ("snb_gungnae", "궁내동", "궁내"), ("snb_gumi", "구미동", "구미"), ("snb_dongwon", "동원동", "동원"), ("snb_pangyo", "판교동", "판교"), ("snb_baekhyeon", "백현동", "백현"), ("snb_sampyeong", "삼평동", "삼평"), ("snb_unjung", "운중동", "운중"), ("snb_daejang", "대장동", "대장"), ("snb_seokun", "석운동", "석운"), ("snb_hasanun", "하산운동", "하산운")],
         aliases={},
-        zoneSource="성남시 분당 노후계획도시 선도지구 특별정비구역 지정 고시(2026.01.19·2026.01.27·결합 2026.05.05) · 국토교통부 브이월드 연속주제 정비구역(2026.12)에 분당구 공개 경계 없음",
+        zoneSource="성남시 분당 노후계획도시 선도지구 특별정비구역 지정 고시(2026.01.19·2026.01.27·결합 2026.05.05) · 국토교통부 용도지역지구정보(도시및주거환경정비/정비구역, CC BY, 2026-12-09 기준)에 분당구 공개 경계 없음",
     ),
     dict(
         key="suwon_jangan", name="수원시 장안구", short="수원장안", region="경기도", file="suwon_jangan.json",
@@ -318,7 +318,7 @@ GUS = [
         judge="gg3",
         dongs=[("swj_pajang", "파장동", "파장"), ("swj_imok", "이목동", "이목"), ("swj_yuljeon", "율전동", "율전"), ("swj_cheoncheon", "천천동", "천천"), ("swj_jeongja", "정자동", "정자"), ("swj_yeonghwa", "영화동", "영화"), ("swj_songjuk", "송죽동", "송죽"), ("swj_jowon", "조원동", "조원"), ("swj_yeonmu", "연무동", "연무"), ("swj_sanggwanggyo", "상광교동", "상광교"), ("swj_hagwanggyo", "하광교동", "하광교")],
         aliases={},
-        zoneSource="국토교통부 브이월드 연속주제 정비구역(LSMD_CONT_UD602_경기, 2026.12 기준, 수원시 41110 64개 피처 중 공개 경계 — 장안 17·권선 13·팔달 18·영통 12) · 경기도 도시정비사업 추진현황(2026 3분기, 2026-09-30 기준) · 수원시 고시·공고(2025~2026) · 경기도 가로주택정비사업 추진현황(2026.8)",
+        zoneSource="국토교통부 용도지역지구정보(도시및주거환경정비/정비구역, CC BY, 2026-12-09 기준, 수원시 41110 64개 피처 중 공개 경계 — 장안 17·권선 13·팔달 18·영통 12) · 경기도 도시정비사업 추진현황(2026 3분기, 2026-09-30 기준) · 수원시 고시·공고(2025~2026) · 경기도 가로주택정비사업 추진현황(2026.8)",
     ),
     dict(
         key="suwon_gwonseon", name="수원시 권선구", short="수원권선", region="경기도", file="suwon_gwonseon.json",
@@ -329,7 +329,7 @@ GUS = [
         judge="gg3",
         dongs=[("swg_seryu", "세류동", "세류"), ("swg_pyeong", "평동", "평"), ("swg_gosaek", "고색동", "고색"), ("swg_omokcheon", "오목천동", "오목천"), ("swg_pyeongri", "평리동", "평리"), ("swg_seodun", "서둔동", "서둔"), ("swg_guun", "구운동", "구운"), ("swg_tap", "탑동", "탑"), ("swg_geumgok", "금곡동", "금곡"), ("swg_homaesil", "호매실동", "호매실"), ("swg_gokbanjeong", "곡반정동", "곡반정"), ("swg_gwonseon", "권선동", "권선"), ("swg_jangji", "장지동", "장지"), ("swg_daehwanggyo", "대황교동", "대황교"), ("swg_ipbuk", "입북동", "입북"), ("swg_dangsu", "당수동", "당수")],
         aliases={},
-        zoneSource="국토교통부 브이월드 연속주제 정비구역(LSMD_CONT_UD602_경기, 2026.12 기준, 수원시 41110 64개 피처 중 공개 경계 — 장안 17·권선 13·팔달 18·영통 12) · 경기도 도시정비사업 추진현황(2026 3분기, 2026-09-30 기준) · 수원시 고시·공고(2025~2026) · 경기도 가로주택정비사업 추진현황(2026.8)",
+        zoneSource="국토교통부 용도지역지구정보(도시및주거환경정비/정비구역, CC BY, 2026-12-09 기준, 수원시 41110 64개 피처 중 공개 경계 — 장안 17·권선 13·팔달 18·영통 12) · 경기도 도시정비사업 추진현황(2026 3분기, 2026-09-30 기준) · 수원시 고시·공고(2025~2026) · 경기도 가로주택정비사업 추진현황(2026.8)",
     ),
     dict(
         key="suwon_paldal", name="수원시 팔달구", short="수원팔달", region="경기도", file="suwon_paldal.json",
@@ -340,7 +340,7 @@ GUS = [
         judge="gg3",
         dongs=[("swp_gucheon", "구천동", "구천"), ("swp_namsu", "남수동", "남수"), ("swp_namchang", "남창동", "남창"), ("swp_maehyang", "매향동", "매향"), ("swp_buksu", "북수동", "북수"), ("swp_sinpung", "신풍동", "신풍"), ("swp_yeong", "영동", "영"), ("swp_jangan", "장안동", "장안"), ("swp_jung", "중동", "중"), ("swp_paldal1", "팔달로1가", "팔달로1가"), ("swp_paldal2", "팔달로2가", "팔달로2가"), ("swp_paldal3", "팔달로3가", "팔달로3가"), ("swp_maegyo", "매교동", "매교"), ("swp_gyo", "교동", "교"), ("swp_maesan1", "매산로1가", "매산로1가"), ("swp_maesan2", "매산로2가", "매산로2가"), ("swp_maesan3", "매산로3가", "매산로3가"), ("swp_godeung", "고등동", "고등"), ("swp_hwaseo", "화서동", "화서"), ("swp_ji", "지동", "지"), ("swp_uman", "우만동", "우만"), ("swp_ingye", "인계동", "인계")],
         aliases={},
-        zoneSource="국토교통부 브이월드 연속주제 정비구역(LSMD_CONT_UD602_경기, 2026.12 기준, 수원시 41110 64개 피처 중 공개 경계 — 장안 17·권선 13·팔달 18·영통 12) · 경기도 도시정비사업 추진현황(2026 3분기, 2026-09-30 기준) · 수원시 고시·공고(2025~2026) · 경기도 가로주택정비사업 추진현황(2026.8)",
+        zoneSource="국토교통부 용도지역지구정보(도시및주거환경정비/정비구역, CC BY, 2026-12-09 기준, 수원시 41110 64개 피처 중 공개 경계 — 장안 17·권선 13·팔달 18·영통 12) · 경기도 도시정비사업 추진현황(2026 3분기, 2026-09-30 기준) · 수원시 고시·공고(2025~2026) · 경기도 가로주택정비사업 추진현황(2026.8)",
     ),
     dict(
         key="suwon_yeongtong", name="수원시 영통구", short="수원영통", region="경기도", file="suwon_yeongtong.json",
@@ -351,7 +351,7 @@ GUS = [
         judge="gg3",
         dongs=[("swy_maetan", "매탄동", "매탄"), ("swy_woncheon", "원천동", "원천"), ("swy_yeongtong", "영통동", "영통"), ("swy_sin", "신동", "신"), ("swy_mangpo", "망포동", "망포"), ("swy_ui", "이의동", "이의"), ("swy_ha", "하동", "하")],
         aliases={},
-        zoneSource="국토교통부 브이월드 연속주제 정비구역(LSMD_CONT_UD602_경기, 2026.12 기준, 수원시 41110 64개 피처 중 공개 경계 — 장안 17·권선 13·팔달 18·영통 12) · 경기도 도시정비사업 추진현황(2026 3분기, 2026-09-30 기준) · 수원시 고시·공고(2025~2026) · 경기도 가로주택정비사업 추진현황(2026.8)",
+        zoneSource="국토교통부 용도지역지구정보(도시및주거환경정비/정비구역, CC BY, 2026-12-09 기준, 수원시 41110 64개 피처 중 공개 경계 — 장안 17·권선 13·팔달 18·영통 12) · 경기도 도시정비사업 추진현황(2026 3분기, 2026-09-30 기준) · 수원시 고시·공고(2025~2026) · 경기도 가로주택정비사업 추진현황(2026.8)",
     ),
     dict(
         key="goyang_deogyang", name="고양시 덕양구", short="고양덕양", region="경기도", file="goyang_deogyang.json",
@@ -362,7 +362,7 @@ GUS = [
         judge="gy",
         dongs=[("gyd_jugyo", "주교동", "주교"), ("gyd_seongsa", "성사동", "성사"), ("gyd_wondang", "원당동", "원당"), ("gyd_sinwon", "신원동", "신원"), ("gyd_wonheung", "원흥동", "원흥"), ("gyd_donae", "도내동", "도내"), ("gyd_bukhan", "북한동", "북한"), ("gyd_hyoja", "효자동", "효자"), ("gyd_jichuk", "지축동", "지축"), ("gyd_ogeum", "오금동", "오금"), ("gyd_samsong", "삼송동", "삼송"), ("gyd_dongsan", "동산동", "동산"), ("gyd_yongdu", "용두동", "용두"), ("gyd_goyang", "고양동", "고양"), ("gyd_byeokje", "벽제동", "벽제"), ("gyd_seonyu", "선유동", "선유"), ("gyd_daeja", "대자동", "대자"), ("gyd_gwansan", "관산동", "관산"), ("gyd_naeyu", "내유동", "내유"), ("gyd_todang", "토당동", "토당"), ("gyd_daejang", "대장동", "대장"), ("gyd_naegok", "내곡동", "내곡"), ("gyd_sinpyeong", "신평동", "신평"), ("gyd_haengjunae", "행주내동", "행주내"), ("gyd_haengjuoe", "행주외동", "행주외"), ("gyd_hwajeong", "화정동", "화정"), ("gyd_haengsin", "행신동", "행신"), ("gyd_gangmae", "강매동", "강매"), ("gyd_hwajeon", "화전동", "화전"), ("gyd_deokeun", "덕은동", "덕은"), ("gyd_hyangdong", "향동동", "향동"), ("gyd_hyeoncheon", "현천동", "현천")],
         aliases={},
-        zoneSource="국토교통부 브이월드 연속주제 정비구역(LSMD_CONT_UD602_경기, 2026.12 기준, 고양시 41280 15개 피처 중 덕양구 공개 경계 13곳) · 경기도 도시정비사업 추진현황(2026 3분기, 2026-09-30 기준) · 고양시 재정비촉진지구 추진현황(2026-11-30 기준) · 고양시 소규모주택정비사업 추진현황(2026-11-30 기준) · 고양시 고시·공고",
+        zoneSource="국토교통부 용도지역지구정보(도시및주거환경정비/정비구역, CC BY, 2026-12-09 기준, 고양시 41280 15개 피처 중 덕양구 공개 경계 13곳) · 경기도 도시정비사업 추진현황(2026 3분기, 2026-09-30 기준) · 고양시 재정비촉진지구 추진현황(2026-11-30 기준) · 고양시 소규모주택정비사업 추진현황(2026-11-30 기준) · 고양시 고시·공고",
     ),
     dict(
         key="goyang_ilsandong", name="고양시 일산동구", short="고양일산동", region="경기도", file="goyang_ilsandong.json",
@@ -373,7 +373,7 @@ GUS = [
         judge="gy",
         dongs=[("gid_sarihyeon", "사리현동", "사리현"), ("gid_jiyeong", "지영동", "지영"), ("gid_munbong", "문봉동", "문봉"), ("gid_seolmun", "설문동", "설문"), ("gid_seongseok", "성석동", "성석"), ("gid_madu", "마두동", "마두"), ("gid_baekseok", "백석동", "백석"), ("gid_siksa", "식사동", "식사"), ("gid_janghang", "장항동", "장항"), ("gid_jeongbalsan", "정발산동", "정발산"), ("gid_jungsan", "중산동", "중산"), ("gid_pungdong", "풍동", "풍동"), ("gid_sanhwang", "산황동", "산황")],
         aliases={},
-        zoneSource="일산 노후계획도시 아파트21구역(백송마을 1·2·3·5단지) 특별정비계획 결정·특별정비구역(선도지구) 지정 및 지형도면 고시(고양시 고시 제2026-352호, 2026.12.18) · 국토교통부 브이월드 연속주제 정비구역(2026.12)에 일산동구 공개 경계 없음",
+        zoneSource="일산 노후계획도시 아파트21구역(백송마을 1·2·3·5단지) 특별정비계획 결정·특별정비구역(선도지구) 지정 및 지형도면 고시(고양시 고시 제2026-352호, 2026.12.18) · 국토교통부 용도지역지구정보(도시및주거환경정비/정비구역, CC BY, 2026-12-09 기준)에 일산동구 공개 경계 없음",
     ),
     dict(
         key="goyang_ilsanseo", name="고양시 일산서구", short="고양일산서", region="경기도", file="goyang_ilsanseo.json",
@@ -384,7 +384,7 @@ GUS = [
         judge="gy",
         dongs=[("gis_daehwa", "대화동", "대화"), ("gis_deogi", "덕이동", "덕이"), ("gis_gajwa", "가좌동", "가좌"), ("gis_gusan", "구산동", "구산"), ("gis_beopgot", "법곳동", "법곳"), ("gis_ilsan", "일산동", "일산"), ("gis_juyeop", "주엽동", "주엽"), ("gis_tanhyeon", "탄현동", "탄현")],
         aliases={},
-        zoneSource="국토교통부 브이월드 연속주제 정비구역(LSMD_CONT_UD602_경기, 2026.12 기준, 고양시 41280 15개 피처 중 일산서구 공개 경계 2곳) · 경기도 도시정비사업 추진현황(2026 3분기, 2026-09-30 기준) · 고양시 소규모주택정비사업 추진현황(2026-11-30 기준) · 고양시 고시·공고",
+        zoneSource="국토교통부 용도지역지구정보(도시및주거환경정비/정비구역, CC BY, 2026-12-09 기준, 고양시 41280 15개 피처 중 일산서구 공개 경계 2곳) · 경기도 도시정비사업 추진현황(2026 3분기, 2026-09-30 기준) · 고양시 소규모주택정비사업 추진현황(2026-11-30 기준) · 고양시 고시·공고",
     ),
     dict(
         key="paju", name="파주시", short="파주", region="경기도", file="paju.json",
@@ -395,7 +395,7 @@ GUS = [
         judge="gy",
         dongs=[("pj_geumchon", "금촌동", "금촌"), ("pj_adong", "아동동", "아동"), ("pj_yadong", "야동동", "야동"), ("pj_geomsan", "검산동", "검산"), ("pj_maekgeum", "맥금동", "맥금"), ("pj_gyoha", "교하동", "교하"), ("pj_yadang", "야당동", "야당"), ("pj_dayul", "다율동", "다율"), ("pj_odo", "오도동", "오도"), ("pj_sangjiseok", "상지석동", "상지석"), ("pj_sannam", "산남동", "산남"), ("pj_dongpae", "동패동", "동패"), ("pj_dangha", "당하동", "당하"), ("pj_munbal", "문발동", "문발"), ("pj_songchon", "송촌동", "송촌"), ("pj_mokdong", "목동동", "목동"), ("pj_hajiseok", "하지석동", "하지석"), ("pj_seopae", "서패동", "서패"), ("pj_sinchon", "신촌동", "신촌"), ("pj_yeondasan", "연다산동", "연다산"), ("pj_wadong", "와동동", "와동"), ("pj_geumneungdong", "금릉동", "금릉"), ("pj_munsan", "문산읍", "문산"), ("pj_paju", "파주읍", "파주"), ("pj_beobwon", "법원읍", "법원"), ("pj_jori", "조리읍", "조리"), ("pj_wollong", "월롱면", "월롱"), ("pj_tanhyeon", "탄현면", "탄현"), ("pj_gwangtan", "광탄면", "광탄"), ("pj_papyeong", "파평면", "파평"), ("pj_jeokseong", "적성면", "적성"), ("pj_gunnae", "군내면", "군내"), ("pj_jangdan", "장단면", "장단"), ("pj_jindong", "진동면", "진동"), ("pj_jinseo", "진서면", "진서")],
         aliases={"문산리": "pj_munsan", "선유리": "pj_munsan", "이천리": "pj_munsan", "당동리": "pj_munsan", "사목리": "pj_munsan", "마정리": "pj_munsan", "운천리": "pj_munsan", "장산리": "pj_munsan", "임진리": "pj_munsan", "내포리": "pj_munsan", "파주리": "pj_paju", "연풍리": "pj_paju", "부곡리": "pj_paju", "백석리": "pj_paju", "봉암리": "pj_paju", "봉서리": "pj_paju", "향양리": "pj_paju", "법원리": "pj_beobwon", "갈곡리": "pj_beobwon", "오현리": "pj_beobwon", "직천리": "pj_beobwon", "웅담리": "pj_beobwon", "금곡리": "pj_beobwon", "동문리": "pj_beobwon", "가야리": "pj_beobwon", "대능리": "pj_beobwon", "삼방리": "pj_beobwon", "대원리": "pj_jori", "봉일천리": "pj_jori", "뇌조리": "pj_jori", "오산리": "pj_jori", "장곡리": "pj_jori", "등원리": "pj_jori", "능안리": "pj_jori", "위전리": "pj_wollong", "덕은리": "pj_wollong", "영태리": "pj_wollong", "도내리": "pj_wollong", "능산리": "pj_wollong", "축현리": "pj_tanhyeon", "금승리": "pj_tanhyeon", "낙하리": "pj_tanhyeon", "문지리": "pj_tanhyeon", "오금리": "pj_tanhyeon", "금산리": "pj_tanhyeon", "만우리": "pj_tanhyeon", "대동리": "pj_tanhyeon", "성동리": "pj_tanhyeon", "법흥리": "pj_tanhyeon", "갈현리": "pj_tanhyeon", "용미리": "pj_gwangtan", "분수리": "pj_gwangtan", "신산리": "pj_gwangtan", "창만리": "pj_gwangtan", "마장리": "pj_gwangtan", "영장리": "pj_gwangtan", "기산리": "pj_gwangtan", "발랑리": "pj_gwangtan", "방축리": "pj_gwangtan", "두포리": "pj_papyeong", "율곡리": "pj_papyeong", "마산리": "pj_papyeong", "금파리": "pj_papyeong", "눌노리": "pj_papyeong", "덕천리": "pj_papyeong", "장파리": "pj_papyeong", "마지리": "pj_jeokseong", "식현리": "pj_jeokseong", "무건리": "pj_jeokseong", "설마리": "pj_jeokseong", "적암리": "pj_jeokseong", "어유지리": "pj_jeokseong", "장현리": "pj_jeokseong", "율포리": "pj_jeokseong", "객현리": "pj_jeokseong", "구읍리": "pj_jeokseong", "가월리": "pj_jeokseong", "주월리": "pj_jeokseong", "두지리": "pj_jeokseong", "자장리": "pj_jeokseong", "답곡리": "pj_jeokseong", "장좌리": "pj_jeokseong", "조산리": "pj_gunnae", "백연리": "pj_gunnae", "읍내리": "pj_gunnae", "송산리": "pj_gunnae", "점원리": "pj_gunnae", "방목리": "pj_gunnae", "정자리": "pj_gunnae", "노상리": "pj_jangdan", "노하리": "pj_jangdan", "거곡리": "pj_jangdan", "도라산리": "pj_jangdan", "석곶리": "pj_jangdan", "강정리": "pj_jangdan", "동장리": "pj_jangdan", "정동리": "pj_jangdan", "덕산리": "pj_jangdan", "동파리": "pj_jindong", "용산리": "pj_jindong", "하포리": "pj_jindong", "서곡리": "pj_jindong", "초리": "pj_jindong", "금릉리": "pj_jinseo", "선적리": "pj_jinseo", "어룡리": "pj_jinseo", "금능동": "pj_geumneungdong", "야당리": "pj_yadang"},
-        zoneSource="국토교통부 브이월드 연속주제 정비구역(LSMD_CONT_UD602_경기, 2026.12 기준, 파주시 41480 5개 피처 중 공개 경계 5곳 — 문산3리지구·문산1-5·금촌2동제2지구·금촌율목지구·새말지구) · 경기도 도시정비사업 추진현황(2026 3분기, 2026-09-30 기준) · 경기도 가로주택정비사업 추진현황(2026.8) · 파주시 고시(2026)",
+        zoneSource="국토교통부 용도지역지구정보(도시및주거환경정비/정비구역, CC BY, 2026-12-09 기준, 파주시 41480 5개 피처 중 공개 경계 5곳 — 문산3리지구·문산1-5·금촌2동제2지구·금촌율목지구·새말지구) · 경기도 도시정비사업 추진현황(2026 3분기, 2026-09-30 기준) · 경기도 가로주택정비사업 추진현황(2026.8) · 파주시 고시(2026)",
     ),
     dict(
         key="yongin_suji", name="용인시 수지구", short="용인수지", region="경기도", file="yongin_suji.json",
@@ -406,7 +406,7 @@ GUS = [
         judge="gy",
         dongs=[("ysj_pungdeokcheon", "풍덕천동", "풍덕천"), ("ysj_jukjeon", "죽전동", "죽전"), ("ysj_dongcheon", "동천동", "동천"), ("ysj_gogi", "고기동", "고기"), ("ysj_sinbong", "신봉동", "신봉"), ("ysj_seongbok", "성복동", "성복"), ("ysj_sanghyeon", "상현동", "상현")],
         aliases={},
-        zoneSource="국토교통부 브이월드 연속주제 정비구역(LSMD_CONT_UD602_경기, 2026.12 기준, 용인시 41460 13개 피처 중 수지구 공개 경계 3곳 — 수지1·수지2·수지3) · 경기도 도시정비사업 추진현황(2026 3분기, 2026-09-30 기준) · 경기도 가로주택정비사업 추진현황(2026.8) · 용인시 고시·공고(2025~2026)",
+        zoneSource="국토교통부 용도지역지구정보(도시및주거환경정비/정비구역, CC BY, 2026-12-09 기준, 용인시 41460 13개 피처 중 수지구 공개 경계 3곳 — 수지1·수지2·수지3) · 경기도 도시정비사업 추진현황(2026 3분기, 2026-09-30 기준) · 경기도 가로주택정비사업 추진현황(2026.8) · 용인시 고시·공고(2025~2026)",
     ),
     dict(
         key="yongin_giheung", name="용인시 기흥구", short="용인기흥", region="경기도", file="yongin_giheung.json",
@@ -417,7 +417,7 @@ GUS = [
         judge="gy",
         dongs=[("ygh_singal", "신갈동", "신갈"), ("ygh_gugal", "구갈동", "구갈"), ("ygh_sanggal", "상갈동", "상갈"), ("ygh_hagal", "하갈동", "하갈"), ("ygh_bora", "보라동", "보라"), ("ygh_jigok", "지곡동", "지곡"), ("ygh_gongse", "공세동", "공세"), ("ygh_gomae", "고매동", "고매"), ("ygh_nongseo", "농서동", "농서"), ("ygh_seocheon", "서천동", "서천"), ("ygh_yeongdeok", "영덕동", "영덕"), ("ygh_eonnam", "언남동", "언남"), ("ygh_mabuk", "마북동", "마북"), ("ygh_cheongdeok", "청덕동", "청덕"), ("ygh_dongbaek", "동백동", "동백"), ("ygh_jung", "중동", "중동"), ("ygh_sangha", "상하동", "상하"), ("ygh_bojeong", "보정동", "보정")],
         aliases={},
-        zoneSource="국토교통부 브이월드 연속주제 정비구역(LSMD_CONT_UD602_경기, 2026.12 기준, 용인시 41460 13개 피처 중 기흥구 공개 경계 4곳 — 기흥1·기흥2·신갈주공아파트(기흥2구역)·구갈신명아파트(소규모재건축)) · 경기도 도시정비사업 추진현황(2026 3분기, 2026-09-30 기준) · 경기도 가로주택정비사업 추진현황(2026.8) · 용인시 고시·공고(2025~2026)",
+        zoneSource="국토교통부 용도지역지구정보(도시및주거환경정비/정비구역, CC BY, 2026-12-09 기준, 용인시 41460 13개 피처 중 기흥구 공개 경계 4곳 — 기흥1·기흥2·신갈주공아파트(기흥2구역)·구갈신명아파트(소규모재건축)) · 경기도 도시정비사업 추진현황(2026 3분기, 2026-09-30 기준) · 경기도 가로주택정비사업 추진현황(2026.8) · 용인시 고시·공고(2025~2026)",
     ),
     dict(
         key="yongin_cheoin", name="용인시 처인구", short="용인처인", region="경기도", file="yongin_cheoin.json",
@@ -428,7 +428,7 @@ GUS = [
         judge="gy",
         dongs=[("yci_gimnyangjang", "김량장동", "김량장"), ("yci_yeokbuk", "역북동", "역북"), ("yci_samga", "삼가동", "삼가"), ("yci_nam", "남동", "남동"), ("yci_yubang", "유방동", "유방"), ("yci_gorim", "고림동", "고림"), ("yci_mapyeong", "마평동", "마평"), ("yci_unhak", "운학동", "운학"), ("yci_ho", "호동", "호동"), ("yci_haegok", "해곡동", "해곡"), ("yci_pogok", "포곡읍", "포곡"), ("yci_mohyeon", "모현읍", "모현"), ("yci_idong", "이동읍", "이동"), ("yci_namsa", "남사읍", "남사"), ("yci_yangji", "양지읍", "양지"), ("yci_wonsam", "원삼면", "원삼"), ("yci_baegam", "백암면", "백암")],
         aliases={"삼계리": "yci_pogok", "금어리": "yci_pogok", "둔전리": "yci_pogok", "영문리": "yci_pogok", "마성리": "yci_pogok", "가실리": "yci_pogok", "전대리": "yci_pogok", "유운리": "yci_pogok", "신원리": "yci_pogok", "왕산리": "yci_mohyeon", "갈담리": "yci_mohyeon", "초부리": "yci_mohyeon", "일산리": "yci_mohyeon", "매산리": "yci_mohyeon", "동림리": "yci_mohyeon", "능원리": "yci_mohyeon", "오산리": "yci_mohyeon", "송전리": "yci_idong", "어비리": "yci_idong", "묘봉리": "yci_idong", "화산리": "yci_idong", "시미리": "yci_idong", "덕성리": "yci_idong", "묵리": "yci_idong", "천리": "yci_idong", "서리": "yci_idong", "봉무리": "yci_namsa", "북리": "yci_namsa", "통삼리": "yci_namsa", "봉명리": "yci_namsa", "진목리": "yci_namsa", "원암리": "yci_namsa", "전궁리": "yci_namsa", "방아리": "yci_namsa", "창리": "yci_namsa", "아곡리": "yci_namsa", "완장리": "yci_namsa", "양지리": "yci_yangji", "남곡리": "yci_yangji", "평창리": "yci_yangji", "제일리": "yci_yangji", "추계리": "yci_yangji", "식금리": "yci_yangji", "정수리": "yci_yangji", "대대리": "yci_yangji", "주북리": "yci_yangji", "송문리": "yci_yangji", "고당리": "yci_wonsam", "사암리": "yci_wonsam", "좌항리": "yci_wonsam", "맹리": "yci_wonsam", "미평리": "yci_wonsam", "가재월리": "yci_wonsam", "두창리": "yci_wonsam", "독성리": "yci_wonsam", "죽능리": "yci_wonsam", "목신리": "yci_wonsam", "학일리": "yci_wonsam", "문촌리": "yci_wonsam", "백암리": "yci_baegam", "박곡리": "yci_baegam", "백봉리": "yci_baegam", "고안리": "yci_baegam", "옥산리": "yci_baegam", "장평리": "yci_baegam", "석천리": "yci_baegam", "용천리": "yci_baegam", "근삼리": "yci_baegam", "근창리": "yci_baegam", "근곡리": "yci_baegam", "가창리": "yci_baegam", "가좌리": "yci_baegam", "양지면": "yci_yangji", "모현면": "yci_mohyeon", "이동면": "yci_idong", "남사면": "yci_namsa"},
-        zoneSource="국토교통부 브이월드 연속주제 정비구역(LSMD_CONT_UD602_경기, 2026.12 기준, 용인시 41460 13개 피처 중 처인구 공개 경계 6곳 — 처인1·모현1·용인7·용인2·이동2·김량주공아파트(용인1구역)) · 경기도 도시정비사업 추진현황(2026 3분기, 2026-09-30 기준) · 경기도 가로주택정비사업 추진현황(2026.8) · 용인시 고시·공고(2025~2026)",
+        zoneSource="국토교통부 용도지역지구정보(도시및주거환경정비/정비구역, CC BY, 2026-12-09 기준, 용인시 41460 13개 피처 중 처인구 공개 경계 6곳 — 처인1·모현1·용인7·용인2·이동2·김량주공아파트(용인1구역)) · 경기도 도시정비사업 추진현황(2026 3분기, 2026-09-30 기준) · 경기도 가로주택정비사업 추진현황(2026.8) · 용인시 고시·공고(2025~2026)",
     ),
     dict(
         key="hanam", name="하남시", short="하남", region="경기도", file="hanam.json",
@@ -439,7 +439,7 @@ GUS = [
         judge="gy",
         dongs=[("hn_cheonhyeon", "천현동", "천현"), ("hn_hasangok", "하산곡동", "하산곡"), ("hn_changwoo", "창우동", "창우"), ("hn_baealmi", "배알미동", "배알미"), ("hn_sangsangok", "상산곡동", "상산곡"), ("hn_sinjang", "신장동", "신장"), ("hn_dangjeong", "당정동", "당정"), ("hn_deokpung", "덕풍동", "덕풍"), ("hn_mangwol", "망월동", "망월"), ("hn_pungsan", "풍산동", "풍산"), ("hn_misa", "미사동", "미사"), ("hn_seondong", "선동", "선동"), ("hn_gambuk", "감북동", "감북"), ("hn_gamil", "감일동", "감일"), ("hn_gami", "감이동", "감이"), ("hn_hakam", "학암동", "학암"), ("hn_gyosan", "교산동", "교산"), ("hn_chungung", "춘궁동", "춘궁"), ("hn_hasachang", "하사창동", "하사창"), ("hn_sangsachang", "상사창동", "상사창"), ("hn_hang", "항동", "항"), ("hn_choil", "초일동", "초일"), ("hn_choi", "초이동", "초이"), ("hn_gwangam", "광암동", "광암")],
         aliases={},
-        zoneSource="국토교통부 브이월드 연속주제 정비구역(LSMD_CONT_UD602_경기, 2026.12 기준, 하남시 41450 1개 피처 — 하남시청역일원) · 경기도 도시정비사업 추진현황(2026 3분기, 2026-09-30 기준) · 경기도 가로주택정비사업 추진현황(2026.8) · 하남시 고시·공고(2025~2026)",
+        zoneSource="국토교통부 용도지역지구정보(도시및주거환경정비/정비구역, CC BY, 2026-12-09 기준, 하남시 41450 1개 피처 — 하남시청역일원) · 경기도 도시정비사업 추진현황(2026 3분기, 2026-09-30 기준) · 경기도 가로주택정비사업 추진현황(2026.8) · 하남시 고시·공고(2025~2026)",
     ),
     dict(
         key="namyangju", name="남양주시", short="남양주", region="경기도", file="namyangju.json",
@@ -450,7 +450,7 @@ GUS = [
         judge="gy",
         dongs=[("nj_hopyeong", "호평동", "호평"), ("nj_pyeongnae", "평내동", "평내"), ("nj_geumgok", "금곡동", "금곡"), ("nj_ilpae", "일패동", "일패"), ("nj_ipae", "이패동", "이패"), ("nj_sampae", "삼패동", "삼패"), ("nj_suseok", "수석동", "수석"), ("nj_jigeum", "지금동", "지금"), ("nj_donong", "도농동", "도농"), ("nj_byeollae", "별내동", "별내"), ("nj_dasan", "다산동", "다산"), ("nj_wabu", "와부읍", "와부"), ("nj_jinjeop", "진접읍", "진접"), ("nj_hwado", "화도읍", "화도"), ("nj_jingeon", "진건읍", "진건"), ("nj_onam", "오남읍", "오남"), ("nj_toegyewon", "퇴계원읍", "퇴계원"), ("nj_byeollaemyeon", "별내면", "별내면"), ("nj_sudong", "수동면", "수동"), ("nj_joan", "조안면", "조안")],
         aliases={"덕소리": "nj_wabu", "도곡리": "nj_wabu", "월문리": "nj_wabu", "율석리": "nj_wabu", "팔당리": "nj_wabu", "금곡리": "nj_jinjeop", "내각리": "nj_jinjeop", "내곡리": "nj_jinjeop", "부평리": "nj_jinjeop", "연평리": "nj_jinjeop", "장현리": "nj_jinjeop", "진벌리": "nj_jinjeop", "팔야리": "nj_jinjeop", "마석우리": "nj_hwado", "묵현리": "nj_hwado", "창현리": "nj_hwado", "녹촌리": "nj_hwado", "차산리": "nj_hwado", "가곡리": "nj_hwado", "월산리": "nj_hwado", "답내리": "nj_hwado", "구암리": "nj_hwado", "금남리": "nj_hwado", "배양리": "nj_jingeon", "사능리": "nj_jingeon", "송능리": "nj_jingeon", "신월리": "nj_jingeon", "용정리": "nj_jingeon", "진관리": "nj_jingeon", "양지리": "nj_onam", "오남리": "nj_onam", "팔현리": "nj_onam", "퇴계원리": "nj_toegyewon", "광전리": "nj_byeollaemyeon", "용암리": "nj_byeollaemyeon", "청학리": "nj_byeollaemyeon", "내방리": "nj_sudong", "송천리": "nj_sudong", "수산리": "nj_sudong", "외방리": "nj_sudong", "운수리": "nj_sudong", "입석리": "nj_sudong", "지둔리": "nj_sudong", "능내리": "nj_joan", "조안리": "nj_joan", "진중리": "nj_joan", "송촌리": "nj_joan", "삼봉리": "nj_joan", "시우리": "nj_joan", "덕송리": "nj_byeollae", "화접리": "nj_byeollae", "와부면": "nj_wabu", "진접면": "nj_jinjeop", "화도면": "nj_hwado", "진건면": "nj_jingeon", "오남면": "nj_onam", "퇴계원면": "nj_toegyewon"},
-        zoneSource="국토교통부 브이월드 연속주제 정비구역(LSMD_CONT_UD602_경기, 2026.12 기준, 남양주시 41360 28개 피처 중 공개 경계 27곳 — 덕소·지금도농 재정비촉진구역 15곳 + 일반정비구역 12곳) · 남양주시 재정비촉진사업 현황(2026 3분기) · 경기도 도시정비사업 추진현황(2026 3분기, 2026-09-30 기준) · 경기도 가로주택정비사업 추진현황(2026.8) · 남양주시 고시·공고(2026)",
+        zoneSource="국토교통부 용도지역지구정보(도시및주거환경정비/정비구역, CC BY, 2026-12-09 기준, 남양주시 41360 28개 피처 중 공개 경계 27곳 — 덕소·지금도농 재정비촉진구역 15곳 + 일반정비구역 12곳) · 남양주시 재정비촉진사업 현황(2026 3분기) · 경기도 도시정비사업 추진현황(2026 3분기, 2026-09-30 기준) · 경기도 가로주택정비사업 추진현황(2026.8) · 남양주시 고시·공고(2026)",
     ),
     dict(
         key="guri", name="구리시", short="구리", region="경기도", file="guri.json",
@@ -461,7 +461,7 @@ GUS = [
         judge="gy",
         dongs=[("gr_galmae", "갈매동", "갈매"), ("gr_sano", "사노동", "사노"), ("gr_inchang", "인창동", "인창"), ("gr_gyomun", "교문동", "교문"), ("gr_sutaek", "수택동", "수택"), ("gr_acheon", "아천동", "아천"), ("gr_topyeong", "토평동", "토평")],
         aliases={},
-        zoneSource="국토교통부 브이월드 연속주제 정비구역(LSMD_CONT_UD602_경기, 2026.12 기준, 구리시 41310 4개 피처 — 수택E구역·딸기원2지구·수택동 재개발·인창C구역) · 경기도 도시정비사업 추진현황(2026 3분기, 2026-09-30 기준) · 경기도 가로주택정비사업 추진현황(2026.8) · 구리시 도시재정비센터·구리시 고시·공고(2025~2026)",
+        zoneSource="국토교통부 용도지역지구정보(도시및주거환경정비/정비구역, CC BY, 2026-12-09 기준, 구리시 41310 4개 피처 — 수택E구역·딸기원2지구·수택동 재개발·인창C구역) · 경기도 도시정비사업 추진현황(2026 3분기, 2026-09-30 기준) · 경기도 가로주택정비사업 추진현황(2026.8) · 구리시 도시재정비센터·구리시 고시·공고(2025~2026)",
     ),
     dict(
         key="uijeongbu", name="의정부시", short="의정부", region="경기도", file="uijeongbu.json",
@@ -472,7 +472,7 @@ GUS = [
         judge="gy",
         dongs=[("ujb_jeongbu", "의정부동", "의정부"), ("ujb_howon", "호원동", "호원"), ("ujb_jangam", "장암동", "장암"), ("ujb_singok", "신곡동", "신곡"), ("ujb_yonghyeon", "용현동", "용현"), ("ujb_millak", "민락동", "민락"), ("ujb_nakyang", "낙양동", "낙양"), ("ujb_jail", "자일동", "자일"), ("ujb_geumo", "금오동", "금오"), ("ujb_ganeung", "가능동", "가능"), ("ujb_nogyang", "녹양동", "녹양"), ("ujb_gosan", "고산동", "고산"), ("ujb_sangok", "산곡동", "산곡")],
         aliases={},
-        zoneSource="국토교통부 브이월드 연속주제 정비구역(LSMD_CONT_UD602_경기, 2026.12 기준, 의정부시 41150 18개 피처 — 가능3·4·6·8·11·가능중앙·가재울·금오1·의정부9·의정부역2·중앙1·중앙3·장암1·2·3·5·6·호원2) · 경기도 도시정비사업 추진현황(2026 3분기, 2026-09-30 기준) · 경기도 가로주택정비사업 추진현황(2026.8) · 의정부시 고시·공고(2022~2026)",
+        zoneSource="국토교통부 용도지역지구정보(도시및주거환경정비/정비구역, CC BY, 2026-12-09 기준, 의정부시 41150 18개 피처 — 가능3·4·6·8·11·가능중앙·가재울·금오1·의정부9·의정부역2·중앙1·중앙3·장암1·2·3·5·6·호원2) · 경기도 도시정비사업 추진현황(2026 3분기, 2026-09-30 기준) · 경기도 가로주택정비사업 추진현황(2026.8) · 의정부시 고시·공고(2022~2026)",
     ),
     dict(
         key="gimpo", name="김포시", short="김포", region="경기도", file="gimpo.json",
@@ -483,7 +483,7 @@ GUS = [
         judge="gy",
         dongs=[("gp_bukbyeon", "북변동", "북변"), ("gp_geolpo", "걸포동", "걸포"), ("gp_unyang", "운양동", "운양"), ("gp_janggi", "장기동", "장기"), ("gp_gamjeong", "감정동", "감정"), ("gp_sau", "사우동", "사우"), ("gp_pungmu", "풍무동", "풍무"), ("gp_masan", "마산동", "마산"), ("gp_gurae", "구래동", "구래"), ("gp_tongjin", "통진읍", "통진"), ("gp_gochon", "고촌읍", "고촌"), ("gp_yangchon", "양촌읍", "양촌"), ("gp_daegot", "대곶면", "대곶"), ("gp_wolgot", "월곶면", "월곶"), ("gp_haseong", "하성면", "하성")],
         aliases={"도사리": "gp_tongjin", "마송리": "gp_tongjin", "서암리": "gp_tongjin", "수참리": "gp_tongjin", "가현리": "gp_tongjin", "동을산리": "gp_tongjin", "귀전리": "gp_tongjin", "고정리": "gp_tongjin", "옹정리": "gp_tongjin", "향산리": "gp_gochon", "풍곡리": "gp_gochon", "태리": "gp_gochon", "신곡리": "gp_gochon", "전호리": "gp_gochon", "양곡리": "gp_yangchon", "누산리": "gp_yangchon", "석모리": "gp_yangchon", "대포리": "gp_yangchon", "학운리": "gp_yangchon", "유현리": "gp_yangchon", "흥신리": "gp_yangchon", "대능리": "gp_daegot", "대벽리": "gp_daegot", "약암리": "gp_daegot", "상마리": "gp_daegot", "율생리": "gp_daegot", "초원지리": "gp_daegot", "거물대리": "gp_daegot", "오니산리": "gp_daegot", "송마리": "gp_daegot", "석정리": "gp_daegot", "쇄암리": "gp_daegot", "신안리": "gp_daegot", "대명리": "gp_daegot", "군하리": "gp_wolgot", "고막리": "gp_wolgot", "갈산리": "gp_wolgot", "고양리": "gp_wolgot", "포내리": "gp_wolgot", "성동리": "gp_wolgot", "보구곶리": "gp_wolgot", "용강리": "gp_wolgot", "조강리": "gp_wolgot", "개곡리": "gp_wolgot", "석탄리": "gp_haseong", "마곡리": "gp_haseong", "후평리": "gp_haseong", "마조리": "gp_haseong", "시암리": "gp_haseong", "마근포리": "gp_haseong", "가금리": "gp_haseong", "양택리": "gp_haseong", "원산리": "gp_haseong", "하사리": "gp_haseong", "봉성리": "gp_haseong", "전류리": "gp_haseong", "고촌면": "gp_gochon", "양촌면": "gp_yangchon", "통진면": "gp_tongjin", "구래리": "gp_gurae", "마산리": "gp_masan"},
-        zoneSource="국토교통부 브이월드 연속주제 정비구역(LSMD_CONT_UD602_경기, 2026.12 기준, 김포시 41570 6개 피처 중 정비사업 5곳 — 재정비촉진구역 북변3·4·5구역 · 주거환경개선 서암·양곡마을 / 도시계획시설사업 북변6 제외) · 경기도 도시정비사업 추진현황(2026 3분기, 2026-09-30 기준) · 김포시 고시·공고(2019~2026)",
+        zoneSource="국토교통부 용도지역지구정보(도시및주거환경정비/정비구역, CC BY, 2026-12-09 기준, 김포시 41570 6개 피처 중 정비사업 5곳 — 재정비촉진구역 북변3·4·5구역 · 주거환경개선 서암·양곡마을 / 도시계획시설사업 북변6 제외) · 경기도 도시정비사업 추진현황(2026 3분기, 2026-09-30 기준) · 김포시 고시·공고(2019~2026)",
     ),
     dict(
         key="gwangju", name="광주시", short="광주", region="경기도", file="gwangju.json",
@@ -494,7 +494,7 @@ GUS = [
         judge="gy",
         dongs=[("gj_gyongan", "경안동", "경안"), ("gj_ssangnyeong", "쌍령동", "쌍령"), ("gj_songjeong", "송정동", "송정"), ("gj_hoedeok", "회덕동", "회덕"), ("gj_tanbeol", "탄벌동", "탄벌"), ("gj_mokhyeon", "목현동", "목현"), ("gj_sam", "삼동", "삼"), ("gj_jungdae", "중대동", "중대"), ("gj_jik", "직동", "직"), ("gj_taejeon", "태전동", "태전"), ("gj_jangji", "장지동", "장지"), ("gj_yeok", "역동", "역"), ("gj_mok", "목동", "목"), ("gj_gosan", "고산동", "고산"), ("gj_sinhyeon", "신현동", "신현"), ("gj_neungpyeong", "능평동", "능평"), ("gj_munhyeong", "문형동", "문형"), ("gj_chuja", "추자동", "추자"), ("gj_maesan", "매산동", "매산"), ("gj_yangbeol", "양벌동", "양벌"), ("gj_chowol", "초월읍", "초월"), ("gj_gonjiam", "곤지암읍", "곤지암"), ("gj_docheok", "도척면", "도척"), ("gj_toechon", "퇴촌면", "퇴촌"), ("gj_namjong", "남종면", "남종"), ("gj_namhansanseong", "남한산성면", "남한산성")],
         aliases={"대쌍령리": "gj_chowol", "쌍동리": "gj_chowol", "산이리": "gj_chowol", "늑현리": "gj_chowol", "학동리": "gj_chowol", "선동리": "gj_chowol", "용수리": "gj_chowol", "신월리": "gj_chowol", "지월리": "gj_chowol", "무갑리": "gj_chowol", "서하리": "gj_chowol", "도평리": "gj_chowol", "곤지암리": "gj_gonjiam", "수양리": "gj_gonjiam", "신촌리": "gj_gonjiam", "봉현리": "gj_gonjiam", "부항리": "gj_gonjiam", "이선리": "gj_gonjiam", "만선리": "gj_gonjiam", "유사리": "gj_gonjiam", "삼합리": "gj_gonjiam", "건업리": "gj_gonjiam", "장심리": "gj_gonjiam", "연곡리": "gj_gonjiam", "오향리": "gj_gonjiam", "열미리": "gj_gonjiam", "신대리": "gj_gonjiam", "삼리": "gj_gonjiam", "노곡리": "gj_docheok", "유정리": "gj_docheok", "방도리": "gj_docheok", "추곡리": "gj_docheok", "상림리": "gj_docheok", "도웅리": "gj_docheok", "궁평리": "gj_docheok", "진우리": "gj_docheok", "광동리": "gj_toechon", "관음리": "gj_toechon", "우산리": "gj_toechon", "영동리": "gj_toechon", "도수리": "gj_toechon", "오리": "gj_toechon", "도마리": "gj_toechon", "무수리": "gj_toechon", "원당리": "gj_toechon", "정지리": "gj_toechon", "분원리": "gj_namjong", "금사리": "gj_namjong", "이석리": "gj_namjong", "삼성리": "gj_namjong", "귀여리": "gj_namjong", "검천리": "gj_namjong", "수청리": "gj_namjong", "우천리": "gj_namjong", "산성리": "gj_namhansanseong", "엄미리": "gj_namhansanseong", "광지원리": "gj_namhansanseong", "상번천리": "gj_namhansanseong", "하번천리": "gj_namhansanseong", "오전리": "gj_namhansanseong", "불당리": "gj_namhansanseong", "검복리": "gj_namhansanseong", "실촌읍": "gj_gonjiam", "실촌면": "gj_gonjiam", "중부면": "gj_namhansanseong", "초월면": "gj_chowol"},
-        zoneSource="국토교통부 브이월드 연속주제 정비구역(LSMD_CONT_UD602_경기, 2026.12 기준)에 광주시(41610) 공개 경계 0피처 · 경기도 도시정비사업 추진현황(2026 3분기, 2026-09-30 기준) 24개 시에 광주시 없음(0행) · 국토교통부 전국 도시정비사업 통합 데이터(2026-05-18) 경기도 광주시 0행 · 광주시 고시·공고·GH 확인상 2026-12-27 기준 지정 정비구역 없음 — 공공재개발 역동구역은 후보지·정비계획 입안제안 단계(지정 전, 2027 상반기 예정), 가로주택 경안동 38-20은 조합 미설립·사업취소·사업중단, 광주상설시장 정비사업은 전통시장법 사업으로 제외",
+        zoneSource="국토교통부 용도지역지구정보(도시및주거환경정비/정비구역, CC BY, 2026-12-09 기준)에 광주시(41610) 공개 경계 0피처 · 경기도 도시정비사업 추진현황(2026 3분기, 2026-09-30 기준) 24개 시에 광주시 없음(0행) · 국토교통부 전국 도시정비사업 통합 데이터(2026-05-18) 경기도 광주시 0행 · 광주시 고시·공고·GH 확인상 2026-12-27 기준 지정 정비구역 없음 — 공공재개발 역동구역은 후보지·정비계획 입안제안 단계(지정 전, 2027 상반기 예정), 가로주택 경안동 38-20은 조합 미설립·사업취소·사업중단, 광주상설시장 정비사업은 전통시장법 사업으로 제외",
     ),
     dict(
         key="yangju", name="양주시", short="양주", region="경기도", file="yangju.json",
@@ -505,7 +505,7 @@ GUS = [
         judge="gy",
         dongs=[("yj_yuyang", "유양동", "유양"), ("yj_eodun", "어둔동", "어둔"), ("yj_nambang", "남방동", "남방"), ("yj_majeon", "마전동", "마전"), ("yj_sanbuk", "산북동", "산북"), ("yj_gwangsa", "광사동", "광사"), ("yj_mansong", "만송동", "만송"), ("yj_samsung", "삼숭동", "삼숭"), ("yj_goeup", "고읍동", "고읍"), ("yj_deokjeong", "덕정동", "덕정"), ("yj_bongyang", "봉양동", "봉양"), ("yj_hoeam", "회암동", "회암"), ("yj_yuljeong", "율정동", "율정"), ("yj_okjeong", "옥정동", "옥정"), ("yj_goam", "고암동", "고암"), ("yj_deokgye", "덕계동", "덕계"), ("yj_hoeyeong", "회정동", "회정"), ("yj_baekseok", "백석읍", "백석"), ("yj_eunhyeon", "은현면", "은현"), ("yj_nam", "남면", "남"), ("yj_gwangjeok", "광적면", "광적"), ("yj_jangheung", "장흥면", "장흥")],
         aliases={"방성리": "yj_baekseok", "오산리": "yj_baekseok", "복지리": "yj_baekseok", "가업리": "yj_baekseok", "홍죽리": "yj_baekseok", "연곡리": "yj_baekseok", "기산리": "yj_baekseok", "용암리": "yj_eunhyeon", "선암리": "yj_eunhyeon", "운암리": "yj_eunhyeon", "봉암리": "yj_eunhyeon", "하패리": "yj_eunhyeon", "도하리": "yj_eunhyeon", "신산리": "yj_nam", "신암리": "yj_nam", "구암리": "yj_nam", "경신리": "yj_nam", "입암리": "yj_nam", "황방리": "yj_nam", "한산리": "yj_nam", "상수리": "yj_nam", "두곡리": "yj_nam", "매곡리": "yj_nam", "가납리": "yj_gwangjeok", "광석리": "yj_gwangjeok", "우고리": "yj_gwangjeok", "비암리": "yj_gwangjeok", "효촌리": "yj_gwangjeok", "덕도리": "yj_gwangjeok", "석우리": "yj_gwangjeok", "교현리": "yj_jangheung", "울대리": "yj_jangheung", "부곡리": "yj_jangheung", "석현리": "yj_jangheung", "일영리": "yj_jangheung", "삼상리": "yj_jangheung", "삼하리": "yj_jangheung", "백석면": "yj_baekseok"},
-        zoneSource="국토교통부 브이월드 연속주제 정비구역(LSMD_CONT_UD602_경기, 2026.12 기준)에 양주시(41630) 공개 경계 0피처 · 경기도 도시정비사업 추진현황(2026 3분기, 2026-09-30 기준) 일반정비구역 576행에 양주시 0행 · 국토교통부 전국 도시정비사업 통합 데이터(2026-05-18) 경기도 양주시 0행 · 경기도 가로주택정비사업 추진현황(2026.8) 양주시 0행 · 양주시 고시·공고 확인상 2026-12-27 기준 지정 정비구역 없음 — 덕계5구역은 정비예정구역 단계(2026-06-08 공개 서비스 확인), 신산Ⅰ·Ⅱ·덕계Ⅰ·Ⅱ·Ⅳ는 2021-11-15 정비예정구역 해제, 회정·용암1지구·백석지구 등은 도시개발사업, 덕계공업지구 특별계획구역은 지구단위계획 특별계획구역으로 제외",
+        zoneSource="국토교통부 용도지역지구정보(도시및주거환경정비/정비구역, CC BY, 2026-12-09 기준)에 양주시(41630) 공개 경계 0피처 · 경기도 도시정비사업 추진현황(2026 3분기, 2026-09-30 기준) 일반정비구역 576행에 양주시 0행 · 국토교통부 전국 도시정비사업 통합 데이터(2026-05-18) 경기도 양주시 0행 · 경기도 가로주택정비사업 추진현황(2026.8) 양주시 0행 · 양주시 고시·공고 확인상 2026-12-27 기준 지정 정비구역 없음 — 덕계5구역은 정비예정구역 단계(2026-06-08 공개 서비스 확인), 신산Ⅰ·Ⅱ·덕계Ⅰ·Ⅱ·Ⅳ는 2021-11-15 정비예정구역 해제, 회정·용암1지구·백석지구 등은 도시개발사업, 덕계공업지구 특별계획구역은 지구단위계획 특별계획구역으로 제외",
     ),
     dict(
         key="bupyeong", name="부평구", short="부평", region="인천광역시", file="bupyeong.json",
@@ -516,7 +516,7 @@ GUS = [
         judge="gy",
         dongs=[("bp_bupyeong", "부평동", "부평"), ("bp_sipjeong", "십정동", "십정"), ("bp_sangok", "산곡동", "산곡"), ("bp_cheongcheon", "청천동", "청천"), ("bp_samsan", "삼산동", "삼산"), ("bp_galsan", "갈산동", "갈산"), ("bp_bugae", "부개동", "부개"), ("bp_ilsin", "일신동", "일신"), ("bp_gusan", "구산동", "구산")],
         aliases={},
-        zoneSource="인천광역시 도시 및 주거환경 정비사업 추진현황(2026-11-30 기준) · 인천광역시 소규모주택정비사업 추진현황(2026-09-30) · 인천광역시·부평구 고시·공고(2023~2026) · 국토교통부 브이월드 연속주제 정비구역(LSMD_CONT_UD602_인천, 2026.12 기준, 부평구 28237 32개 피처 중 정비사업 28곳)",
+        zoneSource="인천광역시 도시 및 주거환경 정비사업 추진현황(2026-11-30 기준) · 인천광역시 소규모주택정비사업 추진현황(2026-09-30) · 인천광역시·부평구 고시·공고(2023~2026) · 국토교통부 용도지역지구정보(도시및주거환경정비/정비구역, CC BY, 2026-12-09 기준, 부평구 28237 32개 피처 중 정비사업 28곳)",
     ),
     dict(
         key="gyeyang", name="계양구", short="계양", region="인천광역시", file="gyeyang.json",
@@ -527,7 +527,7 @@ GUS = [
         judge="gy",
         dongs=[("gy_hyoseong", "효성동", "효성"), ("gy_gyesan", "계산동", "계산"), ("gy_jakjeon", "작전동", "작전"), ("gy_seoun", "서운동", "서운"), ("gy_imhak", "임학동", "임학"), ("gy_yongjong", "용종동", "용종"), ("gy_byeongbang", "병방동", "병방"), ("gy_bangchuk", "방축동", "방축"), ("gy_bakchon", "박촌동", "박촌"), ("gy_dongyang", "동양동", "동양"), ("gy_gyulhyeon", "귤현동", "귤현"), ("gy_sangya", "상야동", "상야"), ("gy_haya", "하야동", "하야"), ("gy_pyeong", "평동", "평"), ("gy_nooji", "노오지동", "노오지"), ("gy_seonjuji", "선주지동", "선주지"), ("gy_ihwa", "이화동", "이화"), ("gy_oryu", "오류동", "오류"), ("gy_galhyeon", "갈현동", "갈현"), ("gy_duksil", "둑실동", "둑실"), ("gy_moksang", "목상동", "목상"), ("gy_danam", "다남동", "다남"), ("gy_janggi", "장기동", "장기")],
         aliases={},
-        zoneSource="인천광역시 도시 및 주거환경 정비사업 추진현황(2026-11-30 기준) · 인천광역시 소규모주택정비사업 추진현황(2026-09-30) · 인천광역시·계양구 고시·공고(2025~2026) · 국토교통부 브이월드 연속주제 정비구역(LSMD_CONT_UD602_인천, 2026.12 기준, 계양구 28245 7개 피처 = 7곳)",
+        zoneSource="인천광역시 도시 및 주거환경 정비사업 추진현황(2026-11-30 기준) · 인천광역시 소규모주택정비사업 추진현황(2026-09-30) · 인천광역시·계양구 고시·공고(2025~2026) · 국토교통부 용도지역지구정보(도시및주거환경정비/정비구역, CC BY, 2026-12-09 기준, 계양구 28245 7개 피처 = 7곳)",
     ),
     dict(
         key="namdong", name="남동구", short="남동", region="인천광역시", file="namdong.json",
@@ -538,7 +538,7 @@ GUS = [
         judge="gy",
         dongs=[("nd_guwol", "구월동", "구월"), ("nd_ganseok", "간석동", "간석"), ("nd_mansu", "만수동", "만수"), ("nd_jangsu", "장수동", "장수"), ("nd_seochang", "서창동", "서창"), ("nd_unyeon", "운연동", "운연"), ("nd_namchon", "남촌동", "남촌"), ("nd_susan", "수산동", "수산"), ("nd_dorim", "도림동", "도림"), ("nd_nonhyeon", "논현동", "논현"), ("nd_gojan", "고잔동", "고잔")],
         aliases={},
-        zoneSource="인천광역시 도시 및 주거환경 정비사업 추진현황(2026-11-30 기준) · 인천광역시 소규모주택정비사업 추진현황(2026-09-30) · 남동구 사업추진현황·남동구 고시(2023~2026) · 국토교통부 브이월드 연속주제 정비구역(LSMD_CONT_UD602_인천, 2026.12 기준, 남동구 28200 20개 피처 중 정비사업 10곳 — 백운주택1·간석초교주변 다복마을 완료 포함)",
+        zoneSource="인천광역시 도시 및 주거환경 정비사업 추진현황(2026-11-30 기준) · 인천광역시 소규모주택정비사업 추진현황(2026-09-30) · 남동구 사업추진현황·남동구 고시(2023~2026) · 국토교통부 용도지역지구정보(도시및주거환경정비/정비구역, CC BY, 2026-12-09 기준, 남동구 28200 20개 피처 중 정비사업 10곳 — 백운주택1·간석초교주변 다복마을 완료 포함)",
     ),
     dict(
         key="seohae", name="서해구", short="서해", region="인천광역시", file="seohae.json",
@@ -549,7 +549,7 @@ GUS = [
         judge="gy",
         dongs=[("sh_geomam", "검암동", "검암"), ("sh_gyeongseo", "경서동", "경서"), ("sh_gongchon", "공촌동", "공촌"), ("sh_yeonhui", "연희동", "연희"), ("sh_simgok", "심곡동", "심곡"), ("sh_gajeong", "가정동", "가정"), ("sh_sinhyeon", "신현동", "신현"), ("sh_seongnam", "석남동", "석남"), ("sh_wonchang", "원창동", "원창"), ("sh_gajwa", "가좌동", "가좌"), ("sh_cheongna", "청라동", "청라")],
         aliases={}, sigu_aliases=["서구"],
-        zoneSource="인천광역시 도시 및 주거환경 정비사업 추진현황(2026-11-30 기준) · 인천광역시 소규모주택정비사업 추진현황(2026-09-30) · 인천광역시·서해구 고시·공고(2025~2026) · 국토교통부 브이월드 연속주제 정비구역(LSMD_CONT_UD602_인천, 2026.12 기준, 서해구 28275 11개 피처 — 신현동287-58·가좌진주1차·태화아파트 + 완료된 재건축 5곳)",
+        zoneSource="인천광역시 도시 및 주거환경 정비사업 추진현황(2026-11-30 기준) · 인천광역시 소규모주택정비사업 추진현황(2026-09-30) · 인천광역시·서해구 고시·공고(2025~2026) · 국토교통부 용도지역지구정보(도시및주거환경정비/정비구역, CC BY, 2026-12-09 기준, 서해구 28275 12개 피처 — 신현동287-58·가좌진주1차·태화아파트 + 완료된 재건축 5곳 + 가정동 520-25 재개발(2026-12-03 지정))",
     ),
     dict(
         key="geomdan", name="검단구", short="검단", region="인천광역시", file="geomdan.json",
@@ -560,7 +560,7 @@ GUS = [
         judge="gy",
         dongs=[("gd_baekseok", "백석동", "백석"), ("gd_sicheon", "시천동", "시천"), ("gd_majeon", "마전동", "마전"), ("gd_dangha", "당하동", "당하"), ("gd_wondang", "원당동", "원당"), ("gd_daegok", "대곡동", "대곡"), ("gd_geumgok", "금곡동", "금곡"), ("gd_oryu", "오류동", "오류"), ("gd_wanggil", "왕길동", "왕길"), ("gd_bullo", "불로동", "불로")],
         aliases={}, sigu_aliases=["서구"],
-        zoneSource="인천광역시 도시 및 주거환경 정비사업 추진현황(2026-11-30 기준) · 국토교통부 브이월드 연속주제 정비구역(2026.12)에 검단구 공개 경계 없음(검단구 정비구역 지정 없음 — 주거환경개선 사업지 선정 1곳 제외)",
+        zoneSource="인천광역시 도시 및 주거환경 정비사업 추진현황(2026-11-30 기준) · 국토교통부 용도지역지구정보(도시및주거환경정비/정비구역, CC BY, 2026-12-09 기준)에 검단구 공개 경계 없음(검단구 정비구역 지정 없음 — 주거환경개선 사업지 선정 1곳 제외)",
     ),
     dict(
         key="michuhol", name="미추홀구", short="미추홀", region="인천광역시", file="michuhol.json",
@@ -571,7 +571,7 @@ GUS = [
         judge="gy",
         dongs=[("mh_sungui", "숭의동", "숭의"), ("mh_yonghyeon", "용현동", "용현"), ("mh_hagik", "학익동", "학익"), ("mh_dohwa", "도화동", "도화"), ("mh_juan", "주안동", "주안"), ("mh_gwangyo", "관교동", "관교"), ("mh_munhak", "문학동", "문학")],
         aliases={}, sigu_aliases=["남구"],
-        zoneSource="인천광역시 도시 및 주거환경 정비사업 추진현황(2026-11-30 기준) · 인천광역시 소규모주택정비사업 추진현황(2026-09-30) · 미추홀구 고시·공고(2022~2026) · 국토교통부 브이월드 연속주제 정비구역(LSMD_CONT_UD602_인천, 2026.12 기준, 미추홀구 28177 23개 피처 중 정비사업 19곳 — 완료 정비구역 도화2·주안10·학익1·학익2 포함, 시장정비구역 2곳·해제 파편 제외)",
+        zoneSource="인천광역시 도시 및 주거환경 정비사업 추진현황(2026-11-30 기준) · 인천광역시 소규모주택정비사업 추진현황(2026-09-30) · 미추홀구 고시·공고(2022~2026) · 국토교통부 용도지역지구정보(도시및주거환경정비/정비구역, CC BY, 2026-12-09 기준, 미추홀구 28177 23개 피처 중 정비사업 19곳 — 완료 정비구역 도화2·주안10·학익1·학익2 포함, 시장정비구역 2곳·해제 파편 제외)",
     ),
     dict(
         key="yeonsu", name="연수구", short="연수", region="인천광역시", file="yeonsu.json",
@@ -582,7 +582,7 @@ GUS = [
         judge="gy",
         dongs=[("ys_okryeon", "옥련동", "옥련"), ("ys_seonhak", "선학동", "선학"), ("ys_yeonsu", "연수동", "연수"), ("ys_cheonghak", "청학동", "청학"), ("ys_dongchun", "동춘동", "동춘"), ("ys_songdo", "송도동", "송도")],
         aliases={},
-        zoneSource="인천광역시 도시 및 주거환경 정비사업 추진현황(2026-11-30 기준) · 연수구 고시·공고(2019~2026) · 국토교통부 브이월드 연속주제 정비구역(LSMD_CONT_UD602_인천, 2026.12 기준, 연수구 28185 6개 피처 중 정비사업 5곳 — 비류마을 중복 피처 1개 정리 · 완료 정비구역 옥련대진빌라주변 포함)",
+        zoneSource="인천광역시 도시 및 주거환경 정비사업 추진현황(2026-11-30 기준) · 연수구 고시·공고(2019~2026) · 국토교통부 용도지역지구정보(도시및주거환경정비/정비구역, CC BY, 2026-12-09 기준, 연수구 28185 6개 피처 중 정비사업 5곳 — 비류마을 중복 피처 1개 정리 · 완료 정비구역 옥련대진빌라주변 포함)",
     ),
     dict(
         key="jemulpo", name="제물포구", short="제물포", region="인천광역시", file="jemulpo.json",
@@ -593,7 +593,7 @@ GUS = [
         judge="gy",
         dongs=[("jp_manseok", "만석동", "만석"), ("jp_hwasu", "화수동", "화수"), ("jp_songhyeon", "송현동", "송현"), ("jp_hwapyeong", "화평동", "화평"), ("jp_changyeong", "창영동", "창영"), ("jp_geumgok", "금곡동", "금곡"), ("jp_songnim", "송림동", "송림"), ("jp_jungang1", "중앙동1가", "중앙1"), ("jp_jungang2", "중앙동2가", "중앙2"), ("jp_jungang3", "중앙동3가", "중앙3"), ("jp_jungang4", "중앙동4가", "중앙4"), ("jp_haean1", "해안동1가", "해안1"), ("jp_haean2", "해안동2가", "해안2"), ("jp_haean3", "해안동3가", "해안3"), ("jp_haean4", "해안동4가", "해안4"), ("jp_gwandong1", "관동1가", "관동1"), ("jp_gwandong2", "관동2가", "관동2"), ("jp_gwandong3", "관동3가", "관동3"), ("jp_hangdong1", "항동1가", "항동1"), ("jp_hangdong2", "항동2가", "항동2"), ("jp_hangdong3", "항동3가", "항동3"), ("jp_hangdong4", "항동4가", "항동4"), ("jp_hangdong5", "항동5가", "항동5"), ("jp_hangdong6", "항동6가", "항동6"), ("jp_hangdong7", "항동7가", "항동7"), ("jp_songhak1", "송학동1가", "송학1"), ("jp_songhak2", "송학동2가", "송학2"), ("jp_songhak3", "송학동3가", "송학3"), ("jp_sa", "사동", "사"), ("jp_sinsaeng", "신생동", "신생"), ("jp_sinpo", "신포동", "신포"), ("jp_dap", "답동", "답"), ("jp_sinheung1", "신흥동1가", "신흥1"), ("jp_sinheung2", "신흥동2가", "신흥2"), ("jp_sinheung3", "신흥동3가", "신흥3"), ("jp_seonhwa", "선화동", "선화"), ("jp_yu", "유동", "유"), ("jp_yulmok", "율목동", "율목"), ("jp_dowon", "도원동", "도원"), ("jp_nae", "내동", "내"), ("jp_gyeong", "경동", "경동"), ("jp_yong", "용동", "용"), ("jp_inhyeon", "인현동", "인현"), ("jp_jeon", "전동", "전"), ("jp_bukseong1", "북성동1가", "북성1"), ("jp_bukseong2", "북성동2가", "북성2"), ("jp_bukseong3", "북성동3가", "북성3"), ("jp_seonrin", "선린동", "선린"), ("jp_songwol1", "송월동1가", "송월1"), ("jp_songwol2", "송월동2가", "송월2"), ("jp_songwol3", "송월동3가", "송월3")],
         aliases={}, sigu_aliases=["중구", "동구"],
-        zoneSource="인천광역시 도시 및 주거환경 정비사업 추진현황(2026-11-30 기준) · 인천광역시 소규모주택정비사업 추진현황(2026-09-30) · 인천광역시·제물포구 고시·공고(2006~2026) · 국토교통부 브이월드 연속주제 정비구역(LSMD_CONT_UD602_인천, 2026.12 기준, 제물포구 28125 18개 피처 중 정비사업 16곳 — 2026-07-01 개편으로 옛 중구(육지)·동구가 제물포구)",
+        zoneSource="인천광역시 도시 및 주거환경 정비사업 추진현황(2026-11-30 기준) · 인천광역시 소규모주택정비사업 추진현황(2026-09-30) · 인천광역시·제물포구 고시·공고(2006~2026) · 국토교통부 용도지역지구정보(도시및주거환경정비/정비구역, CC BY, 2026-12-09 기준, 제물포구 28125 18개 피처 중 정비사업 16곳 — 2026-07-01 개편으로 옛 중구(육지)·동구가 제물포구)",
     ),
     dict(
         key="yeongjong", name="영종구", short="영종", region="인천광역시", file="yeongjong.json",
@@ -604,7 +604,7 @@ GUS = [
         judge="gy",
         dongs=[("yj_jungsan", "중산동", "중산"), ("yj_unnam", "운남동", "운남"), ("yj_unseo", "운서동", "운서"), ("yj_unbuk", "운북동", "운북"), ("yj_eulwang", "을왕동", "을왕"), ("yj_nambuk", "남북동", "남북"), ("yj_deokgyo", "덕교동", "덕교"), ("yj_muui", "무의동", "무의")],
         aliases={}, sigu_aliases=["중구"],
-        zoneSource="인천광역시 도시 및 주거환경 정비사업 추진현황(2026-11-30 기준)·인천광역시 소규모주택정비사업 추진현황(2026-09-30 기준)에 영종구 지정 정비구역 없음 · 국토교통부 브이월드 연속주제 정비구역(2026.12)에 영종구 공개 경계 없음",
+        zoneSource="인천광역시 도시 및 주거환경 정비사업 추진현황(2026-11-30 기준)·인천광역시 소규모주택정비사업 추진현황(2026-09-30 기준)에 영종구 지정 정비구역 없음 · 국토교통부 용도지역지구정보(도시및주거환경정비/정비구역, CC BY, 2026-12-09 기준)에 영종구 공개 경계 없음",
     ),
     dict(
         key="ganghwa", name="강화군", short="강화", region="인천광역시", file="ganghwa.json",
@@ -615,7 +615,7 @@ GUS = [
         judge="gy",
         dongs=[("gh_ganghwa", "강화읍", "강화"), ("gh_seonwon", "선원면", "선원"), ("gh_bureun", "불은면", "불은"), ("gh_gilsang", "길상면", "길상"), ("gh_hwado", "화도면", "화도"), ("gh_yangdo", "양도면", "양도"), ("gh_naega", "내가면", "내가"), ("gh_hajeom", "하점면", "하점"), ("gh_yangsa", "양사면", "양사"), ("gh_songhae", "송해면", "송해"), ("gh_gyodong", "교동면", "교동"), ("gh_samsan", "삼산면", "삼산"), ("gh_seodo", "서도면", "서도")],
         aliases={"신문리": "gh_ganghwa", "관청리": "gh_ganghwa", "국화리": "gh_ganghwa", "남산리": "gh_ganghwa", "갑곳리": "gh_ganghwa", "용정리": "gh_ganghwa", "옥림리": "gh_ganghwa", "월곳리": "gh_ganghwa", "대산리": "gh_ganghwa", "금월리": "gh_seonwon", "연리": "gh_seonwon", "지산리": "gh_seonwon", "신정리": "gh_seonwon", "창리": "gh_seonwon", "선행리": "gh_seonwon", "냉정리": "gh_seonwon", "두운리": "gh_bureun", "고능리": "gh_bureun", "오두리": "gh_bureun", "넙성리": "gh_bureun", "신현리": "gh_bureun", "덕성리": "gh_bureun", "삼동암리": "gh_bureun", "삼성리": "gh_bureun", "온수리": "gh_gilsang", "선두리": "gh_gilsang", "동검리": "gh_gilsang", "초지리": "gh_gilsang", "장흥리": "gh_gilsang", "길직리": "gh_gilsang", "내리": "gh_hwado", "상방리": "gh_hwado", "문산리": "gh_hwado", "덕포리": "gh_hwado", "사기리": "gh_hwado", "동막리": "gh_hwado", "흥왕리": "gh_hwado", "여차리": "gh_hwado", "장화리": "gh_hwado", "길정리": "gh_yangdo", "도장리": "gh_yangdo", "조산리": "gh_yangdo", "능내리": "gh_yangdo", "하일리": "gh_yangdo", "건평리": "gh_yangdo", "삼흥리": "gh_yangdo", "인산리": "gh_yangdo", "고천리": "gh_naega", "외포리": "gh_naega", "황청리": "gh_naega", "구하리": "gh_naega", "오상리": "gh_naega", "신봉리": "gh_hajeom", "장정리": "gh_hajeom", "부근리": "gh_hajeom", "삼거리": "gh_hajeom", "신삼리": "gh_hajeom", "망월리": "gh_hajeom", "창후리": "gh_hajeom", "이강리": "gh_hajeom", "철산리": "gh_yangsa", "덕하리": "gh_yangsa", "북성리": "gh_yangsa", "교산리": "gh_yangsa", "인화리": "gh_yangsa", "솔정리": "gh_songhae", "신당리": "gh_songhae", "하도리": "gh_songhae", "상도리": "gh_songhae", "숭뢰리": "gh_songhae", "당산리": "gh_songhae", "양오리": "gh_songhae", "대룡리": "gh_gyodong", "읍내리": "gh_gyodong", "상룡리": "gh_gyodong", "봉소리": "gh_gyodong", "고구리": "gh_gyodong", "삼선리": "gh_gyodong", "인사리": "gh_gyodong", "지석리": "gh_gyodong", "무학리": "gh_gyodong", "난정리": "gh_gyodong", "서한리": "gh_gyodong", "동산리": "gh_gyodong", "양갑리": "gh_gyodong", "석모리": "gh_samsan", "상리": "gh_samsan", "하리": "gh_samsan", "석포리": "gh_samsan", "매음리": "gh_samsan", "서검리": "gh_samsan", "미법리": "gh_samsan", "주문도리": "gh_seodo", "아차도리": "gh_seodo", "볼음도리": "gh_seodo", "말도리": "gh_seodo"},
-        zoneSource="인천광역시 도시 및 주거환경 정비사업 추진현황(2026-11-30 기준) · 인천광역시·강화군 고시·공고(2025~2026) · 국토교통부 브이월드 연속주제 정비구역(LSMD_CONT_UD602_인천, 2026.12 기준, 강화군 28710 2개 피처 — 관청1리·관청3리 주거환경개선사업 정비구역)",
+        zoneSource="인천광역시 도시 및 주거환경 정비사업 추진현황(2026-11-30 기준) · 인천광역시·강화군 고시·공고(2025~2026) · 국토교통부 용도지역지구정보(도시및주거환경정비/정비구역, CC BY, 2026-12-09 기준, 강화군 28710 2개 피처 — 관청1리·관청3리 주거환경개선사업 정비구역)",
     ),
     dict(
         key="ongjin", name="옹진군", short="옹진", region="인천광역시", file="ongjin.json",
@@ -626,7 +626,7 @@ GUS = [
         judge="gy",
         dongs=[("oj_bukdo", "북도면", "북도"), ("oj_baengnyeong", "백령면", "백령"), ("oj_daecheong", "대청면", "대청"), ("oj_deokjeok", "덕적면", "덕적"), ("oj_yeongheung", "영흥면", "영흥"), ("oj_jawol", "자월면", "자월"), ("oj_yeonpyeong", "연평면", "연평")],
         aliases={"시도리": "oj_bukdo", "신도리": "oj_bukdo", "장봉리": "oj_bukdo", "모도리": "oj_bukdo", "진촌리": "oj_baengnyeong", "북포리": "oj_baengnyeong", "가을리": "oj_baengnyeong", "연화리": "oj_baengnyeong", "남포리": "oj_baengnyeong", "대청리": "oj_daecheong", "소청리": "oj_daecheong", "진리": "oj_deokjeok", "울도리": "oj_deokjeok", "서포리": "oj_deokjeok", "소야리": "oj_deokjeok", "북리": "oj_deokjeok", "문갑리": "oj_deokjeok", "백아리": "oj_deokjeok", "굴업리": "oj_deokjeok", "내리": "oj_yeongheung", "외리": "oj_yeongheung", "선재리": "oj_yeongheung", "자월리": "oj_jawol", "이작리": "oj_jawol", "승봉리": "oj_jawol", "연평리": "oj_yeonpyeong"},
-        zoneSource="인천광역시 도시 및 주거환경 정비사업 추진현황(2026-11-30 기준)·인천광역시 소규모주택정비사업 추진현황(2026-09-30 기준)에 옹진군 지정 정비구역 없음 · 국토교통부 브이월드 연속주제 정비구역(2026.12)에 옹진군 공개 경계 없음",
+        zoneSource="인천광역시 도시 및 주거환경 정비사업 추진현황(2026-11-30 기준)·인천광역시 소규모주택정비사업 추진현황(2026-09-30 기준)에 옹진군 지정 정비구역 없음 · 국토교통부 용도지역지구정보(도시및주거환경정비/정비구역, CC BY, 2026-12-09 기준)에 옹진군 공개 경계 없음",
     ),
     dict(
         key="eunpyeong", name="은평구", short="은평", file="eunpyeong.json",
@@ -1513,7 +1513,7 @@ def build_items(gu, raw_sched, raw_detail, old_items, rest_key=None, jibun_cache
     items = []
     skipped = []
     needs = []
-    stat = dict(kept=0, epsg=0, kakao=0, centroid=0, cache=0, jibun=0, jibun_new=0, jibun_missing=0, court=0, coordCheck=0)
+    stat = dict(kept=0, epsg=0, kakao=0, centroid=0, cache=0, jibun=0, jibun_new=0, jibun_missing=0, court=0, coordCheck=0, kept_coord=0)
     seen = set()
 
     for src, arr in (("sched", raw_sched), ("detail", raw_detail)):
@@ -1562,6 +1562,14 @@ def build_items(gu, raw_sched, raw_detail, old_items, rest_key=None, jibun_cache
             if jib is not None:
                 lat, lon = jib["lat"], jib["lon"]
                 coord_src = jib.get("src") or "kakao_jibun"
+            elif (old is not None and old.get("lat") is not None and old.get("lon") is not None
+                  and old.get("coordSrc") not in (None, "court") and not old.get("coordNeedsCheck")):
+                # 지번 캐시 파일(scripts/geocode_cache.json)이 저장소에서 제거된 뒤:
+                # 기존 데이터가 이미 확정한 지번 좌표를 그대로 유지한다(기존 좌표 변경 0).
+                lat, lon = old["lat"], old["lon"]
+                coord_src = old.get("coordSrc") or "kakao_jibun"
+                need_check = False
+                stat["kept_coord"] += 1
             elif court_ll is not None:
                 lat, lon = court_ll
                 coord_src = "court"
@@ -1615,6 +1623,8 @@ def build_items(gu, raw_sched, raw_detail, old_items, rest_key=None, jibun_cache
                 rec["coordLat"], rec["coordLon"] = round(court_ll[0], 6), round(court_ll[1], 6)
                 if jib is not None:
                     rec["courtCoordDiffM"] = round(dist_point_m(jib["lon"], jib["lat"], court_ll[1], court_ll[0]), 1)
+                elif old is not None and old.get("courtCoordDiffM") is not None:
+                    rec["courtCoordDiffM"] = old["courtCoordDiffM"]
             if need_check:
                 rec["coordNeedsCheck"] = True
             if old is not None:
@@ -2071,7 +2081,7 @@ def build_gu_data(gu, old_data, zones_by_gu, man_gu, today, raw_sched, raw_detai
         meta["zoneSource"] = gu.get("zoneSource", "")
         if gu_key == "bucheon":
             meta["boundaryNote"] = (
-            "부천시 정비구역 %d곳 중 공개 경계가 확인된 %d곳은 국토교통부 브이월드 연속주제 정비구역(LSMD_CONT_UD602, 2026.12 기준 · 라이선스 CC BY-NC-ND) "
+            "부천시 정비구역 %d곳 중 공개 경계가 확인된 %d곳은 국토교통부 용도지역지구정보(도시및주거환경정비/정비구역, CC BY, 2026-12-09 기준) "
             "실제 구역 경계(polys, isPublicBoundary=true)로 표시하고 경매물건 구역 안/인접 판정에 반영 · "
             "나머지 %d곳은 공개 경계 미확보로 부천시 정비사업 통합 홈페이지 표로보기·고시 기반 위치 참고 원(공식 경계 아님, 판정 제외)"
             % (len(zones), zones_public, zones_ref)
@@ -2083,14 +2093,14 @@ def build_gu_data(gu, old_data, zones_by_gu, man_gu, today, raw_sched, raw_detai
         meta["zoneSource"] = gu.get("zoneSource", "")
         if gu_key == "gwangmyeong":
             meta["boundaryNote"] = (
-                "광명시 정비구역 %d곳 중 공개 경계가 확인된 %d곳은 국토교통부 브이월드 연속주제 정비구역(LSMD_CONT_UD602, 2026.12 기준 · 라이선스 CC BY-NC-ND) "
+                "광명시 정비구역 %d곳 중 공개 경계가 확인된 %d곳은 국토교통부 용도지역지구정보(도시및주거환경정비/정비구역, CC BY, 2026-12-09 기준) "
                 "실제 구역 경계(polys, isPublicBoundary=true)로 표시하고 경매물건 구역 안/경계 60m 인접 판정에 반영(서울 25개 구·부천시·광명시 공개 경계 전체 교차 판정) · "
                 "나머지 %d곳은 공개 경계 미확보로 광명시 정비사업 추진현황(2026.4.29)·경기도 도시정비사업 추진현황(2026 2Q)·경기도 가로주택정비사업 추진현황·광명시 고시공고·보도 기반 위치 참고 원(공식 경계 아님, 판정 제외)"
                 % (len(zones), zones_public, zones_ref)
             )
         elif gu_key in SW5_GUS:
             meta["boundaryNote"] = (
-                "%s 정비구역 %d곳 중 공개 경계가 확인된 %d곳은 국토교통부 브이월드 연속주제 정비구역(LSMD_CONT_UD602, 2026.12 기준 · 라이선스 CC BY-NC-ND) "
+                "%s 정비구역 %d곳 중 공개 경계가 확인된 %d곳은 국토교통부 용도지역지구정보(도시및주거환경정비/정비구역, CC BY, 2026-12-09 기준) "
                 "실제 구역 경계(polys, isPublicBoundary=true)로 표시하고 경매물건 구역 안/경계 60m 인접 판정에 반영(서울 25개 구·부천시·광명시·경기 서남권 5개 시·경기권 3개 시·경기도 고양시·파주시·용인시·하남시·구리시·남양주시·의정부시·김포시·인천광역시 11개 구·군 공개 경계 전체 교차 판정) · "
                 "나머지 %d곳은 공개 경계 미확보로 경기도 도시정비사업 추진현황(2026 3분기, 2026-09-30 기준)·경기도 가로주택정비사업 추진현황(2026.8)·시 고시공고 기반 위치 참고 원(공식 경계 아님, 판정 제외)"
                 % (gu["name"], len(zones), zones_public, zones_ref)
@@ -2099,54 +2109,54 @@ def build_gu_data(gu, old_data, zones_by_gu, man_gu, today, raw_sched, raw_detai
             if zones_public == 0:
                 meta["boundaryNote"] = (
                     "%s 정비구역 %d곳은 공개 경계 미확보로 일산 노후계획도시 아파트21구역(백송마을 1·2·3·5단지) 특별정비계획 결정·특별정비구역(선도지구) 지정 및 지형도면 고시(고양시 고시 제2026-352호, 2026.12.18) 기반 위치 참고 원(면적 비례 · 공식 경계 아님, 판정 제외) — "
-                    "국토교통부 브이월드 연속주제 정비구역(2026.12)에 일산동구 공개 경계 없음 · 경매물건 구역 안/인접 판정은 공개 경계가 있는 다른 지역(고양시 덕양구·일산서구 및 서울·경기 공개 경계 전체) 구역과 교차 판정"
+                    "국토교통부 용도지역지구정보(도시및주거환경정비/정비구역, CC BY, 2026-12-09 기준)에 일산동구 공개 경계 없음 · 경매물건 구역 안/인접 판정은 공개 경계가 있는 다른 지역(고양시 덕양구·일산서구 및 서울·경기 공개 경계 전체) 구역과 교차 판정"
                     % (gu["name"], len(zones))
                 )
             else:
                 meta["boundaryNote"] = (
-                    "%s 정비구역 %d곳 중 공개 경계가 확인된 %d곳은 국토교통부 브이월드 연속주제 정비구역(LSMD_CONT_UD602, 2026.12 기준 · 라이선스 CC BY-NC-ND) "
+                    "%s 정비구역 %d곳 중 공개 경계가 확인된 %d곳은 국토교통부 용도지역지구정보(도시및주거환경정비/정비구역, CC BY, 2026-12-09 기준) "
                     "실제 구역 경계(polys, isPublicBoundary=true)로 표시하고 경매물건 구역 안/경계 60m 인접 판정에 반영(서울 25개 구·부천시·광명시·경기 서남권 5개 시·경기권 3개 시·경기도 고양시·파주시·용인시·하남시·구리시·남양주시·의정부시·김포시·인천광역시 11개 구·군 공개 경계 전체 교차 판정) · "
                     "나머지 %d곳은 공개 경계 미확보로 경기도 도시정비사업 추진현황(2026 3분기, 2026-09-30 기준)·고양시 재정비촉진지구 추진현황(2026-11-30 기준)·고양시 소규모주택정비사업 추진현황(2026-11-30 기준)·고양시 고시(2026) 기반 위치 참고 원(공식 경계 아님, 판정 제외)"
                     % (gu["name"], len(zones), zones_public, zones_ref)
                 )
         elif gu_key in PAJU_GUS:   # 경기도 파주시
             meta["boundaryNote"] = (
-                "%s 정비구역 %d곳 중 공개 경계가 확인된 %d곳은 국토교통부 브이월드 연속주제 정비구역(LSMD_CONT_UD602, 2026.12 기준 · 라이선스 CC BY-NC-ND) "
+                "%s 정비구역 %d곳 중 공개 경계가 확인된 %d곳은 국토교통부 용도지역지구정보(도시및주거환경정비/정비구역, CC BY, 2026-12-09 기준) "
                 "실제 구역 경계(polys, isPublicBoundary=true)로 표시하고 경매물건 구역 안/경계 60m 인접 판정에 반영(서울 25개 구·부천시·광명시·경기 서남권 5개 시·경기권 3개 시·경기도 고양시·파주시·용인시·하남시·구리시·남양주시·의정부시·김포시·인천광역시 11개 구·군 공개 경계 전체 교차 판정) · "
                 "나머지 %d곳은 공개 경계 미확보로 경기도 도시정비사업 추진현황(2026 3분기, 2026-09-30 기준)·경기도 가로주택정비사업 추진현황(2026.8) 기반 위치 참고 원(공식 경계 아님, 판정 제외)"
                 % (gu["name"], len(zones), zones_public, zones_ref)
             )
         elif gu_key in YONGIN_GUS:   # 경기도 용인시(수지·기흥·처인)
             meta["boundaryNote"] = (
-                "%s 정비구역 %d곳 중 공개 경계가 확인된 %d곳은 국토교통부 브이월드 연속주제 정비구역(LSMD_CONT_UD602, 2026.12 기준 · 라이선스 CC BY-NC-ND) "
+                "%s 정비구역 %d곳 중 공개 경계가 확인된 %d곳은 국토교통부 용도지역지구정보(도시및주거환경정비/정비구역, CC BY, 2026-12-09 기준) "
                 "실제 구역 경계(polys, isPublicBoundary=true)로 표시하고 경매물건 구역 안/경계 60m 인접 판정에 반영(서울 25개 구·부천시·광명시·경기 서남권 5개 시·경기권 3개 시·경기도 고양시·파주시·용인시·하남시·구리시·남양주시·의정부시·김포시·인천광역시 11개 구·군 공개 경계 전체 교차 판정) · "
                 "나머지 %d곳은 공개 경계 미확보로 경기도 도시정비사업 추진현황(2026 3분기, 2026-09-30 기준)·경기도 가로주택정비사업 추진현황(2026.8) 기반 위치 참고 원(공식 경계 아님, 판정 제외)"
                 % (gu["name"], len(zones), zones_public, zones_ref)
             )
         elif gu_key in HNG_GUS:   # 경기도 하남시·남양주시·구리시
             meta["boundaryNote"] = (
-                "%s 정비구역 %d곳 중 공개 경계가 확인된 %d곳은 국토교통부 브이월드 연속주제 정비구역(LSMD_CONT_UD602, 2026.12 기준 · 라이선스 CC BY-NC-ND) "
+                "%s 정비구역 %d곳 중 공개 경계가 확인된 %d곳은 국토교통부 용도지역지구정보(도시및주거환경정비/정비구역, CC BY, 2026-12-09 기준) "
                 "실제 구역 경계(polys, isPublicBoundary=true)로 표시하고 경매물건 구역 안/경계 60m 인접 판정에 반영(서울 25개 구·부천시·광명시·경기 서남권 5개 시·경기권 3개 시·경기도 고양시·파주시·용인시·하남시·구리시·남양주시·의정부시·김포시·인천광역시 11개 구·군 공개 경계 전체 교차 판정) · "
                 "나머지 %d곳은 공개 경계 미확보로 경기도 도시정비사업 추진현황(2026 3분기, 2026-09-30 기준)·경기도 가로주택정비사업 추진현황(2026.8)%s 기반 위치 참고 원(공식 경계 아님, 판정 제외)"
                 % (gu["name"], len(zones), zones_public, zones_ref, ("·남양주시 재정비촉진사업 현황(2026 3분기)·남양주시 고시(2026)" if gu_key == "namyangju" else ("·구리시 도시재정비센터·구리시 고시·공고(2025~2026)" if gu_key == "guri" else "·하남시 고시·공고(2025~2026)")))
             )
         elif gu_key in UJB_GUS:   # 경기도 의정부시
             meta["boundaryNote"] = (
-                "%s 정비구역 %d곳 중 공개 경계가 확인된 %d곳은 국토교통부 브이월드 연속주제 정비구역(LSMD_CONT_UD602, 2026.12 기준 · 라이선스 CC BY-NC-ND) "
+                "%s 정비구역 %d곳 중 공개 경계가 확인된 %d곳은 국토교통부 용도지역지구정보(도시및주거환경정비/정비구역, CC BY, 2026-12-09 기준) "
                 "실제 구역 경계(polys, isPublicBoundary=true)로 표시하고 경매물건 구역 안/경계 60m 인접 판정에 반영(서울 25개 구·부천시·광명시·경기 서남권 5개 시·경기권 3개 시·경기도 고양시·파주시·용인시·하남시·구리시·남양주시·의정부시·김포시·인천광역시 11개 구·군 공개 경계 전체 교차 판정) · "
                 "나머지 %d곳은 공개 경계 미확보로 경기도 도시정비사업 추진현황(2026 3분기, 2026-09-30 기준)·경기도 가로주택정비사업 추진현황(2026.8)·의정부시 고시·공고(2022~2026) 기반 위치 참고 원(공식 경계 아님, 판정 제외)"
                 % (gu["name"], len(zones), zones_public, zones_ref)
             )
         elif gu_key in GIMPO_GUS:   # 경기도 김포시
             meta["boundaryNote"] = (
-                "%s 정비구역 %d곳(재정비촉진구역 재개발 3곳 — 북변3·4·5구역 · 주거환경개선 2곳 — 서암·양곡마을)은 모두 국토교통부 브이월드 연속주제 정비구역(LSMD_CONT_UD602, 2026.12 기준 · 라이선스 CC BY-NC-ND) "
+                "%s 정비구역 %d곳(재정비촉진구역 재개발 3곳 — 북변3·4·5구역 · 주거환경개선 2곳 — 서암·양곡마을)은 모두 국토교통부 용도지역지구정보(도시및주거환경정비/정비구역, CC BY, 2026-12-09 기준) "
                 "공개 경계가 확인되어 실제 구역 경계(polys, isPublicBoundary=true)로 표시하고 경매물건 구역 안/경계 60m 인접 판정에 반영(서울 25개 구·부천시·광명시·경기 서남권 5개 시·경기권 3개 시·경기도 고양시·파주시·용인시·하남시·구리시·남양주시·의정부시·김포시·인천광역시 11개 구·군 공개 경계 전체 교차 판정) · "
-                "공개 경계 미확보 참고 원 없음(가로주택정비·소규모재건축·소규모재개발·자율주택정비 고시 없음 · 김포시 고시·공고 2019~2026 · 브이월드에 있으나 도시계획시설사업인 북변6은 정비사업이 아니어서 제외)"
+                "공개 경계 미확보 참고 원 없음(가로주택정비·소규모재건축·소규모재개발·자율주택정비 고시 없음 · 김포시 고시·공고 2019~2026 · 용도지역지구정보에 있으나 도시계획시설사업인 북변6은 정비사업이 아니어서 제외)"
                 % (gu["name"], len(zones))
             )
         elif gu_key in GWANGJU_GUS:   # 경기도 광주시 (2026-12-27 기준 지정 정비구역 0곳)
             meta["boundaryNote"] = (
-                "광주시 정비구역 0곳(2026-12-27 기준) — 국토교통부 브이월드 연속주제 정비구역(LSMD_CONT_UD602_경기, 2026.12 기준)에 광주시 공개 경계 0피처 · "
+                "광주시 정비구역 0곳(2026-12-27 기준) — 국토교통부 용도지역지구정보(도시및주거환경정비/정비구역, CC BY, 2026-12-09 기준)에 광주시 공개 경계 0피처 · "
                 "경기도 도시정비사업 추진현황(2026 3분기, 2026-09-30 기준) 24개 시에 광주시 없음(0행) · 국토교통부 전국 도시정비사업 통합 데이터(2026-05-18) 경기도 광주시 0행 · "
                 "광주시 고시·공고·GH 확인상 공공재개발 역동구역은 후보지 선정(2022.11)·정비계획 입안제안(2026.07) 단계로 정비구역 지정 전(2027 상반기 예정)이라 미포함, "
                 "경기도 가로주택정비사업 추진현황(2026.8) 경안동 38-20 (가칭)경안동 가로주택정비사업은 조합 미설립·사업취소·기타(사업중단)로 제외, "
@@ -2155,7 +2165,7 @@ def build_gu_data(gu, old_data, zones_by_gu, man_gu, today, raw_sched, raw_detai
             )
         elif gu_key in YANGJU_GUS:   # 경기도 양주시 (2026-12-27 기준 지정 정비구역 0곳)
             meta["boundaryNote"] = (
-                "양주시 정비구역 0곳(2026-12-27 기준) — 국토교통부 브이월드 연속주제 정비구역(LSMD_CONT_UD602_경기, 2026.12 기준)에 양주시 공개 경계 0피처 · "
+                "양주시 정비구역 0곳(2026-12-27 기준) — 국토교통부 용도지역지구정보(도시및주거환경정비/정비구역, CC BY, 2026-12-09 기준)에 양주시 공개 경계 0피처 · "
                 "경기도 도시정비사업 추진현황(2026 3분기, 2026-09-30 기준) 일반정비구역 576행에 양주시 0행 · 국토교통부 전국 도시정비사업 통합 데이터(2026-05-18) 경기도 양주시 0행 · "
                 "경기도 가로주택정비사업 추진현황(2026.8) 양주시 0행 · 양주시 고시·공고(2025~2026) 확인상 지정 정비구역·소규모재건축·소규모재개발·자율주택정비 고시 없음 · "
                 "양주시 도시·주거환경정비기본계획(2011.05.20, 2035)은 정비예정구역 단계이며 신산Ⅰ·Ⅱ·덕계Ⅰ·Ⅱ·Ⅳ 5개소는 2021-11-15 해제 · "
@@ -2168,13 +2178,13 @@ def build_gu_data(gu, old_data, zones_by_gu, man_gu, today, raw_sched, raw_detai
             if len(zones) == 0:
                 meta["boundaryNote"] = (
                     "%s 정비구역 0곳 — 인천광역시 도시 및 주거환경 정비사업 추진현황(2026-11-30 기준)·인천광역시 소규모주택정비사업 추진현황(2026-09-30 기준)에 %s 지정 정비구역 없음 · "
-                    "국토교통부 브이월드 연속주제 정비구역(LSMD_CONT_UD602_인천, 2026.12 기준)에 %s 공개 경계 없음 · "
+                    "국토교통부 용도지역지구정보(도시및주거환경정비/정비구역, CC BY, 2026-12-09 기준)에 %s 공개 경계 없음 · "
                     "경매물건 구역 안/경계 60m 인접 판정은 공개 경계가 있는 다른 지역(서울 25개 구·경기·인천광역시 11개 구·군 공개 경계 전체) 구역과 교차 판정"
                     % (gu["name"], gu["name"], gu["name"])
                 )
             else:
                 meta["boundaryNote"] = (
-                    "%s 정비구역 %d곳 중 공개 경계가 확인된 %d곳은 국토교통부 브이월드 연속주제 정비구역(LSMD_CONT_UD602_인천, 2026.12 기준 · 라이선스 CC BY-NC-ND) "
+                    "%s 정비구역 %d곳 중 공개 경계가 확인된 %d곳은 국토교통부 용도지역지구정보(도시및주거환경정비/정비구역, CC BY, 2026-12-09 기준) "
                     "실제 구역 경계(polys, isPublicBoundary=true)로 표시하고 경매물건 구역 안/경계 60m 인접 판정에 반영(서울 25개 구·부천시·광명시·경기 서남권 5개 시·경기권 3개 시·경기도 고양시·파주시·용인시·하남시·구리시·남양주시·의정부시·김포시·인천광역시 11개 구·군 공개 경계 전체 교차 판정) · "
                     "나머지 %d곳은 공개 경계 미확보로 인천광역시 도시 및 주거환경 정비사업 추진현황(2026-11-30 기준)·인천광역시 소규모주택정비사업 추진현황(2026-09-30 기준) 기반 위치 참고 원(공식 경계 아님, 판정 제외)"
                     % (gu["name"], len(zones), zones_public, zones_ref)
@@ -2183,20 +2193,20 @@ def build_gu_data(gu, old_data, zones_by_gu, man_gu, today, raw_sched, raw_detai
             if len(zones) == 0:
                 meta["boundaryNote"] = (
                     "%s 정비구역 0곳 — 인천광역시 도시 및 주거환경 정비사업 추진현황(2026-11-30 기준)·인천광역시 소규모주택정비사업 추진현황(2026-09-30 기준)에 %s 지정 정비구역 없음 · "
-                    "국토교통부 브이월드 연속주제 정비구역(LSMD_CONT_UD602_인천, 2026.12 기준)에 %s 공개 경계 없음 · "
+                    "국토교통부 용도지역지구정보(도시및주거환경정비/정비구역, CC BY, 2026-12-09 기준)에 %s 공개 경계 없음 · "
                     "경매물건 구역 안/경계 60m 인접 판정은 공개 경계가 있는 다른 지역(서울 25개 구·경기·인천광역시 11개 구·군 공개 경계 전체) 구역과 교차 판정"
                     % (gu["name"], gu["name"], gu["name"])
                 )
             else:
                 meta["boundaryNote"] = (
-                    "%s 정비구역 %d곳 중 공개 경계가 확인된 %d곳은 국토교통부 브이월드 연속주제 정비구역(LSMD_CONT_UD602_인천, 2026.12 기준 · 라이선스 CC BY-NC-ND) "
+                    "%s 정비구역 %d곳 중 공개 경계가 확인된 %d곳은 국토교통부 용도지역지구정보(도시및주거환경정비/정비구역, CC BY, 2026-12-09 기준) "
                     "실제 구역 경계(polys, isPublicBoundary=true)로 표시하고 경매물건 구역 안/경계 60m 인접 판정에 반영(서울 25개 구·부천시·광명시·경기 서남권 5개 시·경기권 3개 시·경기도 고양시·파주시·용인시·하남시·구리시·남양주시·의정부시·김포시·인천광역시 11개 구·군 공개 경계 전체 교차 판정) · "
                     "나머지 %d곳은 공개 경계 미확보로 인천광역시 도시 및 주거환경 정비사업 추진현황(2026-11-30 기준)·인천광역시 소규모주택정비사업 추진현황(2026-09-30 기준)·구 고시 기반 위치 참고 원(공식 경계 아님, 판정 제외)"
                     % (gu["name"], len(zones), zones_public, zones_ref)
                 )
         elif gu_key in IC_GUS:   # 인천광역시 1차 5개 구(부평·계양·남동·서해·검단)
             meta["boundaryNote"] = (
-                "%s 정비구역 %d곳 중 공개 경계가 확인된 %d곳은 국토교통부 브이월드 연속주제 정비구역(LSMD_CONT_UD602_인천, 2026.12 기준 · 라이선스 CC BY-NC-ND) "
+                "%s 정비구역 %d곳 중 공개 경계가 확인된 %d곳은 국토교통부 용도지역지구정보(도시및주거환경정비/정비구역, CC BY, 2026-12-09 기준) "
                 "실제 구역 경계(polys, isPublicBoundary=true)로 표시하고 경매물건 구역 안/경계 60m 인접 판정에 반영(서울 25개 구·부천시·광명시·경기 서남권 5개 시·경기권 3개 시·경기도 고양시·파주시·용인시·하남시·구리시·남양주시·의정부시·김포시·인천광역시 11개 구·군 공개 경계 전체 교차 판정) · "
                 "나머지 %d곳은 공개 경계 미확보로 인천광역시 도시 및 주거환경 정비사업 추진현황(2026-11-30 기준)·인천광역시 소규모주택정비사업 추진현황(2026-09-30 기준) 기반 위치 참고 원(공식 경계 아님, 판정 제외)"
                 % (gu["name"], len(zones), zones_public, zones_ref)
@@ -2205,12 +2215,12 @@ def build_gu_data(gu, old_data, zones_by_gu, man_gu, today, raw_sched, raw_detai
             if zones_public == 0:
                 meta["boundaryNote"] = (
                     "%s 정비구역 %d곳은 공개 경계 미확보로 성남시 분당 노후계획도시 특별정비구역 지정 고시(2026.01.19·2026.01.27·결합 2026.05.05) 기반 위치 참고 원(면적 비례 · 공식 경계 아님, 판정 제외) — "
-                    "국토교통부 브이월드 연속주제 정비구역(2026.12)에 분당구 공개 경계 없음 · 경매물건 구역 안/인접 판정은 공개 경계가 있는 다른 지역(수정·중원·수원·과천 등) 구역과 교차 판정"
+                    "국토교통부 용도지역지구정보(도시및주거환경정비/정비구역, CC BY, 2026-12-09 기준)에 분당구 공개 경계 없음 · 경매물건 구역 안/인접 판정은 공개 경계가 있는 다른 지역(수정·중원·수원·과천 등) 구역과 교차 판정"
                     % (gu["name"], len(zones))
                 )
             else:
                 meta["boundaryNote"] = (
-                    "%s 정비구역 %d곳 중 공개 경계가 확인된 %d곳은 국토교통부 브이월드 연속주제 정비구역(LSMD_CONT_UD602, 2026.12 기준 · 라이선스 CC BY-NC-ND) "
+                    "%s 정비구역 %d곳 중 공개 경계가 확인된 %d곳은 국토교통부 용도지역지구정보(도시및주거환경정비/정비구역, CC BY, 2026-12-09 기준) "
                     "실제 구역 경계(polys, isPublicBoundary=true)로 표시하고 경매물건 구역 안/경계 60m 인접 판정에 반영(서울 25개 구·부천시·광명시·경기 서남권 5개 시·경기권 3개 시·경기도 고양시·파주시·용인시·하남시·구리시·남양주시·의정부시·김포시·인천광역시 11개 구·군 공개 경계 전체 교차 판정) · "
                     "나머지 %d곳은 공개 경계 미확보로 경기도 도시정비사업 추진현황(2026 3분기, 2026-09-30 기준)·경기도 가로주택정비사업 추진현황(2026.8)·수원시 고시·공고(2025~2026)·성남시 분당 특별정비구역 고시(2026) 기반 위치 참고 원(공식 경계 아님, 판정 제외)"
                     % (gu["name"], len(zones), zones_public, zones_ref)
@@ -2392,6 +2402,15 @@ def rejudge_all(old, manifest, zones_by_gu, jibun_cache, cache_dirty, today, onl
                 if court_ll is not None:
                     it["coordLat"], it["coordLon"] = round(court_ll[0], 6), round(court_ll[1], 6)
                     it["courtCoordDiffM"] = round(dist_point_m(jib["lon"], jib["lat"], court_ll[1], court_ll[0]), 1)
+                it.pop("needsGeocode", None)
+            elif (old_lat is not None and old_lon is not None and it.get("coordSrc") not in (None, "court")
+                  and not it.get("coordNeedsCheck")):
+                # 지번 캐시 파일이 없어도 기존 확정 지번 좌표는 그대로 유지한다.
+                it["lat"], it["lon"] = old_lat, old_lon
+                it["coordSrc"] = it.get("coordSrc") or "kakao_jibun"
+                if court_ll is not None:
+                    it["coordLat"], it["coordLon"] = round(court_ll[0], 6), round(court_ll[1], 6)
+                    it["courtCoordDiffM"] = round(dist_point_m(old_lon, old_lat, court_ll[1], court_ll[0]), 1)
                 it.pop("needsGeocode", None)
             else:
                 if court_ll is not None:
