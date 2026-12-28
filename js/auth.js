@@ -11,6 +11,8 @@
   var SUPABASE_KEY = 'sb_publishable_s1p350UtuJ9ZH-EwbZtWaA_hFqF7B0v';
   var FREE_ZONE_LIMIT = 1;
   var FREE_ZONE_LIMIT_MSG = '무료 회원은 관심 구역 1곳까지 저장할 수 있어요. 추가 구역 알림은 유료 플랜에서 열릴 예정이에요.';
+  var FREE_ITEM_LIMIT = 7;
+  var FREE_ITEM_LIMIT_MSG = '무료 회원은 관심 물건 7건까지 저장할 수 있어요. 추가 물건 알림은 유료 플랜에서 열릴 예정이에요.';
 
   var sb = null;
   try {
@@ -246,6 +248,10 @@
         return true;
       }).catch(function () { notify('관심 물건 해제에 실패했어요. 잠시 후 다시 시도해 주세요.'); return false; });
     }
+    if (planOf() === 'free' && state.items.length >= FREE_ITEM_LIMIT) {
+      notify(FREE_ITEM_LIMIT_MSG);
+      return Promise.resolve(false);
+    }
     var payload = {
       user_id: state.session.user.id,
       court_code: it.courtCode || '',
@@ -256,6 +262,7 @@
     return sb.from('saved_items').insert(payload).select().single().then(function (res) {
       if (res && res.error) {
         var m = String(res.error.message || '');
+        if (m.indexOf('FREE_ITEM_LIMIT_EXCEEDED') >= 0) { notify(FREE_ITEM_LIMIT_MSG); return false; }
         if (m.indexOf('duplicate key') >= 0) { return refreshLists().then(function () { return true; }); }
         notify('관심 물건 저장에 실패했어요: ' + m);
         return false;
@@ -407,9 +414,10 @@
     if (nickEl) nickEl.textContent = nick;
     var planEl = document.getElementById('mePlan');
     var nz = state.zones.length;
+    var ni = state.items.length;
     if (planEl) {
-      if (isPro()) planEl.innerHTML = '<span class="pro">유료 회원 (PRO)</span> · 관심 구역 ' + nz + '곳';
-      else planEl.innerHTML = '<span class="free">무료 회원</span> · 관심 구역 ' + nz + '/' + FREE_ZONE_LIMIT + '곳';
+      if (isPro()) planEl.innerHTML = '<span class="pro">유료 회원</span> · 관심 구역 ' + nz + '곳 · 관심 물건 ' + ni + '건';
+      else planEl.innerHTML = '<span class="free">무료 회원</span> · 관심 구역 ' + nz + '/' + FREE_ZONE_LIMIT + '곳 · 관심 물건 ' + ni + '/' + FREE_ITEM_LIMIT + '건';
     }
     var mt = p.member_type;
     var btns = document.querySelectorAll('[data-member-type]');
@@ -524,6 +532,7 @@
     signInWithKakao: signInWithKakao,
     signOut: signOut,
     notify: notify,
-    FREE_ZONE_LIMIT_MSG: FREE_ZONE_LIMIT_MSG
+    FREE_ZONE_LIMIT_MSG: FREE_ZONE_LIMIT_MSG,
+    FREE_ITEM_LIMIT_MSG: FREE_ITEM_LIMIT_MSG
   };
 })();
