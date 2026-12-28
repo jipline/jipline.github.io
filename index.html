@@ -512,6 +512,75 @@ main{flex:1; display:grid; grid-template-columns:minmax(0,1fr) 400px; min-height
 .kbtn-loc.busy{opacity:.55; pointer-events:none;}
 .kbtn-loc:focus-visible{outline:2px solid #2563EB; outline-offset:-2px;}
 
+/* ---------- 헤더 로그인 버튼 · 관심 찜 버튼 · 로그인/내 정보 모달 (Supabase 서울 리전) ---------- */
+.auth-btn{gap:4px;}
+.auth-btn .auth-ava{width:18px; height:18px; border-radius:50%; object-fit:cover; display:block; border:1px solid rgba(243,227,180,.75); flex:none; background:#fff;}
+.auth-btn .auth-nick{display:inline-block; max-width:78px; overflow:hidden; text-overflow:ellipsis; white-space:nowrap; vertical-align:bottom;}
+.auth-btn.in{background:rgba(243,227,180,.92); color:#16243D; border-color:#F3E3B4;}
+.auth-btn.in:hover{background:#F7EBC4;}
+.zfav-btn{display:flex; align-items:center; justify-content:center; gap:4px; width:100%; margin-top:7px; padding:7px 10px; border:1.5px solid #CBD5E1; border-radius:9px; background:#F8FAFC; color:#16243D; font-family:inherit; font-weight:800; font-size:12px; line-height:1.2; cursor:pointer;}
+.zfav-btn:hover{background:#F1F5F9;}
+.zfav-btn.on{background:#FEF3C7; border-color:#F59E0B; color:#78350F;}
+.zfav-btn:focus-visible{outline:2px solid #2563EB; outline-offset:2px;}
+.aifav{margin-left:auto; flex:none; display:inline-flex; align-items:center; gap:3px; padding:3px 8px; border:1.5px solid #CBD5E1; border-radius:999px; background:#fff; color:#475569; font-family:inherit; font-weight:800; font-size:11px; line-height:1.2; cursor:pointer; white-space:nowrap;}
+.aifav:hover{background:#F1F5F9;}
+.aifav.on{background:#FFE4E6; border-color:#FB7185; color:#BE123C;}
+.aifav:focus-visible{outline:2px solid #2563EB; outline-offset:2px;}
+.jp-ov{position:fixed; inset:0; z-index:3200; background:rgba(15,23,42,.58); display:flex; align-items:center; justify-content:center; padding:16px; -webkit-backdrop-filter:blur(2px); backdrop-filter:blur(2px);}
+.jp-ov[hidden]{display:none;}
+.jp-card{width:min(480px,100%); max-height:calc(100dvh - 32px); display:flex; flex-direction:column; background:#fff; border-radius:16px; box-shadow:0 18px 50px rgba(15,23,42,.40); overflow:hidden;}
+.jp-head{flex:none; display:flex; align-items:flex-start; gap:10px; padding:14px 16px 12px; border-bottom:1px solid #E2E8F0; background:#F8FAFC;}
+.jp-head > .jp-htxt{flex:1 1 auto; min-width:0;}
+.jp-title{font-size:17px; font-weight:800; color:#16243D; letter-spacing:-.3px; line-height:1.3;}
+.jp-sub{font-size:11.5px; color:#64748B; margin-top:3px; line-height:1.4;}
+.jp-x{flex:none; width:32px; height:32px; border:none; border-radius:50%; background:#E2E8F0; color:#475569; font-size:15px; font-weight:800; cursor:pointer; font-family:inherit; display:flex; align-items:center; justify-content:center;}
+.jp-x:hover{background:#CBD5E1;}
+.jp-x:focus-visible{outline:2px solid #2563EB; outline-offset:1px;}
+.jp-body{flex:1 1 auto; overflow-y:auto; -webkit-overflow-scrolling:touch; overscroll-behavior:contain; padding:14px 16px 16px;}
+.jp-login-lead{margin:0; font-size:13px; font-weight:700; color:#1E293B; line-height:1.5; word-break:keep-all;}
+.jp-login-list{list-style:none; margin:10px 0 0; padding:0; display:flex; flex-direction:column; gap:6px;}
+.jp-login-list li{font-size:12.5px; color:#334155; line-height:1.45; background:#F8FAFC; border:1px solid #E2E8F0; border-radius:9px; padding:8px 10px; word-break:keep-all;}
+.jp-login-list b{color:#0F172A; font-weight:800;}
+.jp-login-note{margin:10px 0 0; font-size:11px; color:#64748B; line-height:1.55; background:#F1F5F9; border-radius:9px; padding:8px 10px; word-break:keep-all;}
+.jp-login-note b{color:#334155; font-weight:800;}
+.jp-kakao{display:flex; align-items:center; justify-content:center; gap:6px; width:100%; margin-top:14px; padding:12px 14px; border:none; border-radius:11px; background:#FEE500; color:#191600; font-family:inherit; font-size:15px; font-weight:800; line-height:1.25; cursor:pointer;}
+.jp-kakao:hover{background:#F5DC00;}
+.jp-kakao:disabled{opacity:.6; cursor:default;}
+.jp-kakao:focus-visible{outline:2px solid #2563EB; outline-offset:2px;}
+.jp-me-top{display:flex; align-items:center; gap:10px;}
+.jp-me-ava{width:44px; height:44px; border-radius:50%; object-fit:cover; background:#E2E8F0; flex:none; display:flex; align-items:center; justify-content:center; font-size:20px; color:#475569; overflow:hidden;}
+.jp-me-nick{font-size:15px; font-weight:800; color:#16243D; line-height:1.3; word-break:break-all;}
+.jp-me-plan{font-size:12px; color:#475569; font-weight:700; margin-top:2px;}
+.jp-me-plan .pro{color:#B45309; font-weight:800;}
+.jp-me-plan .free{color:#1D4ED8; font-weight:800;}
+.jp-sec{margin-top:14px;}
+.jp-sec-h{display:flex; align-items:center; justify-content:space-between; gap:6px; font-size:12.5px; font-weight:800; color:#1E293B; margin-bottom:6px;}
+.jp-sec-h .n{font-weight:800; color:#64748B; font-size:11.5px;}
+.jp-type{display:flex; gap:6px;}
+.jp-type-btn{flex:1 1 0; padding:9px 8px; border:1.5px solid #CBD5E1; border-radius:10px; background:#fff; color:#334155; font-family:inherit; font-weight:800; font-size:13px; line-height:1.2; cursor:pointer;}
+.jp-type-btn:hover{background:#F8FAFC;}
+.jp-type-btn.on{background:#16243D; border-color:#16243D; color:#fff;}
+.jp-type-btn:disabled{opacity:.6; cursor:default;}
+.jp-type-btn:focus-visible{outline:2px solid #2563EB; outline-offset:2px;}
+.jp-type-hint{margin:5px 0 0; font-size:11px; color:#64748B; line-height:1.45;}
+.jp-list{display:flex; flex-direction:column; gap:6px;}
+.jp-empty{margin:0; padding:10px 11px; font-size:12px; color:#64748B; line-height:1.5; background:#F8FAFC; border:1px dashed #CBD5E1; border-radius:9px; word-break:keep-all;}
+.jp-empty b{color:#334155; font-weight:800;}
+.jp-row{display:flex; align-items:flex-start; gap:8px; padding:8px 10px; border:1px solid #E2E8F0; border-radius:9px; background:#fff;}
+.jp-row-main{flex:1 1 auto; min-width:0;}
+.jp-row-t{font-size:12.5px; font-weight:800; color:#16243D; line-height:1.35; word-break:keep-all; overflow-wrap:anywhere;}
+.jp-row-s{font-size:11px; color:#64748B; line-height:1.4; margin-top:1px; word-break:keep-all; overflow-wrap:anywhere;}
+.jp-row-x{flex:none; border:1.5px solid #FCA5A5; background:#FFF1F2; color:#BE123C; border-radius:8px; padding:4px 8px; font-family:inherit; font-weight:800; font-size:11px; line-height:1.2; cursor:pointer; white-space:nowrap;}
+.jp-row-x:hover{background:#FFE4E6;}
+.jp-row-x:focus-visible{outline:2px solid #2563EB; outline-offset:2px;}
+.jp-limit-note{margin:6px 0 0; font-size:11px; color:#92400E; background:#FFFBEB; border:1px solid #FDE68A; border-radius:8px; padding:7px 9px; line-height:1.45; word-break:keep-all;}
+.jp-limit-note[hidden]{display:none;}
+.jp-out{display:block; width:100%; margin-top:16px; padding:10px 12px; border:1.5px solid #CBD5E1; border-radius:10px; background:#fff; color:#475569; font-family:inherit; font-weight:800; font-size:13px; cursor:pointer;}
+.jp-out:hover{background:#F8FAFC;}
+.jp-out:focus-visible{outline:2px solid #2563EB; outline-offset:2px;}
+#jpToast{position:fixed; left:50%; bottom:22px; transform:translate(-50%, 10px); z-index:3300; background:rgba(15,23,42,.94); color:#fff; font-size:12.5px; font-weight:700; line-height:1.4; padding:9px 14px; border-radius:999px; box-shadow:0 4px 16px rgba(15,23,42,.32); max-width:calc(100% - 32px); text-align:center; opacity:0; pointer-events:none; transition:opacity .2s, transform .2s;}
+#jpToast.on{opacity:1; transform:translate(-50%, 0);}
+
 /* ---------- mobile: 한 화면(지도 55% + 목록) ---------- */
 @media (max-width: 900px){
   #inqOverlay{padding:8px; align-items:flex-end;}
@@ -536,6 +605,14 @@ main{flex:1; display:grid; grid-template-columns:minmax(0,1fr) 400px; min-height
   .topacts{gap:4px;}
   .toplink{font-size:10.5px; padding:3px 8px; gap:2px;}
   .pwa-install{font-size:10.5px; padding:3px 8px; gap:3px;}
+  .auth-btn{font-size:10px; padding:3px 7px; gap:3px;}
+  .auth-btn .auth-ava{width:15px; height:15px;}
+  .auth-btn .auth-nick{max-width:54px;}
+  .jp-ov{padding:8px; align-items:flex-end;}
+  .jp-card{width:100%; max-height:calc(100dvh - 16px); border-radius:16px 16px 12px 12px;}
+  .jp-head{padding:12px 14px 10px;}
+  .jp-title{font-size:16px;}
+  .jp-body{padding:12px 14px 14px;}
   .filters{flex:none; width:100%; display:flex; flex-direction:column; align-items:stretch; gap:3px; flex-wrap:nowrap; overflow:visible;}
   .regsel{width:100%; flex:none; gap:4px;}
   .regsel select{flex:1 1 0; width:0; max-width:none; height:28px; font-size:11.5px; padding:0 20px 0 8px; background-position:right 6px center;}
@@ -609,6 +686,7 @@ main{flex:1; display:grid; grid-template-columns:minmax(0,1fr) 400px; min-height
     <div class="topacts">
       <a class="toplink" href="cases/" aria-label="판례 자료실 보기">⚖️ 판례</a>
       <button type="button" id="pwaInstall" class="pwa-install" aria-label="홈 화면에 앱으로 설치">📲 앱 설치</button>
+      <button type="button" id="authBtn" class="toplink auth-btn" aria-label="로그인">👤 로그인</button>
     </div>
   </div>
   <div class="filters" role="group" aria-label="지역·필터">
@@ -679,7 +757,7 @@ main{flex:1; display:grid; grid-template-columns:minmax(0,1fr) 400px; min-height
     <div class="disc"><span class="disc-full">⚠️ 참고용 정보입니다. 실제 입찰 전 반드시 법원 원문 매각공고·매각물건명세서·현황조사서·등기부등본을 직접 확인하세요.</span><span class="disc-short">⚠️ 참고용 · 입찰 전 법원 원문 공고·명세서·등기부 직접 확인</span></div>
   </aside>
 </main>
-<!-- 집라인 상담·대출 문의 모달 (jipline.kr 화면 안에서 열림 · FormSubmit AJAX → cjam2@naver.com) -->
+<!-- 집라인 상담·대출 문의 모달 (jipline.kr 화면 안에서 열림 · Supabase 서울 리전 inquiries 테이블로 접수) -->
 <div id="inqOverlay" hidden>
   <div class="inq-card" role="dialog" aria-modal="true" aria-labelledby="inqTitle">
     <div class="inq-head">
@@ -691,8 +769,7 @@ main{flex:1; display:grid; grid-template-columns:minmax(0,1fr) 400px; min-height
     </div>
     <div class="inq-body">
       <div class="inq-auto" id="inqAuto" aria-label="선택한 경매 물건 정보"></div>
-      <form id="inqForm" novalidate action="https://formsubmit.co/cjam2@naver.com" method="POST" target="inqHiddenFrame" accept-charset="UTF-8">
-        <div id="inqHidden" hidden></div>
+      <form id="inqForm" novalidate>
         <div class="inq-field" id="inqF-type" role="group" aria-labelledby="inqTypeLbl">
           <span class="inq-label" id="inqTypeLbl">문의 유형<span class="req">필수</span><span class="opt">복수 선택 가능</span></span>
           <div class="iqchips" id="inqTypes">
@@ -759,10 +836,74 @@ main{flex:1; display:grid; grid-template-columns:minmax(0,1fr) 400px; min-height
     </div>
   </div>
 </div>
-<iframe name="inqHiddenFrame" id="inqHiddenFrame" title="상담 신청 전송" aria-hidden="true" tabindex="-1" style="position:absolute; width:0; height:0; border:0;"></iframe>
+<!-- 집라인 로그인 모달 (카카오 1초 로그인 · Supabase 서울 리전 Auth) -->
+<div id="authOverlay" class="jp-ov" hidden>
+  <div class="jp-card" role="dialog" aria-modal="true" aria-labelledby="authTitle">
+    <div class="jp-head">
+      <div class="jp-htxt">
+        <div class="jp-title" id="authTitle">👤 집라인 로그인</div>
+        <div class="jp-sub">카카오 계정으로 1초 만에 시작하세요.</div>
+      </div>
+      <button type="button" class="jp-x" id="authClose" aria-label="닫기">✕</button>
+    </div>
+    <div class="jp-body">
+      <p class="jp-login-lead">로그인하면 이런 걸 할 수 있어요</p>
+      <ul class="jp-login-list">
+        <li>⭐ <b>관심 정비구역 저장</b> — 무료 회원은 1곳까지 (추가 구역 알림은 유료 플랜에서 열려요)</li>
+        <li>♡ <b>관심 경매 물건 찜</b> — 관심 물건을 모아 두고 다시 보고 상담 신청</li>
+        <li>📝 <b>상담 신청</b> — 로그인 상태면 내 문의 내역과 연결돼요</li>
+      </ul>
+      <button type="button" class="jp-kakao" id="kakaoLoginBtn">💬 카카오로 1초 시작하기</button>
+      <p class="jp-login-note"><b>최소 가입 안내</b> · 카카오에서 닉네임·프로필 사진만 받아요. 이메일·휴대폰 번호는 받지 않습니다. 유료 플랜 전환 시에만 휴대폰 번호(필수)와 영수증·세금계산서용 이메일(선택)을 요청합니다.</p>
+      <p class="jp-login-note"><b>보관 안내</b> · 저장한 관심 구역·관심 물건 목록과 선택 태그(일반 투자자/공인중개사)는 서울 리전 Supabase에 안전하게 보관되며, 로그아웃해도 유지됩니다.</p>
+    </div>
+  </div>
+</div>
+<!-- 집라인 내 정보 모달 -->
+<div id="meOverlay" class="jp-ov" hidden>
+  <div class="jp-card" role="dialog" aria-modal="true" aria-labelledby="meTitle">
+    <div class="jp-head">
+      <div class="jp-htxt">
+        <div class="jp-title" id="meTitle">내 정보</div>
+        <div class="jp-sub">관심 구역·관심 물건·회원 태그를 관리합니다.</div>
+      </div>
+      <button type="button" class="jp-x" id="meClose" aria-label="닫기">✕</button>
+    </div>
+    <div class="jp-body">
+      <div class="jp-me-top">
+        <div class="jp-me-ava" id="meAva" aria-hidden="true">👤</div>
+        <div>
+          <div class="jp-me-nick" id="meNick">집라인 회원</div>
+          <div class="jp-me-plan" id="mePlan">무료 회원 · 관심 구역 0/1곳</div>
+        </div>
+      </div>
+      <div class="jp-sec">
+        <div class="jp-sec-h"><span>내 선택 태그 <span class="opt">1클릭 저장</span></span></div>
+        <div class="jp-type" role="group" aria-label="회원 선택 태그">
+          <button type="button" class="jp-type-btn" data-member-type="investor" aria-pressed="false">🏢 일반 투자자</button>
+          <button type="button" class="jp-type-btn" data-member-type="realtor" aria-pressed="false">📋 공인중개사</button>
+        </div>
+        <p class="jp-type-hint">선택한 태그는 회원 정보에 바로 저장돼요.</p>
+      </div>
+      <div class="jp-sec">
+        <div class="jp-sec-h"><span>⭐ 찜한 관심 구역</span><span class="n" id="meZoneCount"></span></div>
+        <div class="jp-list" id="meZones"></div>
+        <p class="jp-limit-note" id="meZoneLimit" hidden>무료 회원은 관심 구역 1곳까지 저장할 수 있어요. 추가 구역 알림은 유료 플랜에서 열릴 예정이에요.</p>
+      </div>
+      <div class="jp-sec">
+        <div class="jp-sec-h"><span>♡ 찜한 경매 물건</span><span class="n" id="meItemCount"></span></div>
+        <div class="jp-list" id="meItems"></div>
+      </div>
+      <button type="button" class="jp-out" id="meLogout">로그아웃</button>
+    </div>
+  </div>
+</div>
+<div id="jpToast" role="status" aria-live="polite"></div>
 <div id="srcbar"><div class="srcline"><span id="srcShort">출처: 대법원 법원경매정보(2026-12-25) · 서울시 서울플랜+ · 국토교통부 용도지역지구정보(CC BY) · © Kakao · 참고용(법적 효력 없음)</span><button type="button" id="srcMoreBtn" aria-expanded="false" aria-controls="srcFull">출처 안내</button></div><div id="srcFull" hidden><div id="srcFullText">출처: 대법원 법원경매정보(courtauction.go.kr) 매각예정물건 2026-12-25 조회 · 구역 경계: 서울시 서울플랜+ 도시계획사업 공간정보 OA-22712(2026.09)(양천·강서·은평·서대문·마포·영등포·구로·금천·관악·동작·서초·강남·송파·강동·도봉·강북·성북) · 부천시 정비구역 경계: 국토교통부 용도지역지구정보(도시및주거환경정비/정비구역, CC BY, 2026-12-09 기준) 16곳(실제 구역 경계, CC BY) · 나머지 181곳은 부천시 정비사업 통합 홈페이지 표로보기·고시 기반 위치 참고 원(판정 제외) · 배경지도 © Kakao (카카오맵) · 경계 미공개 263곳은 위치 참고 원(판정 제외) · 참고용(법적 효력 없음)</div><div id="installGuide" class="install-guide" hidden><div><b>📲 홈 화면에 추가</b> · 상단 <b>📲 앱 설치</b> 버튼을 누르면 화면 안내가 나옵니다. iPhone·iPad Safari는 공유 □↑ → <b>홈 화면에 추가</b>, Android Chrome은 메뉴 ⋮ → <b>홈 화면에 추가</b></div><div><b>🔖 북마크(Ctrl+D)</b> · PC에서 <b>Ctrl+D</b>(Mac <b>⌘+D</b>)로 즐겨찾기에 저장</div><div><b>🏠 시작페이지 설정</b> · 브라우저 설정의 <b>시작페이지</b>에 이 주소를 지정하면 열 때마다 바로 열립니다</div></div></div></div>
 
 <script src="regions.js"></script>
+<script defer src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script defer src="js/auth.js"></script>
 <script async src="https://dapi.kakao.com/v2/maps/sdk.js?appkey=b9210bce6b7b32ab78da4b98c5f49624&autoload=false" onload="window.__KAKAO_SDK_LOADED__=true;(window.__KAKAO_SDK_WAITERS__||[]).forEach(function(f){try{f(true);}catch(e){}});" onerror="window.__KAKAO_SDK_ERR__='SDK 스크립트 로드 실패(HTTP 401/도메인 미등록 또는 네트워크 오류)';(window.__KAKAO_SDK_WAITERS__||[]).forEach(function(f){try{f(false);}catch(e){}});"></script>
 <script>
 (function(){
@@ -947,8 +1088,7 @@ main{flex:1; display:grid; grid-template-columns:minmax(0,1fr) 400px; min-height
     return h;
   }
 
-  // ---------- 집라인 상담·대출 문의 모달 (FormSubmit AJAX → cjam2@naver.com) ----------
-  var INQ_MAIL = 'cjam2@naver.com';
+  // ---------- 집라인 상담·대출 문의 모달 (Supabase 서울 리전 public.inquiries 테이블로 접수) ----------
   var inqItem = null, inqBusy = false, inqLastFocus = null;
   function inq$(id){ return document.getElementById(id); }
   function inqAutoHtml(it){
@@ -996,7 +1136,6 @@ main{flex:1; display:grid; grid-template-columns:minmax(0,1fr) 400px; min-height
   function inqReset(){
     var form = inq$('inqForm');
     if(form){ form.reset(); form.hidden = false; }
-    var hb = inq$('inqHidden'); if(hb) hb.innerHTML = '';
     var succ = inq$('inqSuccess'); if(succ) succ.hidden = true;
     inqClearErrors();
     inqBusy = false;
@@ -1046,7 +1185,14 @@ main{flex:1; display:grid; grid-template-columns:minmax(0,1fr) 400px; min-height
     }
     return {types: types, name: nameEl.value.trim(), phone: phoneEl.value.trim(), memo: memoEl.value.trim()};
   }
-  function inqPayload(it, v){
+  function inqKindOf(types){
+    var hasRights = types.indexOf('권리·입찰 상담') >= 0;
+    var hasLoan = types.indexOf('경락잔금 대출') >= 0;
+    if(hasRights) return 'rights';
+    if(hasLoan) return 'loan';
+    return 'general';
+  }
+  function inqMessage(it, v){
     var p = pricePct(it);
     var dateOk = ymdValid(it.maeGiil);
     var mae = dateOk ? (ymd(String(it.maeGiil)) + ' (' + dow(String(it.maeGiil)) + ')' + (it.maeHh ? ' ' + hhmm(String(it.maeHh)) : '')) : '정보 없음';
@@ -1054,56 +1200,56 @@ main{flex:1; display:grid; grid-template-columns:minmax(0,1fr) 400px; min-height
     var k = new Date(now.getTime() + 9*3600*1000);
     function pad(n){ return (n < 10 ? '0' : '') + n; }
     var reqTime = k.getUTCFullYear() + '-' + pad(k.getUTCMonth()+1) + '-' + pad(k.getUTCDate()) + ' ' + pad(k.getUTCHours()) + ':' + pad(k.getUTCMinutes()) + ' (KST)';
-    return {
-      _subject: '[집라인] 상담 신청 · ' + (it.srnSaNo || '물건') + ' · ' + v.types.join('/'),
-      _template: 'table',
-      _captcha: 'false',
-      _honey: '',
-      '접수 구분': '집라인(jipline.kr) 상담 신청',
-      '문의 유형': v.types.join(', '),
-      '이름': v.name,
-      '연락처': v.phone,
-      '간단 메모': v.memo || '없음',
-      '사건번호': it.srnSaNo || '',
-      '법원': it.court || '',
-      '지역/주소': it.addr || '',
-      '용도': it.usg || '',
-      '감정가': p ? (won(p.gv) + ' (' + comma(p.gv) + '원)') : '정보 없음',
-      '최저가': p ? (won(p.mp) + ' (' + comma(p.mp) + '원, 감정가의 ' + p.pct + '%)') : '정보 없음',
-      '매각기일': mae,
-      '구역 안/인접 여부': statusPlain(it),
-      '개인정보 수집·이용 동의': '동의함 · 보유·이용 기간: 상담 완료 후 3년 (삭제 요청 시 즉시 파기)',
-      '신청 시각(KST)': reqTime,
-      '접수 경로': '집라인 물건 상세 팝업'
-    };
+    var lines = [];
+    lines.push('[문의 유형] ' + v.types.join(', '));
+    lines.push('[간단 메모] ' + (v.memo || '없음'));
+    lines.push('[사건번호] ' + (it.srnSaNo || '') + (it.court ? ' · ' + it.court : ''));
+    lines.push('[지역/주소] ' + (it.addr || ''));
+    lines.push('[용도] ' + (it.usg || ''));
+    lines.push('[감정가/최저가] ' + (p ? (won(p.gv) + ' / ' + won(p.mp) + ' (' + p.pct + '%)') : '정보 없음'));
+    lines.push('[매각기일] ' + mae);
+    lines.push('[구역 안/인접] ' + statusPlain(it));
+    lines.push('[신청 시각] ' + reqTime);
+    lines.push('[접수 경로] 집라인 물건 상세 팝업');
+    return lines.join('\n');
   }
-  function inqFillHidden(payload){
-    var box = inq$('inqHidden'); if(!box) return;
-    box.innerHTML = '';
-    Object.keys(payload).forEach(function(k){
-      var inp = document.createElement('input');
-      inp.type = 'hidden';
-      inp.name = k;
-      inp.value = String(payload[k] == null ? '' : payload[k]);
-      box.appendChild(inp);
-    });
+  function inqServerErr(msg){
+    var errBox = inq$('inqFormErr'); if(!errBox) return;
+    errBox.setAttribute('data-kind', 'server');
+    errBox.innerHTML = '<b>접수에 실패했어요.</b> 잠시 후 다시 시도해 주세요.' + (msg ? ' <span class="dim">(' + esc(msg) + ')</span>' : '');
+    errBox.hidden = false;
   }
   function inqSubmitHandler(ev){
-    if(inqBusy || !inqItem){ ev.preventDefault(); return; }
+    if(ev) ev.preventDefault();
+    if(inqBusy || !inqItem) return;
     var v = inqValidate();
-    if(!v){ ev.preventDefault(); return; }
-    inqBusy = true;
+    if(!v) return;
+    var it = inqItem;
     var errBox = inq$('inqFormErr'); if(errBox){ errBox.hidden = true; errBox.textContent = ''; errBox.removeAttribute('data-kind'); }
-    // 표준 Form POST(https://formsubmit.co/cjam2@naver.com, target=inqHiddenFrame) — 숨김 iframe으로 전송
-    inqFillHidden(inqPayload(inqItem, v));
+    if(!(window.JPAuth && typeof window.JPAuth.insertInquiry === 'function')){
+      inqServerErr('연결 모듈을 불러오지 못했습니다');
+      return;
+    }
+    inqBusy = true;
     var sb = inq$('inqSubmit');
     if(sb){ sb.disabled = true; sb.textContent = '전송 중…'; }
-    setTimeout(function(){
-      var form = inq$('inqForm'); if(form) form.hidden = true;
-      var succ = inq$('inqSuccess'); if(succ) succ.hidden = false;
+    window.JPAuth.insertInquiry({
+      kind: inqKindOf(v.types),
+      name: v.name,
+      phone: v.phone,
+      message: inqMessage(it, v),
+      item_ref: (it.srnSaNo || it.saNo || '') + (it.court ? ' · ' + it.court : ''),
+      consent_privacy: true
+    }).then(function(res){
       inqBusy = false;
       if(sb){ sb.disabled = false; sb.textContent = '상담 신청 보내기'; }
-    }, 500);
+      if(res && res.error){
+        inqServerErr(String(res.error.message || res.error || '').slice(0, 160));
+        return;
+      }
+      var form = inq$('inqForm'); if(form) form.hidden = true;
+      var succ = inq$('inqSuccess'); if(succ) succ.hidden = false;
+    });
   }
   function bindInquiryUI(){
     var ov = inq$('inqOverlay'); if(!ov) return;
@@ -1728,6 +1874,36 @@ main{flex:1; display:grid; grid-template-columns:minmax(0,1fr) 400px; min-height
     if(z.style === 'keep') return '';
     return (CATC[z.cat] || CATC.blue).cls;
   }
+  function zoneSavedFlag(z){ try{ return !!(window.JPAuth && typeof JPAuth.isZoneSaved === 'function' && JPAuth.isZoneSaved(z)); }catch(e){ return false; } }
+  function itemSavedFlag(it){ try{ return !!(window.JPAuth && typeof JPAuth.isItemSaved === 'function' && JPAuth.isItemSaved(it)); }catch(e){ return false; } }
+  function zoneFavBtnHtml(z){
+    var on = zoneSavedFlag(z);
+    return '<button type="button" class="zfav-btn' + (on ? ' on' : '') + '" data-zfav-id="' + z.id + '" aria-pressed="' + (on ? 'true' : 'false') + '" title="관심 정비구역으로 저장 (무료 회원 1곳)">' + (on ? '⭐ 관심 구역 저장됨' : '☆ 관심 구역 찜하기') + '</button>';
+  }
+  function itemFavBtnHtml(it){
+    var on = itemSavedFlag(it);
+    return '<button type="button" class="aifav' + (on ? ' on' : '') + '" data-ifav-id="' + it.id + '" aria-pressed="' + (on ? 'true' : 'false') + '" title="관심 경매 물건으로 찜하기">' + (on ? '♥ 찜함' : '♡ 찜') + '</button>';
+  }
+  function refreshFavButtons(){
+    var ja = window.JPAuth;
+    if(!ja) return;
+    var zbtns = document.querySelectorAll('[data-zfav-id]');
+    for(var i=0;i<zbtns.length;i++){
+      var b = zbtns[i]; var z = zoneById[+b.getAttribute('data-zfav-id')]; if(!z) continue;
+      var on = zoneSavedFlag(z);
+      b.className = 'zfav-btn' + (on ? ' on' : '');
+      b.setAttribute('aria-pressed', on ? 'true' : 'false');
+      b.textContent = on ? '⭐ 관심 구역 저장됨' : '☆ 관심 구역 찜하기';
+    }
+    var ibtns = document.querySelectorAll('[data-ifav-id]');
+    for(var j=0;j<ibtns.length;j++){
+      var b2 = ibtns[j]; var it = byId[+b2.getAttribute('data-ifav-id')]; if(!it) continue;
+      var on2 = itemSavedFlag(it);
+      b2.className = 'aifav' + (on2 ? ' on' : '');
+      b2.setAttribute('aria-pressed', on2 ? 'true' : 'false');
+      b2.textContent = on2 ? '♥ 찜함' : '♡ 찜';
+    }
+  }
   function zonePopupHtml(z){
     var c = zoneBadgeColor(z);
     var active = ITEMS.filter(function(it){ return it.zoneId === z.id; });
@@ -1737,6 +1913,7 @@ main{flex:1; display:grid; grid-template-columns:minmax(0,1fr) 400px; min-height
     var h = '<div class="zpop">'
       + '<div class="zph"><span class="znum" style="background:' + c + '">' + z.id + '</span><span>' + esc(z.name) + '</span></div>'
       + '<div class="ztype ' + zoneTypeCls(z) + '">' + esc(z.type) + '</div>'
+      + zoneFavBtnHtml(z)
       + '<table class="ztb">'
       + (dongs ? '<tr><th>동</th><td>' + esc(dongs) + '</td></tr>' : '')
       + (z.jibun ? '<tr><th>지번</th><td>' + esc(z.jibun) + '</td></tr>' : '')
@@ -2003,6 +2180,21 @@ main{flex:1; display:grid; grid-template-columns:minmax(0,1fr) 400px; min-height
         openInquiry(byId[+btn.getAttribute('data-inq-id')]);
       });
     });
+    // 관심 정비구역 찜(⭐) 토글 · 관심 경매 물건 찜(♡) 토글
+    Array.prototype.forEach.call(body.querySelectorAll('[data-zfav-id]'), function(btn){
+      btn.addEventListener('click', function(ev){
+        ev.preventDefault(); ev.stopPropagation();
+        var zz = zoneById[+btn.getAttribute('data-zfav-id')];
+        if(zz && window.JPAuth && typeof window.JPAuth.toggleZone === 'function') window.JPAuth.toggleZone(zz);
+      });
+    });
+    Array.prototype.forEach.call(body.querySelectorAll('[data-ifav-id]'), function(btn){
+      btn.addEventListener('click', function(ev){
+        ev.preventDefault(); ev.stopPropagation();
+        var it = byId[+btn.getAttribute('data-ifav-id')];
+        if(it && window.JPAuth && typeof window.JPAuth.toggleItem === 'function') window.JPAuth.toggleItem(it);
+      });
+    });
     // 첫 제목(.apph / .zph)을 sticky 헤더로 옮겨 스크롤해도 제목·× 버튼이 항상 위에 고정되게
     var hd = body.querySelector('.apph, .zph');
     if(hd){ hd.parentNode.removeChild(hd); title.appendChild(hd); }
@@ -2224,7 +2416,7 @@ main{flex:1; display:grid; grid-template-columns:minmax(0,1fr) 400px; min-height
     var d = DONG[it.dongKey] || {};
     var h = '<div class="aitem" id="ai-' + it.id + '">'
       + sumBarHtml(it)
-      + '<div class="aih"><span class="dbadge ' + esc(it.dongKey) + '">' + esc(d.short || it.dong || '') + '</span><b>' + esc(it.srnSaNo) + '</b><span class="mk">물건 ' + it.mokmulSer + '</span><span class="mk">' + esc(it.usg) + '</span>' + specialBadgeHtml(it) + '</div>'
+      + '<div class="aih"><span class="dbadge ' + esc(it.dongKey) + '">' + esc(d.short || it.dong || '') + '</span><b>' + esc(it.srnSaNo) + '</b><span class="mk">물건 ' + it.mokmulSer + '</span><span class="mk">' + esc(it.usg) + '</span>' + specialBadgeHtml(it) + itemFavBtnHtml(it) + '</div>'
       + '<div class="aiusg">' + esc(it.addr) + '</div>'
       + '<div class="airows">'
       + '<div class="airow"><b>감정가</b> ' + won(it.gameval) + ' <span class="dim">(' + comma(it.gameval) + '원)</span></div>'
@@ -2745,6 +2937,9 @@ main{flex:1; display:grid; grid-template-columns:minmax(0,1fr) 400px; min-height
     });
   }
 
+  // 로그인·찜 상태가 바뀌면 열려 있는 팝업의 찜 버튼 표시를 갱신
+  if(window.JPAuth && typeof window.JPAuth.onChange === 'function'){ window.JPAuth.onChange(function(){ refreshFavButtons(); }); }
+
   // ---------- layout toggles: PC 사이드바 접기/펼치기 · 모바일 목록 펼치기/접기 ----------
   function relayoutMapSoon(){
     function go(){
@@ -2917,6 +3112,11 @@ main{flex:1; display:grid; grid-template-columns:minmax(0,1fr) 400px; min-height
         pins: function(){ return Object.keys(markerByGroup).length; },
         closePopup: closePopup,
         openInquiry: openInquiry, closeInquiry: closeInquiry,
+        findItemByRef: function(courtCode, saNo, mokmulSer){
+          var cc = String(courtCode || ''), sa = String(saNo || ''), ser = String(mokmulSer == null ? '' : mokmulSer);
+          for(var i=0;i<ITEMS.length;i++){ var it = ITEMS[i]; if(String(it.courtCode||'')===cc && String(it.saNo||'')===sa && String(it.mokmulSer)===ser) return it; }
+          return null;
+        },
         sumBarHtml: sumBarHtml, itemHtml: itemHtml,
         matchCaseFor: matchCaseFor, relCaseHtml: relCaseHtml, ruleHitsCase: ruleHitsCase,
         casesInfo: function(){ return {cases: CASES.length, rules: CASE_RULES.length, updated: CASES_UPDATED, threshold: MATCH_THRESHOLD, matchVersion: CASES_MATCH_VERSION}; },
