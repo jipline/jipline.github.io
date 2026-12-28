@@ -578,6 +578,45 @@ main{flex:1; display:grid; grid-template-columns:minmax(0,1fr) 400px; min-height
 .jp-out{display:block; width:100%; margin-top:16px; padding:10px 12px; border:1.5px solid #CBD5E1; border-radius:10px; background:#fff; color:#475569; font-family:inherit; font-weight:800; font-size:13px; cursor:pointer;}
 .jp-out:hover{background:#F8FAFC;}
 .jp-out:focus-visible{outline:2px solid #2563EB; outline-offset:2px;}
+/* ---------- 회원 상태 배지 · 친구 초대 · 만료 리셋 안내 (2026-12-29) ---------- */
+.jp-tier{display:inline-flex; align-items:center; gap:4px; font-size:11.5px; font-weight:800; line-height:1.2; padding:3px 8px; border-radius:999px; border:1px solid transparent; white-space:nowrap; vertical-align:middle;}
+.jp-tier.trial{background:#EFF6FF; color:#1D4ED8; border-color:#BFDBFE;}
+.jp-tier.bonus{background:#FFF7ED; color:#C2410C; border-color:#FED7AA;}
+.jp-tier.free{background:#F1F5F9; color:#475569; border-color:#CBD5E1;}
+.jp-tier.pro{background:#FFFBEB; color:#8A5A00; border-color:#F0DFAE;}
+.jp-tier.admin{background:#FEF9C3; color:#854D0E; border-color:#FDE68A;}
+.jp-me-counts{font-size:11.5px; color:#64748B; font-weight:700; margin-top:4px; line-height:1.35;}
+.jp-invite{margin-top:12px; border:1.5px solid #E2E8F0; border-radius:12px; padding:11px 12px 12px; background:#F8FAFC;}
+.jp-invite-h{font-size:12.5px; font-weight:800; color:#16243D; display:flex; align-items:center; justify-content:space-between; gap:6px;}
+.jp-invite-h .n{font-weight:800; color:#64748B; font-size:11px; white-space:nowrap;}
+.jp-invite-prog-t{font-size:12px; font-weight:800; color:#1E293B; margin-top:8px; line-height:1.3;}
+.jp-invite-prog-t b{color:#1D4ED8; font-weight:800;}
+.jp-bar{height:8px; border-radius:999px; background:#E2E8F0; overflow:hidden; margin-top:5px;}
+.jp-bar > i{display:block; height:100%; width:0%; border-radius:999px; background:linear-gradient(90deg,#2563EB,#60A5FA); transition:width .3s;}
+.jp-invite-sub{margin:5px 0 0; font-size:11px; color:#64748B; line-height:1.45; word-break:keep-all;}
+.jp-invite-done{margin:8px 0 0; font-size:12px; font-weight:800; color:#15803D; background:#ECFDF5; border:1px solid #A7F3D0; border-radius:8px; padding:7px 9px; line-height:1.4; word-break:keep-all;}
+.jp-invite-done[hidden]{display:none;}
+.jp-invite-link-row{display:flex; gap:6px; margin-top:9px;}
+.jp-invite-link{flex:1 1 auto; min-width:0; width:100%; height:34px; border:1.5px solid #CBD5E1; border-radius:8px; background:#fff; padding:0 9px; font-family:inherit; font-size:12px; font-weight:700; color:#1E293B; overflow:hidden; text-overflow:ellipsis; white-space:nowrap;}
+.jp-invite-link:focus-visible{outline:2px solid #2563EB; outline-offset:1px;}
+.jp-invite-btns{display:flex; gap:6px; margin-top:6px;}
+.jp-invite-btn{flex:1 1 0; min-height:36px; padding:8px 6px; border:1.5px solid #CBD5E1; border-radius:9px; background:#fff; color:#16243D; font-family:inherit; font-weight:800; font-size:12px; line-height:1.25; cursor:pointer; word-break:keep-all;}
+.jp-invite-btn:hover{background:#F1F5F9;}
+.jp-invite-btn.primary{background:#16243D; border-color:#16243D; color:#fff;}
+.jp-invite-btn.primary:hover{background:#22365A;}
+.jp-invite-btn:focus-visible{outline:2px solid #2563EB; outline-offset:2px;}
+.jp-invite-btn[disabled]{opacity:.5; cursor:default;}
+.jp-reset-card{width:min(420px,100%); max-height:calc(100dvh - 32px); display:flex; flex-direction:column; background:#fff; border-radius:16px; box-shadow:0 18px 50px rgba(15,23,42,.40); overflow:hidden;}
+.jp-reset-body{padding:20px 18px 16px; text-align:center;}
+.jp-reset-ico{font-size:34px; line-height:1; margin-bottom:8px;}
+.jp-reset-title{font-size:16.5px; font-weight:800; color:#16243D; line-height:1.35; letter-spacing:-.2px; word-break:keep-all;}
+.jp-reset-msg{margin:8px 0 0; font-size:13px; color:#334155; font-weight:700; line-height:1.55; word-break:keep-all;}
+.jp-reset-btns{display:flex; flex-direction:column; gap:7px; margin-top:16px;}
+.jp-reset-btn{min-height:44px; padding:10px 12px; border-radius:11px; border:1.5px solid #CBD5E1; background:#fff; color:#334155; font-family:inherit; font-weight:800; font-size:13.5px; line-height:1.25; cursor:pointer; word-break:keep-all;}
+.jp-reset-btn:hover{background:#F8FAFC;}
+.jp-reset-btn.primary{background:#1D4ED8; border-color:#1D4ED8; color:#fff;}
+.jp-reset-btn.primary:hover{background:#1E40AF;}
+.jp-reset-btn:focus-visible{outline:2px solid #2563EB; outline-offset:2px;}
 #jpToast{position:fixed; left:50%; bottom:22px; transform:translate(-50%, 10px); z-index:3300; background:rgba(15,23,42,.94); color:#fff; font-size:12.5px; font-weight:700; line-height:1.4; padding:9px 14px; border-radius:999px; box-shadow:0 4px 16px rgba(15,23,42,.32); max-width:calc(100% - 32px); text-align:center; opacity:0; pointer-events:none; transition:opacity .2s, transform .2s;}
 #jpToast.on{opacity:1; transform:translate(-50%, 0);}
 
@@ -610,6 +649,7 @@ main{flex:1; display:grid; grid-template-columns:minmax(0,1fr) 400px; min-height
   .auth-btn .auth-nick{max-width:54px;}
   .jp-ov{padding:8px; align-items:flex-end;}
   .jp-card{width:100%; max-height:calc(100dvh - 16px); border-radius:16px 16px 12px 12px;}
+  .jp-reset-card{width:100%; max-height:calc(100dvh - 16px); border-radius:16px 16px 12px 12px;}
   .jp-head{padding:12px 14px 10px;}
   .jp-title{font-size:16px;}
   .jp-body{padding:12px 14px 14px;}
@@ -849,7 +889,8 @@ main{flex:1; display:grid; grid-template-columns:minmax(0,1fr) 400px; min-height
     <div class="jp-body">
       <p class="jp-login-lead">로그인하면 이런 걸 할 수 있어요</p>
       <ul class="jp-login-list">
-        <li>⭐ <b>관심 구역 1곳 · 관심 물건 7건</b>까지 무료 저장 — 찜해 두고 다시 보고 상담 신청</li>
+        <li>🎁 <b>가입 즉시 7일 무제한</b> — 친구 3명을 초대하면 <b>30일 무제한</b> (평생 1회 · 가입 + 관심 구역 1곳 찜 기준)</li>
+        <li>⭐ 무료 기본 <b>관심 구역 1곳 · 관심 물건 7건</b>까지 저장 — 찜해 두고 다시 보고 상담 신청</li>
         <li>📝 <b>상담 신청</b> — 로그인 상태면 내 문의 내역과 연결돼요</li>
       </ul>
       <button type="button" class="jp-kakao" id="kakaoLoginBtn">💬 카카오로 1초 시작하기</button>
@@ -873,7 +914,22 @@ main{flex:1; display:grid; grid-template-columns:minmax(0,1fr) 400px; min-height
         <div class="jp-me-ava" id="meAva" aria-hidden="true">👤</div>
         <div>
           <div class="jp-me-nick" id="meNick">집라인 회원</div>
-          <div class="jp-me-plan" id="mePlan">무료 회원 · 관심 구역 0/1곳 · 관심 물건 0/7건</div>
+          <div class="jp-me-plan" id="mePlan"><span class="jp-tier free">무료 (1곳 · 7건)</span></div>
+          <div class="jp-me-counts" id="meCounts">관심 구역 0/1곳 · 관심 물건 0/7건</div>
+        </div>
+      </div>
+      <div class="jp-invite" id="meInvite">
+        <div class="jp-invite-h"><span>🎁 친구 초대</span><span class="n" id="meInviteHint">평생 1회 · 30일 무제한</span></div>
+        <div class="jp-invite-prog-t" id="meInviteProg">초대 완료 <b>0</b> / 3명</div>
+        <div class="jp-bar" id="meInviteBarWrap" role="progressbar" aria-label="친구 초대 진행률" aria-valuemin="0" aria-valuemax="3" aria-valuenow="0"><i id="meInviteBar"></i></div>
+        <p class="jp-invite-sub">가입 + 관심 구역 1곳 찜 기준 · 평생 1회 30일 무제한</p>
+        <div class="jp-invite-done" id="meInviteDone" hidden>✅ 평생 1회 30일 무제한 보너스 사용 완료</div>
+        <div class="jp-invite-link-row">
+          <input class="jp-invite-link" id="meInviteLink" type="text" readonly aria-label="내 초대 링크" value="초대 코드를 불러오는 중…">
+        </div>
+        <div class="jp-invite-btns">
+          <button type="button" class="jp-invite-btn" id="meInviteCopy">🔗 링크 복사</button>
+          <button type="button" class="jp-invite-btn primary" id="meInviteShare">📤 공유하기</button>
         </div>
       </div>
       <div class="jp-sec">
@@ -894,6 +950,20 @@ main{flex:1; display:grid; grid-template-columns:minmax(0,1fr) 400px; min-height
         <div class="jp-list" id="meItems"></div>
       </div>
       <button type="button" class="jp-out" id="meLogout">로그아웃</button>
+    </div>
+  </div>
+</div>
+<!-- 집라인 무제한 기간 만료 안내 모달 -->
+<div id="resetOverlay" class="jp-ov" hidden>
+  <div class="jp-reset-card" role="alertdialog" aria-modal="true" aria-labelledby="resetTitle" aria-describedby="resetMsg">
+    <div class="jp-reset-body">
+      <div class="jp-reset-ico" aria-hidden="true">⏰</div>
+      <div class="jp-reset-title" id="resetTitle">무제한 기간이 만료되었습니다</div>
+      <p class="jp-reset-msg" id="resetMsg">무제한 기간이 만료되었습니다. 계속 보실 구역 1곳 · 물건 7건을 선택해 주세요.</p>
+      <div class="jp-reset-btns">
+        <button type="button" class="jp-reset-btn primary" id="resetInviteBtn">🎁 친구 3명 초대하고 30일 무제한 열기</button>
+        <button type="button" class="jp-reset-btn" id="resetOkBtn">확인</button>
+      </div>
     </div>
   </div>
 </div>

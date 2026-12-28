@@ -13,6 +13,8 @@
   var FREE_ZONE_LIMIT_MSG = '무료 회원은 관심 구역 1곳까지 저장할 수 있어요. 추가 구역 알림은 유료 플랜에서 열릴 예정이에요.';
   var FREE_ITEM_LIMIT = 7;
   var FREE_ITEM_LIMIT_MSG = '무료 회원은 관심 물건 7건까지 저장할 수 있어요. 추가 물건 알림은 유료 플랜에서 열릴 예정이에요.';
+  var REF_STORAGE_KEY = 'jipline_ref_code';
+  var REFERRAL_TARGET = 3;
 
   var sb = null;
   try {
@@ -30,7 +32,7 @@
     sb = null;
   }
 
-  var state = { session: null, profile: null, zones: [], items: [], ready: false };
+  var state = { session: null, profile: null, zones: [], items: [], membership: null, ready: false, inviteBusy: false, lastResetReason: null };
   var listeners = [];
   var loadSeq = 0;
   var toastTimer = 0;
@@ -99,8 +101,165 @@
   }
   function isItemSaved(it) { return !!findItemRow(it); }
 
+  function isAdmin() { return !!(state.profile && state.profile.is_admin === true); }
   function isPro() { return !!(state.profile && state.profile.plan === 'pro'); }
-  function planOf() { return isPro() ? 'pro' : 'free'; }
+  function tsMs(v) { if (!v) return 0; var t = new Date(v).getTime(); return isNaN(t) ? 0 : t; }
+  function trialActive() { return !!(state.profile && tsMs(state.profile.trial_ends_at) > Date.now()); }
+  function bonusActive() { return !!(state.profile && tsMs(state.profile.referral_bonus_ends_at) > Date.now()); }
+  // Pro · 관리자 · 7일 무제한 체험 중 · 30일 무제한 보너스 기간 → 무제한 (그 외 무료: 1곳 · 7건)
+  function isUnlimited() { return isAdmin() || isPro() || trialActive() || bonusActive(); }
+  function planOf() { return isUnlimited() ? 'pro' : 'free'; }
+  function daysLeft(v) { var ms = tsMs(v) - Date.now(); return Math.max(0, Math.ceil(ms / 86400000)); }
+  function tierInfo() {
+    var p = state.profile || {};
+    if (p.is_admin === true) return { key: 'admin', label: '관리자' };
+    if (p.plan === 'pro') return { key: 'pro', label: 'Pro' };
+    if (bonusActive()) return { key: 'bonus', label: '30일 무제한 보너스 (D-' + daysLeft(p.referral_bonus_ends_at) + ')' };
+    if (trialActive()) return { key: 'trial', label: '7일 무제한 체험 중 (D-' + daysLeft(p.trial_ends_at) + ')' };
+    return { key: 'free', label: '무료 (1곳 · 7건)' };
+  }
+
+  // ---------- ?ref= 친구 초대 코드 캡처 (페이지 진입 즉시 localStorage 보관) ----------
+  function captureRefFromUrl() {
+    try {
+      var u = new URL(window.location.href);
+      var ref = u.searchParams.get('ref');
+      if (!ref) return;
+      var code = String(ref).trim().toUpperCase().replace(/[^A-Z0-9]/g, '').slice(0, 16);
+      if (code) { try { localStorage.setItem(REF_STORAGE_KEY, code); } catch (e) {} }
+      u.searchParams.delete('ref');
+      var qs = u.searchParams.toString();
+      try { window.history.replaceState(null, '', u.pathname + (qs ? '?' + qs : '') + u.hash); } catch (e2) {}
+    } catch (e) {}
+  }
+  captureRefFromUrl();
+  function getPendingRef() { try { return localStorage.getItem(REF_STORAGE_KEY) || ''; } catch (e) { return ''; } }
+  function clearPendingRef() { try { localStorage.removeItem(REF_STORAGE_KEY); } catch (e) {} }
+
+  function applyPendingInvite(uid) {
+    if (!sb || !uid || state.inviteBusy) return Promise.resolve(null);
+    var code = getPendingRef();
+    if (!code) return Promise.resolve(null);
+    state.inviteBusy = true;
+    return sb.rpc('apply_invite_code', { p_code: code }).then(function (res) {
+      state.inviteBusy = false;
+      if (res && res.error) return null; // 일시 오류 — 다음 접속에 다시 시도
+      var d = (res && res.data) || null;
+      if (!d) return null;
+      if (d.ok) {
+        clearPendingRef();
+        if (d.applied) notify('🎁 친구 초대가 연결되었어요!');
+      } else if (d.error === 'INVALID_CODE' || d.error === 'SELF_INVITE' || d.error === 'ALREADY_INVITED' || d.error === 'EMPTY_CODE' || d.error === 'PROFILE_NOT_FOUND') {
+        clearPendingRef();
+        if (d.error === 'SELF_INVITE') notify('내 초대 링크로는 초대할 수 없어요.');
+      }
+      return d;
+    }).catch(function () { state.inviteBusy = false; return null; });
+  }
+
+  function syncMembership() {
+    if (!sb || !state.session || !state.session.user) return Promise.resolve(null);
+    var my = loadSeq;
+    return sb.rpc('check_and_sync_membership').then(function (res) {
+      if (res && res.error) return null;
+      var d = (res && res.data) || null;
+      if (!d || d.ok !== true || my !== loadSeq) return null;
+      state.membership = d;
+      if (state.profile) {
+        if (d.invite_code != null) state.profile.invite_code = d.invite_code;
+        if (d.plan != null) state.profile.plan = d.plan;
+        if (d.is_admin != null) state.profile.is_admin = d.is_admin;
+        if ('trial_ends_at' in d) state.profile.trial_ends_at = d.trial_ends_at;
+        if ('referral_bonus_ends_at' in d) state.profile.referral_bonus_ends_at = d.referral_bonus_ends_at;
+        if (d.bonus_used != null) state.profile.referral_bonus_used = d.bonus_used;
+        if ('invited_by' in d) state.profile.invited_by = d.invited_by;
+        if (d.referral_qualified != null) state.profile.referral_qualified = d.referral_qualified;
+        if ('last_active_at' in d) state.profile.last_active_at = d.last_active_at;
+      }
+      if (d.reset_triggered === true) {
+        state.zones = [];
+        state.items = [];
+        emit();
+        showResetModal(d.reason);
+      } else {
+        emit();
+      }
+      return d;
+    }).catch(function () { return null; });
+  }
+
+  function showResetModal(reason) {
+    state.lastResetReason = reason || 'trial';
+    var ov = document.getElementById('resetOverlay');
+    if (!ov) return;
+    closeOverlay('meOverlay'); closeOverlay('authOverlay');
+    openOverlay('resetOverlay');
+  }
+
+  function inviteUrl() {
+    var code = (state.profile && state.profile.invite_code) || (state.membership && state.membership.invite_code) || '';
+    return code ? ('https://jipline.kr/?ref=' + encodeURIComponent(code)) : '';
+  }
+  function renderInvite() {
+    if (!document.getElementById('meInvite')) return;
+    var p = state.profile || {};
+    var m = state.membership || {};
+    var q = Number(m.qualified_count != null ? m.qualified_count : 0) || 0;
+    if (q < 0) q = 0;
+    var used = p.referral_bonus_used === true || m.bonus_used === true;
+    var shown = used ? REFERRAL_TARGET : Math.min(REFERRAL_TARGET, q);
+    var prog = document.getElementById('meInviteProg');
+    if (prog) prog.innerHTML = '초대 완료 <b>' + q + '</b> / ' + REFERRAL_TARGET + '명';
+    var bar = document.getElementById('meInviteBar');
+    if (bar) bar.style.width = Math.round((shown / REFERRAL_TARGET) * 100) + '%';
+    var wrap = document.getElementById('meInviteBarWrap');
+    if (wrap) wrap.setAttribute('aria-valuenow', String(shown));
+    var done = document.getElementById('meInviteDone');
+    if (done) done.hidden = !used;
+    var link = inviteUrl();
+    var input = document.getElementById('meInviteLink');
+    if (input) input.value = link || '초대 코드를 불러오는 중…';
+    var copy = document.getElementById('meInviteCopy');
+    if (copy) copy.disabled = !link;
+    var share = document.getElementById('meInviteShare');
+    if (share) share.disabled = !link;
+  }
+  function copyInviteLink() {
+    var url = inviteUrl();
+    if (!url) { notify('초대 링크를 아직 불러오지 못했어요. 잠시 후 다시 시도해 주세요.'); return Promise.resolve(false); }
+    function fallback() {
+      var ok = false;
+      try {
+        var input = document.getElementById('meInviteLink');
+        if (input) { input.focus(); input.select(); try { input.setSelectionRange(0, 9999); } catch (e) {} }
+        ok = !!(document.execCommand && document.execCommand('copy'));
+      } catch (e) {}
+      notify(ok ? '초대 링크를 복사했어요. 친구에게 보내 보세요!' : '초대 링크를 길게 눌러 복사해 주세요.');
+      return ok;
+    }
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      return navigator.clipboard.writeText(url).then(function () {
+        notify('초대 링크를 복사했어요. 친구에게 보내 보세요!');
+        return true;
+      }).catch(function () { return fallback(); });
+    }
+    return Promise.resolve(fallback());
+  }
+  function shareInvite() {
+    var url = inviteUrl();
+    if (!url) { notify('초대 링크를 아직 불러오지 못했어요. 잠시 후 다시 시도해 주세요.'); return; }
+    var data = { title: '집라인 — 정비구역·경매지도', text: '집라인 가입하고 7일 무제한으로 정비구역·경매 물건을 확인해 보세요.', url: url };
+    if (navigator.share) {
+      try {
+        Promise.resolve(navigator.share(data)).catch(function (e) {
+          if (e && e.name === 'AbortError') return;
+          copyInviteLink();
+        });
+        return;
+      } catch (e) {}
+    }
+    copyInviteLink();
+  }
 
   // ---------- 데이터 로딩 ----------
   function fallbackProfile(user) {
@@ -111,13 +270,18 @@
       email: (user && user.email) || null,
       avatar_url: md.avatar_url || md.picture || null,
       plan: 'free',
-      member_type: null
+      is_admin: false,
+      member_type: null,
+      invite_code: null,
+      trial_ends_at: null,
+      referral_bonus_used: false,
+      referral_bonus_ends_at: null
     };
   }
   function applySession(session) {
     state.session = session || null;
     if (!session || !session.user) {
-      state.profile = null; state.zones = []; state.items = []; state.ready = true;
+      state.profile = null; state.zones = []; state.items = []; state.membership = null; state.ready = true;
       emit();
       return Promise.resolve();
     }
@@ -129,10 +293,23 @@
       .then(function (res) {
         if (my !== loadSeq) return null;
         state.profile = (res && res.data) || fallbackProfile(session.user);
-        return Promise.all([
-          sb.from('saved_zones').select('*').order('created_at', { ascending: true }),
-          sb.from('saved_items').select('*').order('created_at', { ascending: true })
-        ]);
+        // ?ref= 초대 코드가 있으면 로그인 직후 1회 적용 → 성공 시 최신 프로필 다시 읽기
+        return applyPendingInvite(uid).then(function (d) {
+          if (!d || !d.ok || !d.applied || my !== loadSeq) return null;
+          return sb.from('profiles').select('*').eq('id', uid).maybeSingle();
+        });
+      })
+      .then(function (re) {
+        if (my !== loadSeq) return null;
+        if (re && re.data) state.profile = re.data;
+        // 최근 접속일 갱신 + 만료(체험/보너스) 시 0곳 · 0건 리셋 후 목록 다시 읽기
+        return syncMembership().then(function () {
+          if (my !== loadSeq) return null;
+          return Promise.all([
+            sb.from('saved_zones').select('*').order('created_at', { ascending: true }),
+            sb.from('saved_items').select('*').order('created_at', { ascending: true })
+          ]);
+        });
       })
       .then(function (arr) {
         if (my !== loadSeq || !arr) return;
@@ -230,6 +407,10 @@
       }
       if (res && res.data) state.zones.push(res.data);
       emit(); notify('관심 구역으로 저장했어요. ⭐');
+      // 초대받은 회원의 첫 관심 구역 찜이라면 서버가 추천 인정 처리 → 프로필(인정 상태) 새로고침
+      if (state.profile && state.profile.invited_by && !state.profile.referral_qualified) {
+        syncMembership();
+      }
       return true;
     }).catch(function () { notify('관심 구역 저장에 실패했어요. 잠시 후 다시 시도해 주세요.'); return false; });
   }
@@ -364,7 +545,7 @@
     if (!lastFocus) lastFocus = document.activeElement;
     ov.hidden = false;
     setTimeout(function () {
-      var x = ov.querySelector('.jp-x');
+      var x = ov.querySelector('.jp-x') || ov.querySelector('.jp-reset-btn.primary') || ov.querySelector('button');
       if (x) { try { x.focus({ preventScroll: true }); } catch (e) {} }
     }, 30);
   }
@@ -378,8 +559,18 @@
     }
   }
   function openLogin() { closeOverlay('meOverlay'); openOverlay('authOverlay'); }
-  function openMe() { closeOverlay('authOverlay'); renderMe(); openOverlay('meOverlay'); }
-  function closeAll() { closeOverlay('authOverlay'); closeOverlay('meOverlay'); }
+  function openMe() {
+    closeOverlay('authOverlay');
+    renderMe();
+    openOverlay('meOverlay');
+    if (state.session && state.session.user && sb) {
+      syncMembership().then(function () {
+        var me = document.getElementById('meOverlay');
+        if (me && !me.hidden) renderMe();
+      });
+    }
+  }
+  function closeAll() { closeOverlay('authOverlay'); closeOverlay('meOverlay'); closeOverlay('resetOverlay'); }
 
   // ---------- UI: 내 정보 모달 내용 ----------
   function itemLabelFor(row) {
@@ -415,10 +606,15 @@
     var planEl = document.getElementById('mePlan');
     var nz = state.zones.length;
     var ni = state.items.length;
-    if (planEl) {
-      if (isPro()) planEl.innerHTML = '<span class="pro">유료 회원</span> · 관심 구역 ' + nz + '곳 · 관심 물건 ' + ni + '건';
-      else planEl.innerHTML = '<span class="free">무료 회원</span> · 관심 구역 ' + nz + '/' + FREE_ZONE_LIMIT + '곳 · 관심 물건 ' + ni + '/' + FREE_ITEM_LIMIT + '건';
+    var ti = tierInfo();
+    if (planEl) planEl.innerHTML = '<span class="jp-tier ' + ti.key + '">' + esc(ti.label) + '</span>';
+    var countsEl = document.getElementById('meCounts');
+    if (countsEl) {
+      countsEl.textContent = isUnlimited()
+        ? '관심 구역 ' + nz + '곳 · 관심 물건 ' + ni + '건'
+        : '관심 구역 ' + nz + '/' + FREE_ZONE_LIMIT + '곳 · 관심 물건 ' + ni + '/' + FREE_ITEM_LIMIT + '건';
     }
+    renderInvite();
     var mt = p.member_type;
     var btns = document.querySelectorAll('[data-member-type]');
     for (var i = 0; i < btns.length; i++) {
@@ -466,11 +662,25 @@
     var logout = document.getElementById('meLogout');
     if (logout) logout.addEventListener('click', signOut);
 
-    // ESC: 집라인 로그인/내 정보 모달이 열려 있으면 그것만 닫는다 (캡처 단계에서 먼저 처리해
+    // 만료 리셋 안내 모달
+    var rOv = document.getElementById('resetOverlay');
+    if (rOv) rOv.addEventListener('click', function (e) { if (e.target === rOv) closeOverlay('resetOverlay'); });
+    var rOk = document.getElementById('resetOkBtn');
+    if (rOk) rOk.addEventListener('click', function () { closeOverlay('resetOverlay'); });
+    var rInv = document.getElementById('resetInviteBtn');
+    if (rInv) rInv.addEventListener('click', function () { closeOverlay('resetOverlay'); openMe(); });
+    // 친구 초대 링크 복사 · 공유
+    var iCopy = document.getElementById('meInviteCopy');
+    if (iCopy) iCopy.addEventListener('click', copyInviteLink);
+    var iShare = document.getElementById('meInviteShare');
+    if (iShare) iShare.addEventListener('click', shareInvite);
+
+    // ESC: 집라인 로그인/내 정보/만료 안내 모달이 열려 있으면 그것만 닫는다 (캡처 단계에서 먼저 처리해
     // 뒤의 문의 모달·팝업·PWA 안내까지 함께 닫히지 않게 한다)
     document.addEventListener('keydown', function (e) {
       if (!(e.key === 'Escape' || e.keyCode === 27)) return;
-      var me = document.getElementById('meOverlay'), au = document.getElementById('authOverlay');
+      var rs = document.getElementById('resetOverlay'), me = document.getElementById('meOverlay'), au = document.getElementById('authOverlay');
+      if (rs && !rs.hidden) { e.stopImmediatePropagation(); e.preventDefault(); closeOverlay('resetOverlay'); return; }
       if (me && !me.hidden) { e.stopImmediatePropagation(); e.preventDefault(); closeOverlay('meOverlay'); return; }
       if (au && !au.hidden) { e.stopImmediatePropagation(); e.preventDefault(); closeOverlay('authOverlay'); }
     }, true);
@@ -529,6 +739,11 @@
     openLogin: openLogin,
     openMe: openMe,
     closeAll: closeAll,
+    syncMembership: syncMembership,
+    applyPendingInvite: applyPendingInvite,
+    copyInviteLink: copyInviteLink,
+    shareInvite: shareInvite,
+    showResetModal: showResetModal,
     signInWithKakao: signInWithKakao,
     signOut: signOut,
     notify: notify,

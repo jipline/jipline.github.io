@@ -145,6 +145,23 @@ table.mtbl{width:100%; border-collapse:collapse; font-size:13px;}
 .planbtn.to-free:hover{background:#EEF2F7;}
 .planbtn:focus-visible{outline:2px solid #2563EB; outline-offset:1px;}
 .planbtn[disabled]{opacity:.5; cursor:default;}
+.c-invite{font-size:11.5px; line-height:1.55; color:#334155; min-width:96px;}
+.c-invite .iv-stat{display:inline-block; white-space:nowrap; font-weight:700;}
+.c-invite .iv-stat b{font-weight:800; color:#16243D;}
+.c-invite .iv-sub{display:block; margin-top:2px;}
+.c-mile{font-size:11.5px; line-height:1.5; min-width:112px;}
+.c-mile .sub{display:block; font-size:11px; color:#94A3B8; font-weight:600; white-space:nowrap;}
+.c-active{white-space:nowrap; font-size:12px; font-weight:700; color:#334155;}
+.c-active .sub{display:block; font-size:11px; color:#94A3B8; font-weight:600;}
+.c-active.is-dormant{color:var(--red);}
+.c-active.is-dormant .sub{color:var(--red);}
+.badge.ms-trial{background:#EFF6FF; color:var(--blue); border-color:#BFDBFE;}
+.badge.ms-bonus{background:#FFF7ED; color:#C2410C; border-color:#FED7AA;}
+.badge.ms-pro{background:var(--gold-bg); color:var(--gold-deep); border-color:var(--gold-line);}
+.badge.ms-admin{background:#FEF9C3; color:#854D0E; border-color:#FDE68A;}
+.badge.ms-free{background:#F1F5F9; color:#475569; border-color:#E2E8F0;}
+.badge.iv-ok{background:#ECFDF5; color:var(--green); border-color:#A7F3D0;}
+.badge.iv-wait{background:#F1F5F9; color:#64748B; border-color:#E2E8F0;}
 
 .mcards{display:none; flex-direction:column; gap:10px;}
 .mcard{background:#fff; border:1.5px solid var(--line); border-radius:16px; padding:13px 14px 12px; box-shadow:0 1px 3px rgba(15,23,42,.05);}
@@ -154,7 +171,7 @@ table.mtbl{width:100%; border-collapse:collapse; font-size:13px;}
 .mc-email{font-size:12px; color:#64748B; word-break:break-all;}
 .mc-rows{margin:10px 0; display:flex; flex-direction:column; gap:5px;}
 .mc-row{display:flex; gap:8px; font-size:12.5px; line-height:1.5;}
-.mc-k{flex:none; width:64px; color:#94A3B8; font-weight:800;}
+.mc-k{flex:none; width:74px; color:#94A3B8; font-weight:800;}
 .mc-v{flex:1; min-width:0; color:#1E293B; word-break:keep-all;}
 .mcard .planbtn{width:100%; height:40px; font-size:13.5px;}
 
@@ -281,7 +298,7 @@ footer p{margin:2px 0;}
     <div class="pagehead">
       <div>
         <h1>집라인 회원 관리</h1>
-        <p class="lead">가입 회원 · 찜한 구역 · 상담 문의를 한눈에 보고, 회원 등급(무료 ↔ 유료)을 바꿀 수 있습니다.</p>
+        <p class="lead">가입 회원 · 친구 초대(인정/가입) · 체험/보너스 상태 · 최근 접속일(휴면) · 상담 문의를 한눈에 보고, 회원 등급(무료 ↔ 유료)을 바꿀 수 있습니다.</p>
       </div>
       <p class="updated" id="updatedAt"></p>
     </div>
@@ -322,6 +339,8 @@ footer p{margin:2px 0;}
           <button type="button" class="chip on" data-filter="all" aria-pressed="true">전체 <span class="cnt" id="cntAll">0</span></button>
           <button type="button" class="chip" data-filter="free" aria-pressed="false">무료 <span class="cnt" id="cntFree">0</span></button>
           <button type="button" class="chip" data-filter="pro" aria-pressed="false">유료 <span class="cnt" id="cntPro">0</span></button>
+          <button type="button" class="chip" data-filter="trial" aria-pressed="false">체험·보너스 <span class="cnt" id="cntTrial">0</span></button>
+          <button type="button" class="chip" data-filter="dormant" aria-pressed="false">휴면(6개월+) <span class="cnt" id="cntDormant">0</span></button>
           <button type="button" class="chip" data-filter="investor" aria-pressed="false">투자자 <span class="cnt" id="cntInvestor">0</span></button>
           <button type="button" class="chip" data-filter="realtor" aria-pressed="false">중개사 <span class="cnt" id="cntRealtor">0</span></button>
           <button type="button" class="chip" data-filter="none" aria-pressed="false">미선택 <span class="cnt" id="cntNone">0</span></button>
@@ -343,6 +362,9 @@ footer p{margin:2px 0;}
               <th scope="col">이메일</th>
               <th scope="col">유형</th>
               <th scope="col">등급</th>
+              <th scope="col">초대(인정/가입)</th>
+              <th scope="col">체험/보너스 상태</th>
+              <th scope="col">최근 접속일</th>
               <th scope="col">찜한 구역</th>
               <th scope="col">찜한 물건</th>
               <th scope="col">등급 변경</th>
@@ -431,6 +453,67 @@ footer p{margin:2px 0;}
     return p.hour + ':' + p.minute + ':' + p.second;
   }
   function todayKstKey() { return fmtDate(new Date()); }
+
+  // ---------- 체험·보너스·초대·휴면 (2026-12-29) ----------
+  function tsMs(v) { if (!v) return 0; var t = new Date(v).getTime(); return isNaN(t) ? 0 : t; }
+  function daysLeft(v) { return Math.max(0, Math.ceil((tsMs(v) - Date.now()) / 86400000)); }
+  function sixMonthsAgoMs() { var d = new Date(); d.setMonth(d.getMonth() - 6); return d.getTime(); }
+  function isTrialOrBonus(p) {
+    var now = Date.now();
+    return tsMs(p.referral_bonus_ends_at) > now || tsMs(p.trial_ends_at) > now;
+  }
+  function isDormant(p) {
+    var iso = p.last_active_at || p.updated_at || p.created_at;
+    var t = new Date(iso).getTime();
+    if (isNaN(t)) return false;
+    return t < sixMonthsAgoMs();
+  }
+  function memberTier(p) {
+    var now = Date.now();
+    if (p.is_admin === true) return { key: 'admin', label: '관리자', sub: '무제한' };
+    if (p.plan === 'pro') return { key: 'pro', label: 'Pro', sub: '유료 무제한' };
+    var bEnd = tsMs(p.referral_bonus_ends_at);
+    var tEnd = tsMs(p.trial_ends_at);
+    if (bEnd > now) return { key: 'bonus', label: '30일 보너스 D-' + daysLeft(p.referral_bonus_ends_at), sub: fmtDate(p.referral_bonus_ends_at) + ' 만료' };
+    if (tEnd > now) return { key: 'trial', label: '7일 체험 D-' + daysLeft(p.trial_ends_at), sub: fmtDate(p.trial_ends_at) + ' 만료' };
+    var hist = [];
+    if (bEnd > 0) hist.push('보너스 ' + fmtDate(p.referral_bonus_ends_at) + ' 만료');
+    if (tEnd > 0) hist.push('체험 ' + fmtDate(p.trial_ends_at) + ' 만료');
+    return { key: 'free', label: '무료 (1곳·7건)', sub: hist.join(' · ') };
+  }
+  function membershipCellHtml(p) {
+    var t = memberTier(p);
+    return '<span class="badge ms-' + t.key + '">' + esc(t.label) + '</span>' + (t.sub ? '<span class="sub">' + esc(t.sub) + '</span>' : '');
+  }
+  function inviteStats() {
+    var invited = {}, qualified = {};
+    state.profiles.forEach(function (p) {
+      if (!p.invited_by) return;
+      invited[p.invited_by] = (invited[p.invited_by] || 0) + 1;
+      if (p.referral_qualified === true) qualified[p.invited_by] = (qualified[p.invited_by] || 0) + 1;
+    });
+    return { invited: invited, qualified: qualified };
+  }
+  function inviteCellHtml(p, st) {
+    var q = (st && st.qualified[p.id]) || 0;
+    var inv = (st && st.invited[p.id]) || 0;
+    var parts = [];
+    if (inv > 0 || q > 0) parts.push('<span class="iv-stat">인정 <b>' + q + '</b> / 가입 <b>' + inv + '</b></span>');
+    if (p.invited_by) {
+      parts.push(p.referral_qualified === true
+        ? '<span class="iv-sub"><span class="badge iv-ok">초대 인정</span></span>'
+        : '<span class="iv-sub"><span class="badge iv-wait">초대 대기</span></span>');
+    }
+    return parts.length ? parts.join('') : '<span class="dim">—</span>';
+  }
+  function activeInfo(p) {
+    var iso = p.last_active_at || p.updated_at || p.created_at;
+    if (!iso) return { date: '—', rel: '', dormant: false };
+    var d = new Date(iso);
+    if (isNaN(d.getTime())) return { date: '—', rel: '', dormant: false };
+    var days = Math.floor((Date.now() - d.getTime()) / 86400000);
+    return { date: fmtDate(iso), rel: days <= 0 ? '오늘' : (days + '일 전'), dormant: isDormant(p) };
+  }
 
   // ---------- 라벨 ----------
   function typeLabel(t) {
@@ -717,6 +800,8 @@ footer p{margin:2px 0;}
     var f = state.filter;
     if (f === 'free' && p.plan === 'pro') return false;
     if (f === 'pro' && p.plan !== 'pro') return false;
+    if (f === 'trial' && !isTrialOrBonus(p)) return false;
+    if (f === 'dormant' && !isDormant(p)) return false;
     if (f === 'investor' && p.member_type !== 'investor') return false;
     if (f === 'realtor' && p.member_type !== 'realtor') return false;
     if (f === 'none' && (p.member_type === 'investor' || p.member_type === 'realtor')) return false;
@@ -733,6 +818,8 @@ footer p{margin:2px 0;}
     $('cntAll').textContent = String(ps.length);
     $('cntFree').textContent = String(ps.filter(function (p) { return p.plan !== 'pro'; }).length);
     $('cntPro').textContent = String(ps.filter(function (p) { return p.plan === 'pro'; }).length);
+    $('cntTrial').textContent = String(ps.filter(isTrialOrBonus).length);
+    $('cntDormant').textContent = String(ps.filter(isDormant).length);
     $('cntInvestor').textContent = String(ps.filter(function (p) { return p.member_type === 'investor'; }).length);
     $('cntRealtor').textContent = String(ps.filter(function (p) { return p.member_type === 'realtor'; }).length);
     $('cntNone').textContent = String(ps.filter(function (p) { return p.member_type !== 'investor' && p.member_type !== 'realtor'; }).length);
@@ -775,6 +862,7 @@ footer p{margin:2px 0;}
     cards.style.display = '';
 
     var ic = itemCountMap();
+    var ist = inviteStats();
 
     tbody.innerHTML = list.map(function (p) {
       var dt = fmtDateTime(p.created_at);
@@ -782,12 +870,16 @@ footer p{margin:2px 0;}
       var tk = typeKey(p.member_type);
       var pk = p.plan === 'pro' ? 'pro' : 'free';
       var n = ic[p.id] || 0;
+      var act = activeInfo(p);
       return '<tr data-uid="' + esc(p.id) + '">'
         + '<td class="c-date"><div>' + esc(dParts[0] || '') + '</div><div class="sub">' + esc(dParts[1] || '') + '</div></td>'
         + '<td class="c-nick"><div class="nickwrap">' + avatarHtml(p) + '<span class="nick">' + esc(p.nickname || '(닉네임 없음)') + '</span>' + adminTag(p) + '</div></td>'
         + '<td class="c-email"><span class="email">' + esc(p.email || '—') + '</span></td>'
         + '<td class="c-type"><span class="badge type-' + tk + '">' + esc(typeLabel(p.member_type)) + '</span></td>'
         + '<td class="c-plan"><span class="badge plan-' + pk + '">' + esc(planLabel(p.plan)) + '</span></td>'
+        + '<td class="c-invite">' + inviteCellHtml(p, ist) + '</td>'
+        + '<td class="c-mile">' + membershipCellHtml(p) + '</td>'
+        + '<td class="c-active' + (act.dormant ? ' is-dormant' : '') + '">' + esc(act.date) + '<span class="sub">' + esc(act.rel + (act.dormant ? ' · 휴면' : '')) + '</span></td>'
         + '<td class="c-zones">' + zonesHtml(p.id) + '</td>'
         + '<td class="c-items">' + (n ? '<b>' + n + '</b>건' : '<span class="dim">0건</span>') + '</td>'
         + '<td class="c-act">' + planBtnHtml(p) + '</td>'
@@ -798,6 +890,7 @@ footer p{margin:2px 0;}
       var tk = typeKey(p.member_type);
       var pk = p.plan === 'pro' ? 'pro' : 'free';
       var n = ic[p.id] || 0;
+      var act = activeInfo(p);
       return '<article class="mcard" data-uid="' + esc(p.id) + '">'
         + '<div class="mc-head">' + avatarHtml(p)
         + '<div class="mc-id"><div class="mc-nick">' + esc(p.nickname || '(닉네임 없음)') + adminTag(p) + '</div>'
@@ -806,6 +899,9 @@ footer p{margin:2px 0;}
         + '<div class="mc-rows">'
         + '<div class="mc-row"><span class="mc-k">가입일</span><span class="mc-v">' + esc(fmtDateTime(p.created_at)) + '</span></div>'
         + '<div class="mc-row"><span class="mc-k">유형</span><span class="mc-v"><span class="badge type-' + tk + '">' + esc(typeLabel(p.member_type)) + '</span></span></div>'
+        + '<div class="mc-row"><span class="mc-k">초대</span><span class="mc-v">' + inviteCellHtml(p, ist) + '</span></div>'
+        + '<div class="mc-row"><span class="mc-k">체험/보너스</span><span class="mc-v">' + membershipCellHtml(p) + '</span></div>'
+        + '<div class="mc-row"><span class="mc-k">최근 접속</span><span class="mc-v">' + esc(act.date) + (act.rel ? ' (' + esc(act.rel) + (act.dormant ? ' · 휴면' : '') + ')' : '') + '</span></div>'
         + '<div class="mc-row"><span class="mc-k">찜한 구역</span><span class="mc-v">' + zonesHtml(p.id) + '</span></div>'
         + '<div class="mc-row"><span class="mc-k">찜한 물건</span><span class="mc-v">' + (n ? '<b>' + n + '</b>건' : '0건') + '</span></div>'
         + '</div>'
