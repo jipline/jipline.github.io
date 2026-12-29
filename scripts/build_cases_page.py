@@ -154,8 +154,11 @@ def build():
 '''
     with open(os.path.join(ROOT, 'sitemap.xml'), 'w', encoding='utf-8') as f:
         f.write(sitemap)
-    with open(os.path.join(ROOT, 'robots.txt'), 'w', encoding='utf-8') as f:
-        f.write('User-agent: *\nAllow: /\n\nSitemap: ' + SITE + '/sitemap.xml\n')
+    # robots.txt는 이미 있으면 손대지 않는다 (2026-12-29 AI 학습·수집 봇 차단 설정 보존).
+    robots_p = os.path.join(ROOT, 'robots.txt')
+    if not os.path.exists(robots_p):
+        with open(robots_p, 'w', encoding='utf-8') as f:
+            f.write('User-agent: *\nAllow: /\n\nSitemap: ' + SITE + '/sitemap.xml\n')
 
     print('cases/index.html:', len(cases), 'cases ·', os.path.getsize(OUT_HTML), 'bytes')
     print('sitemap.xml · robots.txt updated (lastmod ' + updated + ')')
