@@ -1,0 +1,9 @@
+{
+  "date": "2026-12-30",
+  "reason": "2026-12-29(전날) 매각기일 39건이 오늘(12-30) 14일 상세검색 창에서 정상적으로 빠진 것 — 대법원 경매정보 직접 조회로 확인(철산 7건·신천 23건·율정 9건, 모두 매각기일 2026-12-29). 수집 누락 없음(totalCnt=fetched).",
+  "tokens": [
+    "gwangmyeong/gm_cheolsan",
+    "siheung/sj_sincheon",
+    "yangju/yj_yuljeong"
+  ]
+}

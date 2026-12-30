@@ -2501,7 +2501,7 @@ def rejudge_all(old, manifest, zones_by_gu, jibun_cache, cache_dirty, today, onl
 
 # ------------------------------------------------------------------ 메인
 def parse_args(argv):
-    args = dict(dry_run=False, only=None, out_dir=None, report=None, self_check=False, rejudge=False)
+    args = dict(dry_run=False, only=None, out_dir=None, report=None, self_check=False, rejudge=False, allow_drop=None)
     i = 0
     while i < len(argv):
         a = argv[i]
@@ -2509,6 +2509,11 @@ def parse_args(argv):
             args["dry_run"] = True
         elif a == "--self-check":
             args["self_check"] = True
+        elif a == "--allow-drop" and i + 1 < len(argv):
+            # 안전 가드 1회 수동 허용 — 쉼표로 구분해 정확히 이름을 댄 항목만 통과(기본값 없음 = 가드 그대로 동작)
+            #   gu/dong  예: gwangmyeong/gm_cheolsan   · 구 전체: gwangmyeong/* · 물건상세검색: gwangmyeong/detail14
+            args["allow_drop"] = argv[i + 1]
+            i += 1
         elif a == "--rejudge":
             args["rejudge"] = True
         elif a == "--only" and i + 1 < len(argv):
@@ -2630,6 +2635,29 @@ def main(argv):
     new_man = {}
     abort_reasons = []
     warnings = []
+    allow_drop = set(x.strip() for x in (args.get("allow_drop") or "").split(",") if x.strip())
+    # 1회 수동 허용 파일(scripts/safety_allow_drop.json: {"date":"YYYY-MM-DD","tokens":["gu/dong", ...]})
+    # — 오늘(KST) 날짜와 정확히 같을 때만 쓰이고, 다른 날에는 무시된다(기본 가드 그대로).
+    allow_path = os.path.join(HERE, "safety_allow_drop.json")
+    if os.path.exists(allow_path):
+        try:
+            with open(allow_path, encoding="utf-8") as f:
+                allow_cfg = json.load(f)
+            if str(allow_cfg.get("date") or "") == today.isoformat():
+                allow_drop |= set(str(x).strip() for x in (allow_cfg.get("tokens") or []) if str(x).strip())
+            else:
+                sys.stderr.write("[safety] safety_allow_drop.json 날짜(%s) ≠ 오늘(%s) — 무시\n" % (allow_cfg.get("date"), today.isoformat()))
+        except Exception as e:  # noqa: BLE001 - 허용 파일이 깨져 있으면 무시(가드 유지)
+            sys.stderr.write("[safety] safety_allow_drop.json 읽기 실패 — 무시: %r\n" % (e,))
+    overrides = []
+
+    def guard_hit(token, reason):
+        """안전 가드 위반 — --allow-drop 으로 이름을 댄 항목만 통과시키고, 나머지는 중단 사유로 모은다."""
+        if token in allow_drop:
+            overrides.append("%s — %s" % (token, reason))
+            return
+        abort_reasons.append(reason)
+
     for gu in targets:
         gk = gu["key"]
         try:
@@ -2648,8 +2676,8 @@ def main(argv):
 
         # (a) 구 전체 50% 이상 급감
         if old_total >= 1 and new_total <= old_total * SAFETY_DROP_RATIO:
-            abort_reasons.append("%s 전체 건수 급감: %d → %d (기존의 %.0f%%) — 사이트 점검/오류 의심"
-                                 % (gk, old_total, new_total, 100.0 * new_total / old_total))
+            guard_hit("%s/*" % gk, "%s 전체 건수 급감: %d → %d (기존의 %.0f%%) — 사이트 점검/오류 의심"
+                      % (gk, old_total, new_total, 100.0 * new_total / old_total))
 
         # (b) 동별 50% 이상 급감 (기존 8건 이상인 동만)
         old_by_dk = {}
@@ -2661,13 +2689,13 @@ def main(argv):
         for dk, oc in old_by_dk.items():
             nc = new_by_dk.get(dk, 0)
             if oc >= SAFETY_DONG_MIN_OLD and nc <= oc * SAFETY_DROP_RATIO:
-                abort_reasons.append("%s/%s 동 건수 급감: %d → %d" % (gk, dk, oc, nc))
+                guard_hit("%s/%s" % (gk, dk), "%s/%s 동 건수 급감: %d → %d" % (gk, dk, oc, nc))
 
         # (c) 물건상세검색(오늘~+14일) 건수 50% 이상 급감
         old14 = sum(1 for o in old_items if o.get("src14"))
         new14 = extra["n14"]
         if old14 >= 6 and new14 <= old14 * SAFETY_DROP_RATIO:
-            abort_reasons.append("%s 물건상세검색 건수 급감: %d → %d" % (gk, old14, new14))
+            guard_hit("%s/detail14" % gk, "%s 물건상세검색 건수 급감: %d → %d" % (gk, old14, new14))
 
         # ---- 보고용 비교
         old_by_key = {(o["saNo"], int(o["mokmulSer"])): o for o in old_items}
@@ -2720,6 +2748,10 @@ def main(argv):
                             % (gk, ncoord + nbnd, ncoord, nbnd))
         if extra["skipped"]:
             warnings.append("%s: 동 매칭 실패·타 구 물건으로 제외 %d건" % (gk, len(extra["skipped"])))
+
+    report["safety_overrides"] = overrides
+    if overrides:
+        warnings.append("안전 가드 수동 허용(--allow-drop) %d건: %s" % (len(overrides), " / ".join(overrides)))
 
     if abort_reasons:
         report["aborted"] = True
