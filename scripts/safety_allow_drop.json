@@ -1,0 +1,10 @@
+{
+  "date": "2026-12-31",
+  "reason": "2026-12-30(전날) 매각기일 물건이 오늘(12-31) 14일 상세검색 창(오늘~+14일)·오늘~+60일 창에서 정상적으로 빠진 것 — 대법원 경매정보 직접 조회로 확인(시흥 상세검색 97건 전부 20261230, 고잔 22건·대부북동 12건·낙양동 9건 전부 20261230). 남아야 할 기존 물건 미조회 0건, 수집 누락 없음(totalCnt=fetched).",
+  "tokens": [
+    "siheung/detail14",
+    "ansan_danwon/aw_gojan",
+    "ansan_danwon/aw_daebubuk",
+    "uijeongbu/ujb_nakyang"
+  ]
+}
