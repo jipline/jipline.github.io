@@ -1157,6 +1157,69 @@ main{flex:1; display:grid; grid-template-columns:minmax(0,1fr) 400px; min-height
     return h;
   }
 
+  // ---------- 유입 추적 (?src=채널&v=영상·판례) — sessionStorage에 보존 ----------
+  // 예: https://jipline.kr/?src=yt_short&v=2024다221455 , https://jipline.kr/cases/?src=naver_blog&v=2022다246610#...
+  // 새 src/v가 URL에 있으면 새 값으로 덮어쓰고, 없으면 같은 탭의 sessionStorage 값을 유지한다.
+  var INFLOW_KEY = 'jipline_inflow';
+  var INFLOW_SRC_LABELS = {
+    yt_short: '유튜브 쇼츠', yt_long: '유튜브 롱폼', ig: '인스타그램', tt: '틱톡',
+    daangn: '당근', kakao: '카카오채널', naver_blog: '네이버 블로그',
+    jipline_case: '집라인 판례', youtube: '유튜브'
+  };
+  function inflowParam(params, name){
+    var val = params.get(name);
+    if(val === null){
+      var keys = Array.from(params.keys());
+      for(var i = 0; i < keys.length; i++){
+        if(keys[i].toLowerCase() === name){ val = params.get(keys[i]); break; }
+      }
+    }
+    return val === null ? '' : String(val);
+  }
+  function cleanInflow(s, maxLen){
+    return String(s == null ? '' : s).replace(/[\u0000-\u001f\u007f<>"'`\\]/g, '').trim().slice(0, maxLen);
+  }
+  var inflowState = { src: '', v: '' };
+  function captureInflow(){
+    try {
+      var params = new URLSearchParams(location.search || '');
+      var urlSrc = cleanInflow(inflowParam(params, 'src'), 40);
+      var urlV = cleanInflow(inflowParam(params, 'v'), 80);
+      var saved = null;
+      try { saved = JSON.parse(sessionStorage.getItem(INFLOW_KEY) || 'null'); } catch(e){ saved = null; }
+      var s = (saved && typeof saved === 'object') ? { src: cleanInflow(saved.src, 40), v: cleanInflow(saved.v, 80) } : { src: '', v: '' };
+      if(urlSrc) s.src = urlSrc;
+      if(urlV) s.v = urlV;
+      if(urlSrc || urlV){
+        try { sessionStorage.setItem(INFLOW_KEY, JSON.stringify({ src: s.src, v: s.v })); } catch(e){}
+      }
+      inflowState = { src: s.src, v: s.v };
+    } catch(e){ inflowState = { src: '', v: '' }; }
+  }
+  function getInflow(){
+    if(!inflowState.src && !inflowState.v){
+      // /cases/ 등 다른 페이지가 저장해 둔 값을 늦게라도 읽는다
+      try { var saved = JSON.parse(sessionStorage.getItem(INFLOW_KEY) || 'null'); if(saved && typeof saved === 'object') inflowState = { src: cleanInflow(saved.src, 40), v: cleanInflow(saved.v, 80) }; } catch(e){}
+    }
+    return inflowState;
+  }
+  function inflowLabel(src){
+    if(!src) return '';
+    return INFLOW_SRC_LABELS[String(src).toLowerCase()] || '';
+  }
+  function inflowSummaryText(){
+    var inf = getInflow();
+    if(!inf.src && !inf.v) return '';
+    var label = inflowLabel(inf.src);
+    var s = inf.src ? (inf.src + (label ? ' (' + label + ')' : '')) : '직접 접속 / 미지정';
+    return s + ' / 영상·판례: ' + (inf.v || '미지정');
+  }
+  function inflowLine(){
+    var txt = inflowSummaryText();
+    return '[유입: ' + (txt || '직접 접속 / 미지정') + ']';
+  }
+  captureInflow();
+
   // ---------- 집라인 상담·대출 문의 모달 (Supabase 서울 리전 public.inquiries 테이블로 접수) ----------
   var inqItem = null, inqBusy = false, inqLastFocus = null;
   function inq$(id){ return document.getElementById(id); }
@@ -1174,7 +1237,8 @@ main{flex:1; display:grid; grid-template-columns:minmax(0,1fr) 400px; min-height
       + row('용도', it.usg || '')
       + row('감정가 / 최저가', priceTxt)
       + row('매각기일', maeTxt)
-      + row('구역 안/인접', statusPlain(it));
+      + row('구역 안/인접', statusPlain(it))
+      + (inflowSummaryText() ? row('유입', inflowSummaryText()) : '');
   }
   function inqClearErrors(){
     ['inqF-type','inqF-name','inqF-phone','inqF-consent'].forEach(function(id){ var el = document.getElementById(id); if(el) el.classList.remove('err'); });
@@ -1280,6 +1344,7 @@ main{flex:1; display:grid; grid-template-columns:minmax(0,1fr) 400px; min-height
     lines.push('[구역 안/인접] ' + statusPlain(it));
     lines.push('[신청 시각] ' + reqTime);
     lines.push('[접수 경로] 집라인 물건 상세 팝업');
+    lines.push(inflowLine());
     return lines.join('\n');
   }
   function inqServerErr(msg){

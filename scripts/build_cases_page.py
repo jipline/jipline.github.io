@@ -502,6 +502,39 @@ footer .fine{color:#94A3B8;}
   loadCases();
 })();
 </script>
+<script>
+/* 유입 추적 (?src=채널&v=영상·판례) — 지도(index.html)와 같은 sessionStorage 키로 보존.
+   /cases/?src=...&v=...#사건 으로 들어와도 지도로 이동할 때 값이 유지된다. */
+(function(){
+  'use strict';
+  var KEY = 'jipline_inflow';
+  function getParam(params, name){
+    var val = params.get(name);
+    if(val === null){
+      var keys = Array.from(params.keys());
+      for(var i = 0; i < keys.length; i++){
+        if(keys[i].toLowerCase() === name){ val = params.get(keys[i]); break; }
+      }
+    }
+    return val === null ? '' : String(val);
+  }
+  function clean(s, maxLen){
+    return String(s == null ? '' : s).replace(/[\u0000-\u001f\u007f<>"'`\\]/g, '').trim().slice(0, maxLen);
+  }
+  try {
+    var params = new URLSearchParams(location.search || '');
+    var urlSrc = clean(getParam(params, 'src'), 40);
+    var urlV = clean(getParam(params, 'v'), 80);
+    if(!urlSrc && !urlV) return;
+    var saved = null;
+    try { saved = JSON.parse(sessionStorage.getItem(KEY) || 'null'); } catch(e){ saved = null; }
+    var s = (saved && typeof saved === 'object') ? { src: clean(saved.src, 40), v: clean(saved.v, 80) } : { src: '', v: '' };
+    if(urlSrc) s.src = urlSrc;
+    if(urlV) s.v = urlV;
+    try { sessionStorage.setItem(KEY, JSON.stringify({ src: s.src, v: s.v })); } catch(e){}
+  } catch(e){}
+})();
+</script>
 </body>
 </html>
 '''
